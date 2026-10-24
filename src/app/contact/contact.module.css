@@ -1,0 +1,512 @@
+.contactPage {
+  background: #0d0e0c;
+  color: #f7f6f2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 2.5rem;
+  border-bottom: 1px solid rgba(215, 188, 133, 0.15);
+  background: rgba(13, 14, 12, 0.95);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+}
+
+.brandName {
+  font-family: var(--font-serif, 'Cormorant Garamond', serif);
+  font-size: 1.6rem;
+  letter-spacing: 0.18em;
+  font-weight: 500;
+  color: var(--gold-primary, #d7bc85);
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.brandSub {
+  font-size: 0.62rem;
+  letter-spacing: 0.35em;
+  color: #9e9d96;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+
+.backHomeLink {
+  color: #d7bc85;
+  text-decoration: none;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+  padding: 8px 16px;
+  border: 1px solid rgba(215, 188, 133, 0.25);
+  border-radius: 4px;
+}
+
+.backHomeLink:hover {
+  background: rgba(215, 188, 133, 0.1);
+  color: #fff;
+  border-color: #d7bc85;
+}
+
+/* Hero Section */
+.heroSection {
+  padding: 5rem 1.5rem 3.5rem;
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold-primary, #d7bc85);
+  font-weight: 600;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.title {
+  font-family: var(--font-serif, 'Cormorant Garamond', serif);
+  font-size: 3.2rem;
+  font-weight: 400;
+  color: #f7f6f2;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+}
+
+.titleGold {
+  color: var(--gold-primary, #d7bc85);
+  font-style: italic;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: #a3a097;
+  line-height: 1.7;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+/* Contact Cards Grid */
+.cardsContainer {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+  width: 100%;
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+@media (max-width: 1200px) {
+  .cardsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .cardsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.channelLinksContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.5rem;
+}
+
+.channelLinkItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.85rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(215, 188, 133, 0.18);
+  border-radius: 6px;
+  color: #f7f6f2;
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.channelLinkItem:hover {
+  background: rgba(215, 188, 133, 0.12);
+  border-color: #d7bc85;
+  color: #d7bc85;
+  transform: translateX(3px);
+}
+
+.channelAdminItem {
+  border-color: rgba(52, 211, 153, 0.3);
+  color: #34d399;
+}
+
+.channelAdminItem:hover {
+  background: rgba(52, 211, 153, 0.12);
+  border-color: #34d399;
+  color: #6ee7b7;
+}
+
+.channelArrow {
+  font-size: 0.9rem;
+  opacity: 0.75;
+  transition: transform 0.2s ease;
+}
+
+.channelLinkItem:hover .channelArrow {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+
+/* Quick Channels Bar */
+.quickChannelsBar {
+  background: rgba(23, 24, 20, 0.65);
+  border: 1px solid rgba(215, 188, 133, 0.2);
+  border-radius: 999px;
+  padding: 0.85rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-bottom: 4rem;
+  flex-wrap: wrap;
+}
+
+.quickChannelsLabel {
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #9e9d96;
+  font-weight: 600;
+}
+
+.quickChannelsList {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.quickChannelsList a {
+  color: #d7bc85;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.quickChannelsList a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.quickDot {
+  color: rgba(215, 188, 133, 0.35);
+  font-size: 0.8rem;
+}
+
+.contactCard {
+  background: rgba(23, 24, 20, 0.65);
+  border: 1px solid rgba(215, 188, 133, 0.2);
+  border-radius: 12px;
+  padding: 2.25rem 2rem;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.contactCard:hover {
+  transform: translateY(-3px);
+  border-color: rgba(215, 188, 133, 0.45);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+}
+
+.cardIconBox {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(215, 188, 133, 0.1);
+  border: 1px solid rgba(215, 188, 133, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #d7bc85;
+  margin-bottom: 1.5rem;
+}
+
+.cardCategory {
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #9e9d96;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.cardHeading {
+  font-family: var(--font-serif, 'Cormorant Garamond', serif);
+  font-size: 1.5rem;
+  color: #f7f6f2;
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+}
+
+.cardValue {
+  font-size: 1.15rem;
+  color: var(--gold-primary, #d7bc85);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.75rem;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.cardAddress {
+  font-size: 0.92rem;
+  color: #cfccc2;
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.cardHours {
+  font-size: 0.82rem;
+  color: #9e9d96;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.cardButtonRow {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+
+.cardBtnPrimary {
+  background: var(--gold-primary, #d7bc85);
+  color: #111210;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 10px 18px;
+  border-radius: 6px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.cardBtnPrimary:hover {
+  background: #ecd5a5;
+  transform: translateY(-1px);
+}
+
+.cardBtnSecondary {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(215, 188, 133, 0.3);
+  color: #d7bc85;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 10px 18px;
+  border-radius: 6px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.cardBtnSecondary:hover {
+  background: rgba(215, 188, 133, 0.15);
+  color: #fff;
+}
+
+/* Appointment / Inquiry Form Section */
+.formSection {
+  background: #141512;
+  border: 1px solid rgba(215, 188, 133, 0.25);
+  border-radius: 16px;
+  padding: 3rem 2.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 3.5rem;
+  margin-bottom: 4rem;
+}
+
+.formIntroTitle {
+  font-family: var(--font-serif, 'Cormorant Garamond', serif);
+  font-size: 2.2rem;
+  color: #f7f6f2;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.formIntroText {
+  color: #9e9d96;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+.perksList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.perkItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: #cfccc2;
+}
+
+.perkDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-primary, #d7bc85);
+}
+
+.inquiryForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.formLabel {
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #b6b0a4;
+  font-weight: 600;
+}
+
+.formInput {
+  background: #191a16;
+  border: 1px solid #2d2c26;
+  border-radius: 8px;
+  color: #f7f6f2;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.formInput:focus {
+  border-color: var(--gold-primary, #d7bc85);
+  box-shadow: 0 0 0 3px rgba(215, 188, 133, 0.15);
+}
+
+.submitBtn {
+  background: linear-gradient(135deg, #d7bc85 0%, #b89858 100%);
+  color: #111210;
+  border: none;
+  border-radius: 8px;
+  padding: 14px 28px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 0.5rem;
+}
+
+.submitBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(215, 188, 133, 0.35);
+}
+
+.successBox {
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  border-radius: 12px;
+  padding: 2.5rem;
+  text-align: center;
+}
+
+.successTitle {
+  font-family: var(--font-serif, 'Cormorant Garamond', serif);
+  font-size: 1.8rem;
+  color: #34d399;
+  margin-bottom: 0.75rem;
+}
+
+.successText {
+  color: #cfccc2;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  max-width: 480px;
+  margin: 0 auto 1.5rem;
+}
+
+@media (max-width: 960px) {
+  .cardsGrid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .formSection {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2rem 1.5rem;
+  }
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+  .title {
+    font-size: 2.4rem;
+  }
+}

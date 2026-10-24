@@ -1,0 +1,455 @@
+.footer {
+  background: linear-gradient(180deg, #0e0f0c 0%, #080907 100%);
+  border-top: 1px solid rgba(215, 188, 133, 0.2);
+  padding: 4.5rem 0 2.5rem;
+  color: #a39e94;
+  position: relative;
+  overflow: hidden;
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 20%;
+  right: 20%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(215, 188, 133, 0.6), transparent);
+  pointer-events: none;
+}
+
+/* ── VIP Concierge Card ── */
+.conciergeCard {
+  background: radial-gradient(circle at 10% 20%, rgba(215, 188, 133, 0.08) 0%, rgba(20, 21, 17, 0.95) 100%);
+  border: 1px solid rgba(215, 188, 133, 0.3);
+  border-radius: 12px;
+  padding: 2.25rem 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 4rem;
+  position: relative;
+}
+
+.conciergeCard::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 35%;
+  background: radial-gradient(circle at center, rgba(215, 188, 133, 0.06), transparent 70%);
+  pointer-events: none;
+}
+
+.conciergeEyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #d7bc85;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.conciergeTitle {
+  font-family: var(--font-serif, 'Cormorant Garamond', serif);
+  font-size: 1.85rem;
+  color: #f7f5f0;
+  margin-bottom: 0.5rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.conciergeText {
+  font-size: 0.86rem;
+  color: #b6b0a4;
+  line-height: 1.6;
+  max-width: 600px;
+}
+
+.conciergeActions {
+  display: flex;
+  gap: 0.85rem;
+  align-items: center;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.actionBtnPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 10px 20px;
+  background: #d7bc85;
+  color: #12130f;
+  border: 1px solid #d7bc85;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.actionBtnPrimary:hover {
+  background: #f0e1bf;
+  border-color: #f0e1bf;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(215, 188, 133, 0.25);
+}
+
+.actionBtnSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 10px 18px;
+  background: rgba(37, 211, 102, 0.1);
+  color: #25d366;
+  border: 1px solid rgba(37, 211, 102, 0.35);
+  border-radius: 6px;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.actionBtnSecondary:hover {
+  background: rgba(37, 211, 102, 0.2);
+  border-color: #25d366;
+  color: #5cf091;
+  transform: translateY(-1px);
+}
+
+/* ── Main Structured Grid ── */
+.mainGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1.3fr;
+  gap: 3.5rem;
+  margin-bottom: 4rem;
+}
+
+.brandCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.brandLogoGroup {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+  text-decoration: none;
+}
+
+.logo {
+  font-family: var(--font-serif, 'Cormorant Garamond', serif);
+  font-size: 1.85rem;
+  letter-spacing: 0.16em;
+  font-weight: 500;
+  color: #d7bc85;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.logoJewels {
+  font-size: 0.75rem;
+  letter-spacing: 0.35em;
+  color: #b6b0a4;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.brandBio {
+  font-size: 0.84rem;
+  color: #9e9d96;
+  line-height: 1.7;
+  max-width: 320px;
+  margin-bottom: 1.75rem;
+}
+
+/* Atelier Quick Contact Box */
+.contactCardBox {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(215, 188, 133, 0.18);
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  max-width: 360px;
+}
+
+.contactItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  color: #b6b0a4;
+  line-height: 1.5;
+}
+
+.contactIcon {
+  color: #d7bc85;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.contactLabel {
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  color: #7d7a72;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+  font-weight: 600;
+}
+
+.contactLink {
+  color: #d7bc85;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.contactLink:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.contactAddressText {
+  color: #9e9d96;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+/* Columns */
+.columnTitle {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #f7f5f0;
+  margin-bottom: 1.5rem;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.5rem;
+}
+
+.columnTitle::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 24px;
+  height: 1px;
+  background: #d7bc85;
+}
+
+.linkList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 0;
+  margin: 0;
+}
+
+.linkItem a {
+  font-size: 0.82rem;
+  color: #9e9d96;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.linkItem a:hover {
+  color: #d7bc85;
+  transform: translateX(4px);
+}
+
+.badgePill {
+  font-size: 0.62rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(215, 188, 133, 0.15);
+  color: #d7bc85;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* Connect Channel Cards */
+.channelsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.channelCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.9rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  text-decoration: none;
+  color: #e5ded1;
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.channelCard:hover {
+  background: rgba(215, 188, 133, 0.1);
+  border-color: #d7bc85;
+  color: #d7bc85;
+  transform: translateX(3px);
+}
+
+.channelLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.channelAdminCard {
+  border-color: rgba(52, 211, 153, 0.3);
+  color: #34d399;
+}
+
+.channelAdminCard:hover {
+  background: rgba(52, 211, 153, 0.12);
+  border-color: #34d399;
+  color: #6ee7b7;
+}
+
+/* ── Bottom Bar ── */
+.bottomBar {
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: #7d7a72;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.bottomBadges {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: 0.72rem;
+  color: #8c8980;
+  flex-wrap: wrap;
+}
+
+.bottomBadgeItem {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.badgeDot {
+  color: #d7bc85;
+}
+
+.legalLinks {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.legalLinks a {
+  color: #7d7a72;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.legalLinks a:hover {
+  color: #d7bc85;
+}
+
+.backToTopBtn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(215, 188, 133, 0.25);
+  color: #d7bc85;
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.backToTopBtn:hover {
+  background: rgba(215, 188, 133, 0.15);
+  border-color: #d7bc85;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .mainGrid {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 2.5rem;
+  }
+  .channelsCol {
+    grid-column: span 4;
+  }
+}
+
+@media (max-width: 900px) {
+  .conciergeCard {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.75rem;
+  }
+  .conciergeActions {
+    width: 100%;
+  }
+  .mainGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  .brandCol {
+    grid-column: span 2;
+  }
+  .channelsCol {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .mainGrid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+  .brandCol {
+    grid-column: span 1;
+  }
+  .channelsCol {
+    grid-column: span 1;
+  }
+  .bottomBar {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.25rem;
+  }
+  .bottomBadges {
+    justify-content: center;
+  }
+}

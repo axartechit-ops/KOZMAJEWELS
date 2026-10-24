@@ -1,0 +1,535 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(12px);
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  overflow-y: auto;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal {
+  background: #141512;
+  border: 1px solid rgba(215, 188, 133, 0.4);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 780px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 35px 80px rgba(0, 0, 0, 0.85), 0 0 40px rgba(215, 188, 133, 0.15);
+  overflow: hidden;
+  animation: scaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes scaleUp {
+  from { transform: scale(0.96); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 2rem 1.25rem;
+  background: rgba(20, 21, 18, 0.98);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.headerLeft {
+  display: flex;
+  flex-direction: column;
+}
+
+.eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-primary, #d7bc85);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.25rem;
+}
+
+.title {
+  font-family: var(--font-serif, "Cormorant Garamond", Georgia, serif);
+  font-size: 1.65rem;
+  font-weight: 500;
+  color: #f2ede3;
+  margin: 0;
+  letter-spacing: 0.04em;
+}
+
+.closeButton {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: #b6b0a4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.closeButton:hover {
+  border-color: var(--gold-primary, #d7bc85);
+  color: #fff;
+  background: rgba(215, 188, 133, 0.15);
+}
+
+.body {
+  padding: 1.75rem 2rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Step Bar */
+.stepBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding-bottom: 1rem;
+}
+
+.stepItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #78756d;
+}
+
+.stepItem.stepActive {
+  color: var(--gold-primary, #d7bc85);
+  font-weight: 600;
+}
+
+.stepItem.stepDone {
+  color: #34d399;
+}
+
+.stepNum {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+}
+
+/* Summary Card */
+.pieceSummary {
+  display: flex;
+  gap: 1.25rem;
+  background: rgba(22, 23, 19, 0.7);
+  border: 1px solid rgba(215, 188, 133, 0.25);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  align-items: center;
+}
+
+.pieceImgWrapper {
+  position: relative;
+  width: 75px;
+  height: 75px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pieceDetails {
+  flex: 1;
+}
+
+.pieceTitle {
+  font-family: var(--font-serif, "Cormorant Garamond", Georgia, serif);
+  font-size: 1.25rem;
+  color: #f2ede3;
+  margin: 0 0 0.25rem 0;
+}
+
+.pieceSpecs {
+  font-size: 0.74rem;
+  color: var(--gold-primary, #d7bc85);
+  letter-spacing: 0.06em;
+  margin-bottom: 0.25rem;
+}
+
+.piecePriceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.piecePriceInr {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #f2ede3;
+}
+
+.piecePriceUsd {
+  font-size: 0.8rem;
+  color: #8c8980;
+}
+
+/* Form Sections */
+.formSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sectionHeading {
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c9bea7;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.sectionHeading::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.inputGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+}
+
+.inputGridFull {
+  grid-column: 1 / -1;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.inputLabel {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a8a294;
+}
+
+.inputField,
+.selectField {
+  background: #191a15;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  padding: 0.75rem 0.95rem;
+  font-size: 0.88rem;
+  color: #f2ede3;
+  outline: none;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.inputField:focus,
+.selectField:focus {
+  border-color: var(--gold-primary, #d7bc85);
+  box-shadow: 0 0 10px rgba(215, 188, 133, 0.2);
+  background: #1d1e18;
+}
+
+.textareaField {
+  background: #191a15;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  padding: 0.75rem 0.95rem;
+  font-size: 0.88rem;
+  color: #f2ede3;
+  outline: none;
+  min-height: 65px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.textareaField:focus {
+  border-color: var(--gold-primary, #d7bc85);
+  box-shadow: 0 0 10px rgba(215, 188, 133, 0.2);
+}
+
+/* Payment Cards Selection */
+.paymentGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.paymentOption {
+  background: #171813;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.paymentOption:hover {
+  border-color: rgba(215, 188, 133, 0.4);
+}
+
+.paymentOption.selectedPayment {
+  border-color: var(--gold-primary, #d7bc85);
+  background: rgba(215, 188, 133, 0.08);
+  box-shadow: 0 0 12px rgba(215, 188, 133, 0.15);
+}
+
+.paymentRadio {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #555;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.selectedPayment .paymentRadio {
+  border-color: var(--gold-primary, #d7bc85);
+}
+
+.selectedPayment .paymentRadio::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold-primary, #d7bc85);
+}
+
+.paymentName {
+  font-size: 0.82rem;
+  color: #f2ede3;
+  font-weight: 500;
+  display: block;
+}
+
+.paymentSub {
+  font-size: 0.68rem;
+  color: #8c8980;
+  display: block;
+}
+
+/* Assurance Row */
+.assuranceRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  background: rgba(215, 188, 133, 0.05);
+  border: 1px dashed rgba(215, 188, 133, 0.25);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  text-align: center;
+}
+
+.assuranceItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.7rem;
+  color: #c9bea7;
+}
+
+.assuranceItem strong {
+  color: var(--gold-primary, #d7bc85);
+  font-weight: 600;
+}
+
+/* Footer / Actions */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 1.25rem 2rem;
+  background: rgba(20, 21, 18, 0.98);
+  gap: 1rem;
+}
+
+.footerTotal {
+  display: flex;
+  flex-direction: column;
+}
+
+.totalLabel {
+  font-size: 0.7rem;
+  color: #8c8980;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.totalAmount {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #f2ede3;
+}
+
+.submitBtn {
+  background: var(--gold-primary, #d7bc85);
+  color: #111210;
+  border: none;
+  padding: 0.95rem 2rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.submitBtn:hover:not(:disabled) {
+  background: var(--gold-hover, #e5cca0);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(215, 188, 133, 0.35);
+}
+
+.submitBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Success Confirmation Screen */
+.successScreen {
+  padding: 3rem 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.successIconBadge {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: #34d399;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulseSuccess 2s infinite ease;
+}
+
+@keyframes pulseSuccess {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.4); }
+  50% { transform: scale(1.05); box-shadow: 0 0 0 14px rgba(52, 211, 153, 0); }
+}
+
+.successTitle {
+  font-family: var(--font-serif, "Cormorant Garamond", Georgia, serif);
+  font-size: 2rem;
+  color: #f2ede3;
+  margin: 0;
+}
+
+.orderIdPill {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--gold-primary, #d7bc85);
+  background: rgba(215, 188, 133, 0.12);
+  border: 1px solid rgba(215, 188, 133, 0.3);
+  padding: 0.4rem 1.2rem;
+  border-radius: 20px;
+  letter-spacing: 0.1em;
+}
+
+.successDesc {
+  max-width: 520px;
+  font-size: 0.88rem;
+  color: #b6b0a4;
+  line-height: 1.6;
+}
+
+.liveFeedAlert {
+  background: rgba(215, 188, 133, 0.08);
+  border: 1px solid rgba(215, 188, 133, 0.3);
+  padding: 0.85rem 1.25rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  color: #e5cca0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 520px;
+}
+
+.doneBtn {
+  background: var(--gold-primary, #d7bc85);
+  color: #111210;
+  border: none;
+  padding: 0.85rem 2rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-top: 0.5rem;
+}
+
+.doneBtn:hover {
+  background: #e5cca0;
+}
+
+@media (max-width: 640px) {
+  .inputGrid,
+  .paymentGrid,
+  .assuranceRow {
+    grid-template-columns: 1fr;
+  }
+
+  .body {
+    padding: 1.25rem;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .submitBtn {
+    justify-content: center;
+  }
+}

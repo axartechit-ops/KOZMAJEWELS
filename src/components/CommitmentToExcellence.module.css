@@ -1,0 +1,288 @@
+.section {
+  padding: 6.5rem 0 5.5rem;
+  background-color: #0e0f0d;
+  border-top: 1px solid #1c1d1a;
+  position: relative;
+  overflow: hidden;
+}
+
+.section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 250px;
+  background: radial-gradient(ellipse at top, rgba(215, 188, 133, 0.05), transparent 70%);
+  pointer-events: none;
+}
+
+.container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.header {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 3.8rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--gold-primary);
+  text-transform: uppercase;
+  margin-bottom: 0.85rem;
+}
+
+.goldDot {
+  font-size: 0.65rem;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: 2.6rem;
+  font-weight: 400;
+  color: var(--text-ivory);
+  letter-spacing: -0.01em;
+  margin-bottom: 1rem;
+  line-height: 1.25;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  font-weight: 300;
+  line-height: 1.65;
+}
+
+/* 6 Grid items */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.8rem;
+  margin-bottom: 3.5rem;
+}
+
+.card {
+  background: #141512;
+  border: 1px solid #1e201a;
+  padding: 2.2rem 1.8rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  border-radius: 4px;
+}
+
+.card:hover {
+  border-color: rgba(215, 188, 133, 0.35);
+  background: #181915;
+  transform: translateY(-5px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+}
+
+.cardTop {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.2rem;
+}
+
+.badge {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+  background: rgba(215, 188, 133, 0.1);
+  padding: 0.25rem 0.55rem;
+  border-radius: 2px;
+  border: 1px solid rgba(215, 188, 133, 0.2);
+}
+
+.highlightText {
+  font-size: 0.7rem;
+  color: #4ade80;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* Icon */
+.iconWrapper {
+  width: 88px;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-primary);
+  margin-bottom: 1.4rem;
+  transition: transform 0.35s ease;
+}
+
+.card:hover .iconWrapper {
+  transform: scale(1.1);
+  color: var(--gold-hover);
+}
+
+.iconSvg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+}
+
+.cardTitle {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--text-ivory);
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+
+.cardDescription {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  font-weight: 300;
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+}
+
+.cardFooter {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.cardFooterLine {
+  height: 1px;
+  width: 30px;
+  background: rgba(215, 188, 133, 0.25);
+}
+
+.verifiedCheck {
+  font-size: 0.68rem;
+  color: var(--gold-primary);
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+
+/* Concierge callout banner */
+.conciergeBar {
+  background: linear-gradient(135deg, #131b1d 0%, #0d272d 100%);
+  border: 1px solid rgba(215, 188, 133, 0.3);
+  border-radius: 6px;
+  padding: 2.2rem 2.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
+}
+
+.conciergeContent {
+  max-width: 650px;
+}
+
+.conciergeBadge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #4ade80;
+  margin-bottom: 0.5rem;
+}
+
+.conciergeTitle {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 400;
+  color: #ffffff;
+  margin-bottom: 0.45rem;
+}
+
+.conciergeText {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.55;
+}
+
+.consultBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.95rem 1.8rem;
+  background: var(--gold-primary);
+  color: #111210;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  border-radius: 3px;
+  white-space: nowrap;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 18px rgba(215, 188, 133, 0.25);
+}
+
+.consultBtn:hover {
+  background: var(--gold-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(215, 188, 133, 0.4);
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .conciergeBar {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .conciergeContent {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 4.5rem 0 3.5rem;
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .conciergeBar {
+    padding: 1.5rem;
+  }
+
+  .consultBtn {
+    width: 100%;
+    justify-content: center;
+  }
+}

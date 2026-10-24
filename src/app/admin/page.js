@@ -1596,6 +1596,33 @@ export default function AdminPage() {
           </div>
         )}
 
+        {/* Mobile Section Quick Switcher (visible on mobile/tablet) */}
+        <div className={styles.mobileTabSelector}>
+          <label htmlFor="admin-section-select" className={styles.mobileTabLabel}>
+            Select Management Section:
+          </label>
+          <div className={styles.mobileSelectWrap}>
+            <select
+              id="admin-section-select"
+              value={activeTab}
+              onChange={(e) => setActiveTab(e.target.value)}
+              className={styles.mobileSelect}
+            >
+              <option value="slider">✦ Hero Slider &amp; Ads ({heroSlides.length})</option>
+              <option value="add">+ Add New Ring</option>
+              <option value="catalog">Manage Catalog ({allRings.length})</option>
+              <option value="lab-grown">💎 Lab Grown ({labGrownRings.length})</option>
+              <option value="moissanite">✨ Moissanite ({moissaniteRings.length})</option>
+              <option value="shapes">Inventory by Shape</option>
+              <option value="inquiries">Customer Inquiries ({inquiries.length})</option>
+              <option value="orders">Client Orders ({orders.length})</option>
+              <option value="contact">📍 Contact &amp; Address</option>
+              <option value="commissions">🌍 Client Commissions ({commissionsConfig?.items?.length || 0})</option>
+              <option value="featured-edit">✨ Pieces to Keep Close ({featuredEditConfig?.items?.length || 0})</option>
+            </select>
+          </div>
+        </div>
+
         {/* Dashboard Tabs */}
         <nav className={styles.dashboardTabs}>
           <button

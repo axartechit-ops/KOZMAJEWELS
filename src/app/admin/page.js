@@ -1450,6 +1450,7 @@ export default function AdminPage() {
       <div className={styles.loginWrapper}>
         <div className={styles.loginCard}>
           <div className={styles.loginHeader}>
+            <img src="/icon.svg" alt="KOZMA JEWELS" style={{ width: '48px', height: '48px', borderRadius: '12px', margin: '0 auto 12px', display: 'block', boxShadow: '0 4px 16px rgba(0,0,0,0.5)' }} />
             <div className={styles.loginLogo}>KOZMAJEWELS</div>
             <div className={styles.loginSublogo}>FINE JEWELLERY ATELIER</div>
             <h1 className={styles.loginTitle}>Admin Portal Login</h1>
@@ -1521,7 +1522,8 @@ export default function AdminPage() {
     <div className={styles.adminContainer}>
       {/* Top Header */}
       <header className={styles.topNav}>
-        <div className={styles.brandArea}>
+        <div className={styles.brandArea} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <img src="/icon.svg" alt="KOZMA JEWELS" style={{ width: '30px', height: '30px', borderRadius: '7px', boxShadow: '0 2px 8px rgba(0,0,0,0.4)' }} />
           <span className={styles.portalTitle}>KOZMAJEWELS ATELIER PORTAL</span>
           <span className={styles.sessionBadge}>Logged in as Administrator</span>
           

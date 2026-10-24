@@ -75,8 +75,11 @@ export default function Footer({ onOpenInquire, onOpenStory, onOpenCraftsmanship
           {/* Brand Info & Atelier Contact */}
           <div className={styles.brandCol}>
             <Link href="/" className={styles.brandLogoGroup}>
-              <span className={styles.logo}>KOZMA</span>
-              <span className={styles.logoJewels}>JEWELS</span>
+              <img src="/icon.svg" alt="KOZMA JEWELS" className={styles.footerLogoIcon} width="40" height="40" />
+              <div className={styles.brandTextWrap}>
+                <span className={styles.logo}>KOZMA</span>
+                <span className={styles.logoJewels}>JEWELS</span>
+              </div>
             </Link>
             <p className={styles.brandBio}>
               Handcrafting timeless heirloom engagement rings, lab-grown solitaires, and bespoke diamond jewellery in solid gold and platinum.

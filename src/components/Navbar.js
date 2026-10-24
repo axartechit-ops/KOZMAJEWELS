@@ -34,8 +34,11 @@ export default function Navbar({ onOpenInquire, wishlistCount = 0, cartCount = 0
       <div className={styles.navContainer}>
         {/* Brand Logo */}
         <Link href="/" className={styles.brand}>
-          <span className={styles.brandName}>KOZMA</span>
-          <span className={styles.brandSub}>JEWELS</span>
+          <img src="/icon.svg" alt="KOZMA JEWELS" className={styles.brandLogoIcon} width="36" height="36" />
+          <div className={styles.brandTextGroup}>
+            <span className={styles.brandName}>KOZMA</span>
+            <span className={styles.brandSub}>JEWELS</span>
+          </div>
         </Link>
 
         {/* Desktop Navigation */}

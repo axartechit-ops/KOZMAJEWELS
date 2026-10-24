@@ -77,8 +77,11 @@ export default function ContactPage() {
       {/* Top Header Navigation */}
       <header className={styles.topNav}>
         <Link href="/" className={styles.brand}>
-          <span className={styles.brandName}>KOZMA</span>
-          <span className={styles.brandSub}>JEWELS</span>
+          <img src="/icon.svg" alt="KOZMA JEWELS" className={styles.brandLogoIcon} width="36" height="36" />
+          <div className={styles.brandTextGroup}>
+            <span className={styles.brandName}>KOZMA</span>
+            <span className={styles.brandSub}>JEWELS</span>
+          </div>
         </Link>
 
         <Link href="/" className={styles.backHomeLink}>

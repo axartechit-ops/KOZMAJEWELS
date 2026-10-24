@@ -140,10 +140,29 @@
 
 .brandLogoGroup {
   display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
+  align-items: center;
+  gap: 0.85rem;
   margin-bottom: 0.85rem;
   text-decoration: none;
+}
+
+.footerLogoIcon {
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
+  object-fit: contain;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), 0 0 10px rgba(215, 188, 133, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.brandLogoGroup:hover .footerLogoIcon {
+  transform: scale(1.05);
+}
+
+.brandTextWrap {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
 }
 
 .logo {

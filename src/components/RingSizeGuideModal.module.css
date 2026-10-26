@@ -190,3 +190,40 @@
 .doneBtn:hover {
   background: linear-gradient(135deg, #dfbc45 0%, #b89833 100%);
 }
+
+@media (max-width: 640px) {
+  .backdrop {
+    padding: 0.75rem;
+  }
+
+  .header {
+    padding: 1.15rem 1.25rem;
+  }
+
+  .titleArea h3 {
+    font-size: 1.25rem;
+  }
+
+  .body {
+    padding: 1.25rem 1rem;
+  }
+
+  .footer {
+    padding: 1rem 1.25rem;
+    flex-direction: column;
+    gap: 0.85rem;
+    align-items: stretch;
+  }
+
+  .doneBtn {
+    width: 100%;
+    padding: 0.8rem;
+    text-align: center;
+  }
+
+  .sizeTable th,
+  .sizeTable td {
+    padding: 0.55rem 0.65rem;
+    font-size: 0.75rem;
+  }
+}

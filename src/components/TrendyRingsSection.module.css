@@ -527,8 +527,41 @@
 }
 
 @media (max-width: 520px) {
+  .section {
+    padding: 3.5rem 0 2.5rem;
+  }
+
+  .title {
+    font-size: 1.65rem;
+  }
+
+  .subtitle {
+    font-size: 0.85rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .slider {
+    gap: 1rem;
+    padding: 0.5rem 1rem 1.25rem;
+    scroll-padding: 0 1rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
   .card {
-    flex: 0 0 85%;
-    min-width: 260px;
+    flex: 0 0 82%;
+    min-width: 250px;
+    border-radius: 8px;
+  }
+
+  .cardContent {
+    padding: 1rem 0.95rem;
+  }
+
+  .productName {
+    font-size: 1rem;
+  }
+
+  .mainPrice {
+    font-size: 1.1rem;
   }
 }

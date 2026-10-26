@@ -39,6 +39,50 @@ function ProductDetailContent({ params }) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
 
+  // Mobile Touch Swipe Handling
+  const [touchStartX, setTouchStartX] = useState(null);
+  const [touchEndX, setTouchEndX] = useState(null);
+
+  const handleTouchStart = (e) => {
+    if (e.targetTouches && e.targetTouches.length > 0) {
+      setTouchStartX(e.targetTouches[0].clientX);
+      setTouchEndX(e.targetTouches[0].clientX);
+    }
+  };
+
+  const handleTouchMove = (e) => {
+    if (e.targetTouches && e.targetTouches.length > 0) {
+      setTouchEndX(e.targetTouches[0].clientX);
+    }
+  };
+
+  const handleTouchEnd = () => {
+    if (touchStartX === null || touchEndX === null) return;
+    const distance = touchStartX - touchEndX;
+    const threshold = 40;
+    if (distance > threshold && mediaList.length > 1) {
+      setSelectedMediaIdx((prev) => (prev + 1) % mediaList.length);
+    } else if (distance < -threshold && mediaList.length > 1) {
+      setSelectedMediaIdx((prev) => (prev - 1 + mediaList.length) % mediaList.length);
+    }
+    setTouchStartX(null);
+    setTouchEndX(null);
+  };
+
+  const handlePrevMedia = (e) => {
+    e.stopPropagation();
+    if (mediaList.length > 1) {
+      setSelectedMediaIdx((prev) => (prev - 1 + mediaList.length) % mediaList.length);
+    }
+  };
+
+  const handleNextMedia = (e) => {
+    e.stopPropagation();
+    if (mediaList.length > 1) {
+      setSelectedMediaIdx((prev) => (prev + 1) % mediaList.length);
+    }
+  };
+
   // Storefront Global State
   const [wishlist, setWishlist] = useState([]);
   const [cart, setCart] = useState([]);
@@ -256,6 +300,9 @@ function ProductDetailContent({ params }) {
                   const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
                   setZoomPosition({ x, y });
                 }}
+                onTouchStart={handleTouchStart}
+                onTouchMove={handleTouchMove}
+                onTouchEnd={handleTouchEnd}
                 onClick={() => {
                   if (currentMedia?.type !== 'video') setLightboxOpen(true);
                 }}
@@ -299,6 +346,37 @@ function ProductDetailContent({ params }) {
                     <>{selectedCarat} CT · {selectedMetal.split(' ')[0]}</>
                   )}
                 </div>
+
+                {/* Media Counter Badge */}
+                <div className={styles.mediaCounterBadge}>
+                  {selectedMediaIdx + 1} / {mediaList.length}
+                </div>
+
+                {/* Floating Chevron Navigation Arrows (Mobile & Desktop) */}
+                {mediaList.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      className={`${styles.mediaNavBtn} ${styles.mediaNavPrev}`}
+                      onClick={handlePrevMedia}
+                      aria-label="Previous view"
+                    >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                        <polyline points="15 18 9 12 15 6" />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      className={`${styles.mediaNavBtn} ${styles.mediaNavNext}`}
+                      onClick={handleNextMedia}
+                      aria-label="Next view"
+                    >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                        <polyline points="9 18 15 12 9 6" />
+                      </svg>
+                    </button>
+                  </>
+                )}
 
                 {isHoveringZoom && currentMedia?.type !== 'video' && (
                   <div className={styles.loupeIndicator}>
@@ -441,6 +519,14 @@ function ProductDetailContent({ params }) {
                   <span className={styles.compareUsd}>{compareUsd}</span>
                   <span className={styles.taxNote}>· All Duties, Taxes &amp; Transit Insurance Included</span>
                 </div>
+              </div>
+
+              {/* Quick Reassurance Pill Bar (Mobile & Desktop) */}
+              <div className={styles.quickReassuranceBar}>
+                <span className={styles.reassurancePill}>✦ Free Armored Delivery</span>
+                <span className={styles.reassurancePill}>✦ IGI Certified</span>
+                <span className={styles.reassurancePill}>✦ 30-Day Returns</span>
+                <span className={styles.reassurancePill}>✦ 100% Cash on Delivery</span>
               </div>
 
               {/* 4Cs GEMOLOGICAL BENCHMARK */}
@@ -808,6 +894,49 @@ function ProductDetailContent({ params }) {
           </section>
         </div>
       </main>
+
+      {/* MOBILE STICKY BOTTOM ACTION BAR */}
+      <div className={styles.mobileStickyBar}>
+        <div className={styles.mobileStickyInfo}>
+          <div className={styles.mobileStickyPrice}>{displayInr}</div>
+          <div className={styles.mobileStickySubtitle}>
+            {selectedCarat} Ct · {selectedMetal.split(' ')[0]}
+          </div>
+        </div>
+        <div className={styles.mobileStickyActions}>
+          <button
+            type="button"
+            className={styles.mobileStickyBagBtn}
+            onClick={handleAddToCart}
+            aria-label="Add to Selection Bag"
+            title="Add to Selection Bag"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            className={styles.mobileStickyInquireBtn}
+            onClick={handleInquire}
+            aria-label="Atelier Concierge Inquiry"
+            title="Concierge"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            className={styles.mobileStickyOrderBtn}
+            onClick={() => setOrderModalOpen(true)}
+          >
+            <span>COMMISSION NOW</span>
+          </button>
+        </div>
+      </div>
 
       {/* Footer */}
       <Footer

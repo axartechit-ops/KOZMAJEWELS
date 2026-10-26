@@ -144,6 +144,14 @@
   flex-wrap: wrap;
 }
 
+.filterGroupsContainer {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
 .filterGroup {
   display: flex;
   align-items: center;
@@ -650,17 +658,324 @@
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   .backdrop {
     padding: 0.5rem;
+    align-items: center;
   }
 
   .modal {
     max-height: 96vh;
+    height: 96vh;
+    border-radius: 10px;
+    width: 100%;
+  }
+
+  .modalHeader {
+    padding: 1rem 1.15rem 0.85rem;
+    gap: 0.75rem;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .headerRight {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    z-index: 5;
+  }
+
+  .closeButton {
+    width: 36px;
+    height: 36px;
+  }
+
+  .headerLeft {
+    gap: 0.75rem;
+    padding-right: 2.5rem;
+    align-items: flex-start;
+  }
+
+  .shapeBadge {
+    width: 46px;
+    height: 46px;
     border-radius: 8px;
+  }
+
+  .shapeBadge svg {
+    width: 30px !important;
+    height: 30px !important;
+  }
+
+  .eyebrowRow {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .eyebrow {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+  }
+
+  .ratioPill {
+    font-size: 0.6rem;
+    padding: 0.1rem 0.35rem;
+  }
+
+  .title {
+    font-size: 1.35rem;
+    margin: 0 0 0.2rem 0;
+    line-height: 1.25;
+  }
+
+  .shapeDesc {
+    font-size: 0.76rem;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Filter Toolbar */
+  .filterToolbar {
+    padding: 0.65rem 1rem;
+    gap: 0.5rem;
+    flex-direction: column;
+    align-items: stretch;
+    flex-shrink: 0;
+  }
+
+  .filterGroupsContainer {
+    flex-direction: column;
+    gap: 0.45rem;
+    width: 100%;
+  }
+
+  .filterGroup {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .filterGroupLabel {
+    flex-shrink: 0;
+    min-width: 68px;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--text-faint, #8a867c);
+  }
+
+  .chipRow {
+    display: flex;
+    gap: 0.35rem;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    padding: 2px 2px 4px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    flex: 1;
+  }
+
+  .chipRow::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filterChip {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 0.32rem 0.7rem;
+    font-size: 0.68rem;
+    border-radius: 9999px;
+  }
+
+  .countBadge {
+    margin-left: 0;
+    font-size: 0.68rem;
+    text-align: right;
+    letter-spacing: 0.08em;
+    padding-top: 0.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  /* Modal Body & Ring Cards */
+  .modalBody {
+    padding: 0.85rem 1rem;
+    flex: 1;
   }
 
   .ringsGrid {
     grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+
+  .ringCard {
+    border-radius: 8px;
+  }
+
+  .imageBox {
+    aspect-ratio: 16 / 11;
+    max-height: 250px;
+  }
+
+  .hoverQuickBar {
+    display: none;
+  }
+
+  .cardContent {
+    padding: 0.85rem 0.95rem 0.95rem;
+  }
+
+  .specsText {
+    font-size: 0.64rem;
+  }
+
+  .ringName {
+    font-size: 1.05rem;
+    line-height: 1.3;
+  }
+
+  .pricingBox {
+    padding-top: 0.45rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .priceVal {
+    font-size: 1.12rem;
+  }
+
+  .actionRow {
+    gap: 0.45rem;
+  }
+
+  .orderBtn {
+    padding: 0.65rem 0.5rem;
+    font-size: 0.72rem;
+  }
+
+  .inquireBtn {
+    padding: 0.65rem 0.5rem;
+    font-size: 0.7rem;
+  }
+
+  .cartIconBtn {
+    width: 38px;
+    height: 38px;
+  }
+
+  /* Modal Footer */
+  .modalFooter {
+    padding: 0.75rem 1rem max(0.75rem, env(safe-area-inset-bottom));
+    gap: 0.6rem;
+    flex-direction: column;
+    align-items: stretch;
+    flex-shrink: 0;
+  }
+
+  .footerNote {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem 0.6rem;
+    font-size: 0.68rem;
+    color: var(--text-faint, #8a867c);
+    text-align: center;
+    line-height: 1.35;
+  }
+
+  .footerDivider {
+    display: inline;
+    color: rgba(215, 188, 133, 0.3);
+  }
+
+  .bespokeInquireLink {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    text-align: center;
+    padding: 0.65rem 1rem;
+    background: rgba(215, 188, 133, 0.08);
+    border: 1px solid rgba(215, 188, 133, 0.28);
+    border-radius: 4px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--gold-primary, #d7bc85);
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .bespokeInquireLink:hover,
+  .bespokeInquireLink:active {
+    background: rgba(215, 188, 133, 0.16);
+    border-color: var(--gold-primary, #d7bc85);
+    text-decoration: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .backdrop {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .modal {
+    max-height: 97vh;
+    height: 97vh;
+    border-radius: 14px 14px 0 0;
+    border-bottom: none;
+    border-left: none;
+    border-right: none;
+  }
+
+  .modalHeader {
+    padding: 0.85rem 0.85rem 0.75rem;
+  }
+
+  .filterToolbar {
+    padding: 0.6rem 0.85rem;
+  }
+
+  .modalBody {
+    padding: 0.75rem 0.85rem;
+  }
+
+  .modalFooter {
+    padding: 0.65rem 0.85rem max(0.65rem, env(safe-area-inset-bottom));
+  }
+
+  .footerDivider {
+    display: none;
+  }
+
+  .footerNote {
+    flex-direction: column;
+    gap: 0.2rem;
+    font-size: 0.64rem;
+  }
+
+  .shapeBadge {
+    width: 40px;
+    height: 40px;
+  }
+
+  .shapeBadge svg {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  .title {
+    font-size: 1.25rem;
+  }
+
+  .imageBox {
+    aspect-ratio: 4 / 3;
+    max-height: 220px;
   }
 }

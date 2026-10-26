@@ -240,3 +240,62 @@
     border-radius: 2px;
   }
 }
+
+@media (max-width: 640px) {
+  .navContainer {
+    height: 70px;
+    padding: 0 1rem;
+  }
+
+  .brandLogoIcon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .brandName {
+    font-size: 1.25rem;
+    letter-spacing: 0.12em;
+  }
+
+  .brandSub {
+    font-size: 0.48rem;
+    letter-spacing: 0.2em;
+    margin-top: 2px;
+  }
+
+  .navActions {
+    gap: 0.4rem;
+  }
+
+  .badge {
+    height: 32px;
+    padding: 0 8px;
+    font-size: 0.7rem;
+    gap: 4px;
+  }
+
+  .iconButton {
+    width: 32px;
+    height: 32px;
+  }
+
+  .mobileMenuToggle {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (max-width: 360px) {
+  .brandName {
+    font-size: 1.05rem;
+    letter-spacing: 0.08em;
+  }
+
+  .brandSub {
+    display: none;
+  }
+
+  .badge span:not(:last-child) {
+    display: none;
+  }
+}

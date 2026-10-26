@@ -91,37 +91,39 @@ export default function ShapeRingsModal({
 
         {/* Filter Toolbar */}
         <div className={styles.filterToolbar}>
-          {/* Metal Filter Pills */}
-          <div className={styles.filterGroup}>
-            <span className={styles.filterGroupLabel}>Metal:</span>
-            <div className={styles.chipRow}>
-              {metals.map((metal) => (
-                <button
-                  key={metal}
-                  type="button"
-                  className={`${styles.filterChip} ${selectedMetal === metal ? styles.activeFilter : ''}`}
-                  onClick={() => setSelectedMetal(metal)}
-                >
-                  {metal}
-                </button>
-              ))}
+          <div className={styles.filterGroupsContainer}>
+            {/* Metal Filter Pills */}
+            <div className={styles.filterGroup}>
+              <span className={styles.filterGroupLabel}>Metal:</span>
+              <div className={styles.chipRow}>
+                {metals.map((metal) => (
+                  <button
+                    key={metal}
+                    type="button"
+                    className={`${styles.filterChip} ${selectedMetal === metal ? styles.activeFilter : ''}`}
+                    onClick={() => setSelectedMetal(metal)}
+                  >
+                    {metal}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
 
-          {/* Stone Type Filter */}
-          <div className={styles.filterGroup}>
-            <span className={styles.filterGroupLabel}>Collection:</span>
-            <div className={styles.chipRow}>
-              {stoneTypes.map((type) => (
-                <button
-                  key={type}
-                  type="button"
-                  className={`${styles.filterChip} ${selectedStoneType === type ? styles.activeFilter : ''}`}
-                  onClick={() => setSelectedStoneType(type)}
-                >
-                  {type}
-                </button>
-              ))}
+            {/* Stone Type Filter */}
+            <div className={styles.filterGroup}>
+              <span className={styles.filterGroupLabel}>Collection:</span>
+              <div className={styles.chipRow}>
+                {stoneTypes.map((type) => (
+                  <button
+                    key={type}
+                    type="button"
+                    className={`${styles.filterChip} ${selectedStoneType === type ? styles.activeFilter : ''}`}
+                    onClick={() => setSelectedStoneType(type)}
+                  >
+                    {type}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 

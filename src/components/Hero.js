@@ -19,6 +19,7 @@ export default function Hero({
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [touchStartX, setTouchStartX] = useState(null);
+  const [touchStartY, setTouchStartY] = useState(null);
   const timerRef = useRef(null);
 
   const safeIndex = slides.length > 0 ? currentIndex % slides.length : 0;
@@ -96,22 +97,31 @@ export default function Hero({
     }
   };
 
-  // Touch swipe support for mobile
+  // Touch swipe support for mobile (with vertical scroll detection)
   const handleTouchStart = (e) => {
-    setTouchStartX(e.touches[0].clientX);
+    if (e.touches && e.touches[0]) {
+      setTouchStartX(e.touches[0].clientX);
+      setTouchStartY(e.touches[0].clientY);
+    }
   };
 
   const handleTouchEnd = (e) => {
-    if (touchStartX === null) return;
+    if (touchStartX === null || touchStartY === null) return;
     const touchEndX = e.changedTouches[0].clientX;
-    const diff = touchStartX - touchEndX;
+    const touchEndY = e.changedTouches[0].clientY;
+    const diffX = touchStartX - touchEndX;
+    const diffY = touchStartY - touchEndY;
 
-    if (diff > 45) {
-      handleNext();
-    } else if (diff < -45) {
-      handlePrev();
+    // Only swipe if horizontal intent is clear and dominates vertical scrolling
+    if (Math.abs(diffX) > 40 && Math.abs(diffX) > Math.abs(diffY) * 1.25) {
+      if (diffX > 0) {
+        handleNext();
+      } else {
+        handlePrev();
+      }
     }
     setTouchStartX(null);
+    setTouchStartY(null);
   };
 
   return (
@@ -243,6 +253,51 @@ export default function Hero({
               </div>
             </div>
 
+            {/* Slider Navigation Arrows & Play/Pause */}
+            <div className={styles.navArrows}>
+              <button
+                type="button"
+                className={styles.arrowButton}
+                onClick={handlePrev}
+                aria-label="Previous Slide"
+                title="Previous Slide"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M15 18l-6-6 6-6" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                className={styles.arrowButton}
+                onClick={handleNext}
+                aria-label="Next Slide"
+                title="Next Slide"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M9 18l6-6-6-6" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                className={styles.playPauseButton}
+                onClick={() => setIsPlaying(!isPlaying)}
+                aria-label={isPlaying ? "Pause Slideshow" : "Play Slideshow"}
+                title={isPlaying ? "Pause" : "Play"}
+              >
+                {isPlaying ? (
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="6" y="4" width="4" height="16" />
+                    <rect x="14" y="4" width="4" height="16" />
+                  </svg>
+                ) : (
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="5 3 19 12 5 21 5 3" />
+                  </svg>
+                )}
+              </button>
+            </div>
           </div>
         </div>
       )}

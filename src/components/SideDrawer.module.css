@@ -228,3 +228,21 @@
   border-color: #c5a059;
 }
 
+@media (max-width: 480px) {
+  .drawer {
+    max-width: 100%;
+  }
+
+  .header {
+    padding: 1.25rem 1.25rem;
+  }
+
+  .contentList {
+    padding: 1.25rem 1.25rem;
+  }
+
+  .footer {
+    padding: 1.25rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom, 0px)) 1.25rem;
+  }
+}
+

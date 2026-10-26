@@ -378,6 +378,7 @@ export default function QuickViewModal({
                           src={media.poster || product.image}
                           alt="Video thumbnail"
                           fill
+                          sizes="80px"
                           className={styles.thumbImg}
                         />
                         <div className={styles.videoBadgeOverlay}>
@@ -392,6 +393,7 @@ export default function QuickViewModal({
                         src={media.src}
                         alt={`${product.name} view ${idx + 1}`}
                         fill
+                        sizes="80px"
                         className={styles.thumbImg}
                       />
                     )}

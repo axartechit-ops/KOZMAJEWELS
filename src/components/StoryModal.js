@@ -35,6 +35,7 @@ export default function StoryModal({ isOpen, onClose, type = 'story' }) {
             src={isCraft ? '/images/craft.jpg' : '/images/studio.jpg'}
             alt="Atelier craft"
             fill
+            sizes="(max-width: 768px) 100vw, 600px"
             style={{ objectFit: 'cover' }}
           />
         </div>

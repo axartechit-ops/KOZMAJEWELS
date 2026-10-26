@@ -514,6 +514,24 @@
 }
 
 @media (max-width: 640px) {
+  .backdrop {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .modal {
+    max-height: 96vh;
+    height: 96vh;
+    border-radius: 16px 16px 0 0;
+    border-bottom: none;
+    border-left: none;
+    border-right: none;
+  }
+
+  .header {
+    padding: 1rem 1.25rem 0.85rem;
+  }
+
   .inputGrid,
   .paymentGrid,
   .assuranceRow {
@@ -521,12 +539,13 @@
   }
 
   .body {
-    padding: 1.25rem;
+    padding: 1rem 1.15rem;
   }
 
   .footer {
     flex-direction: column;
     align-items: stretch;
+    padding: 0.85rem 1.15rem max(0.85rem, env(safe-area-inset-bottom));
   }
 
   .submitBtn {

@@ -913,3 +913,303 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 768px) {
+  .backdrop {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .modal {
+    max-height: 96vh;
+    height: 96vh;
+    width: 100%;
+    border-radius: 14px 14px 0 0;
+    border-bottom: none;
+    border-left: none;
+    border-right: none;
+  }
+
+  /* Top Control Bar */
+  .topBar {
+    padding: 0.75rem 1rem;
+    gap: 0.5rem;
+  }
+
+  .badgeRow {
+    gap: 0.35rem;
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .vintageBadge {
+    font-size: 0.62rem;
+    padding: 0.25rem 0.5rem;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+
+  .skuBadgeBtn {
+    font-size: 0.64rem;
+    padding: 0.25rem 0.5rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topActions {
+    gap: 0.35rem;
+    flex-shrink: 0;
+  }
+
+  .actionIconBtn {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+  }
+
+  .fullPageLink {
+    height: 34px;
+    padding: 0 0.65rem;
+    font-size: 0.68rem;
+    gap: 0.3rem;
+  }
+
+  .closeButton {
+    width: 34px;
+    height: 34px;
+  }
+
+  /* Gallery Section */
+  .gallerySection {
+    padding: 0.85rem 1rem;
+  }
+
+  .mainImageWrapper {
+    aspect-ratio: 4 / 3;
+    max-height: 240px;
+    margin-bottom: 0.65rem;
+    border-radius: 6px;
+  }
+
+  .thumbnailRow {
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .thumbnailRow::-webkit-scrollbar {
+    display: none;
+  }
+
+  .thumbBtn {
+    width: 58px;
+    height: 58px;
+  }
+
+  .trustBanner {
+    padding-top: 0.85rem;
+    gap: 0.5rem;
+  }
+
+  .trustItem {
+    font-size: 0.72rem;
+    gap: 0.5rem;
+  }
+
+  /* Info Section */
+  .infoSection {
+    padding: 1rem 1rem calc(2rem + env(safe-area-inset-bottom, 20px));
+  }
+
+  .title {
+    font-size: 1.35rem;
+    line-height: 1.25;
+    margin-bottom: 0.25rem;
+  }
+
+  .subtitle {
+    font-size: 0.78rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .priceContainer {
+    padding: 0.85rem 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .activePriceInr {
+    font-size: 1.55rem;
+  }
+
+  .comparePriceInr {
+    font-size: 1rem;
+  }
+
+  .priceUsdRow {
+    font-size: 0.78rem;
+    gap: 0.45rem;
+  }
+
+  .diamondSpecsBar {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+    padding: 0.65rem 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .descriptionText {
+    font-size: 0.84rem;
+    line-height: 1.6;
+    margin-bottom: 1.15rem;
+  }
+
+  .selectorGroup {
+    margin-bottom: 1.1rem;
+  }
+
+  .metalChips {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.45rem;
+  }
+
+  .metalChip {
+    width: 100%;
+    justify-content: center;
+    padding: 0.5rem 0.65rem;
+    font-size: 0.74rem;
+  }
+
+  .caratChips {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.45rem;
+  }
+
+  .caratChip {
+    width: 100%;
+    text-align: center;
+    padding: 0.5rem 0.35rem;
+    font-size: 0.76rem;
+  }
+
+  .sizeRow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.45rem;
+  }
+
+  .sizeSelect {
+    width: 100%;
+    min-width: unset;
+  }
+
+  .sizeHelper {
+    font-size: 0.72rem;
+  }
+
+  .deliveryEstimator {
+    padding: 0.65rem 0.85rem;
+    font-size: 0.74rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .specsTabsContainer {
+    margin: 1rem 0 1.25rem 0;
+  }
+
+  .tabNav {
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tabNav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tabBtn {
+    padding: 0.65rem 0.85rem;
+    font-size: 0.7rem;
+    flex-shrink: 0;
+  }
+
+  .tabContent {
+    padding: 0.85rem 1rem;
+  }
+
+  .specRow {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .specKey {
+    font-size: 0.68rem;
+    color: #8c877e;
+  }
+
+  .specVal {
+    font-size: 0.8rem;
+    color: #f2ede3;
+    text-align: left;
+    line-height: 1.35;
+  }
+
+  .orderNowBtn {
+    padding: 13px 12px;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.35;
+  }
+
+  .inquireBtn {
+    padding: 12px 12px;
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+  }
+
+  .secondaryBtnRow {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .bagBtn, .wishlistBtn {
+    padding: 12px;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+@media (max-width: 480px) {
+  .vintageBadge {
+    display: none;
+  }
+
+  .fullPageLink span {
+    display: none;
+  }
+
+  .fullPageLink {
+    width: 34px;
+    padding: 0;
+  }
+
+  .title {
+    font-size: 1.25rem;
+  }
+
+  .activePriceInr {
+    font-size: 1.45rem;
+  }
+
+  .comparePriceInr {
+    font-size: 0.95rem;
+  }
+}

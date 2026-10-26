@@ -69,6 +69,7 @@ export default function SideDrawer({
                     src={item.image}
                     alt={item.name}
                     fill
+                    sizes="80px"
                     className={styles.itemImg}
                   />
                 </div>

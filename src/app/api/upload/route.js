@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import path from 'path';
 import { writeFile, mkdir } from 'fs/promises';
+import { redis } from '@/lib/redis';
 
 export async function POST(request) {
   try {
@@ -16,9 +17,6 @@ export async function POST(request) {
       );
     }
 
-    const uploadDir = path.join(process.cwd(), 'public', 'uploads');
-    await mkdir(uploadDir, { recursive: true });
-
     const results = [];
 
     for (const file of files) {
@@ -31,18 +29,47 @@ export async function POST(request) {
       const isVideo = mimeType.startsWith('video/') || /\.(mp4|webm|mov|m4v|ogg)$/i.test(file.name);
       const isImage = mimeType.startsWith('image/') || /\.(jpg|jpeg|png|webp|avif|gif|svg)$/i.test(file.name);
 
-      const ext = path.extname(file.name) || (isVideo ? '.mp4' : '.jpg');
+      const ext = path.extname(file.name) || (isVideo ? '.mp4' : '.webp');
       const safeBase = path
         .basename(file.name, ext)
         .replace(/[^a-zA-Z0-9_-]/g, '_')
         .slice(0, 35);
       
       const fileName = `${Date.now()}-${Math.random().toString(36).substring(2, 7)}-${safeBase}${ext.toLowerCase()}`;
-      const filePath = path.join(uploadDir, fileName);
+      
+      let publicUrl = null;
 
-      await writeFile(filePath, buffer);
+      // 1. Attempt writing to public/uploads (works on Localhost / VPS / Docker)
+      try {
+        const uploadDir = path.join(process.cwd(), 'public', 'uploads');
+        await mkdir(uploadDir, { recursive: true });
+        const filePath = path.join(uploadDir, fileName);
+        await writeFile(filePath, buffer);
+        publicUrl = `/uploads/${fileName}`;
+      } catch (fsErr) {
+        // Expected on Vercel / AWS Lambda serverless (EROFS: read-only file system)
+        console.warn('Filesystem is read-only (Serverless/Vercel). Storing in Upstash Redis media store:', fsErr.message);
+      }
 
-      const publicUrl = `/uploads/${fileName}`;
+      // 2. If filesystem write failed (EROFS on Vercel), persist in Upstash Redis
+      if (!publicUrl) {
+        try {
+          const redisKey = `KOZMAJEWELS:media:${fileName}`;
+          const base64Data = buffer.toString('base64');
+          await redis.set(redisKey, {
+            name: file.name,
+            mimeType: mimeType || (isVideo ? 'video/mp4' : 'image/webp'),
+            data: base64Data,
+            size: file.size,
+            createdAt: Date.now()
+          });
+          publicUrl = `/api/media/${fileName}`;
+        } catch (redisErr) {
+          console.error('Failed to save to Upstash Redis, falling back to data URL:', redisErr);
+          const base64Data = buffer.toString('base64');
+          publicUrl = `data:${mimeType || 'image/webp'};base64,${base64Data}`;
+        }
+      }
 
       results.push({
         url: publicUrl,

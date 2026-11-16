@@ -9,6 +9,14 @@ const nextConfig = {
       bodySizeLimit: '50mb',
     },
   },
+  async rewrites() {
+    return [
+      {
+        source: '/uploads/:path*',
+        destination: '/api/media/:path*',
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       {

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
+import { uploadFileToServer } from '@/lib/uploadHelper';
 import styles from './ShapeAdminModal.module.css';
 
 const PRESET_IMAGES = [
@@ -13,19 +14,7 @@ const PRESET_IMAGES = [
   { label: 'Collection View', path: '/images/coll-rings.jpg' }
 ];
 
-async function uploadFileToServer(file) {
-  const formData = new FormData();
-  formData.append('file', file);
-  const res = await fetch('/api/upload', {
-    method: 'POST',
-    body: formData
-  });
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({}));
-    throw new Error(err.error || `Upload failed with status ${res.status}`);
-  }
-  return await res.json();
-}
+
 
 function formatBytes(bytes) {
   if (!bytes) return '';

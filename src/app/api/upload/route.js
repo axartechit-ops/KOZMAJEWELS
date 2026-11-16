@@ -2,7 +2,6 @@ import { NextResponse } from 'next/server';
 import path from 'path';
 import { writeFile, mkdir } from 'fs/promises';
 
-
 export async function POST(request) {
   try {
     const formData = await request.formData();

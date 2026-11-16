@@ -11,6 +11,7 @@ import { LAB_GROWN_TRENDY_RINGS, MOISSANITE_TRENDY_RINGS, getStoredLabGrownRings
 import { DEFAULT_CONTACT_INFO, getStoredContactInfo, saveStoredContactInfo, fetchLiveContactInfoFromUpstash, saveContactInfoToUpstash } from '@/data/contactInfo';
 import { DEFAULT_COMMISSIONS_CONFIG, getStoredCommissionsConfig, saveStoredCommissionsConfig, fetchLiveCommissionsConfigFromUpstash, saveCommissionsConfigToUpstash } from '@/data/commissionsShowcase';
 import { DEFAULT_FEATURED_EDIT_CONFIG, getStoredFeaturedEditConfig, saveStoredFeaturedEditConfig, fetchLiveFeaturedEditConfigFromUpstash, saveFeaturedEditConfigToUpstash } from '@/data/featuredEditData';
+import { uploadFileToServer } from '@/lib/uploadHelper';
 import styles from './admin.module.css';
 
 const PRESET_IMAGES = [
@@ -33,19 +34,7 @@ const HERO_PRESET_IMAGES = [
   { label: 'Bespoke Commissions', path: '/images/coll-custom.jpg' }
 ];
 
-async function uploadFileToServer(file) {
-  const formData = new FormData();
-  formData.append('file', file);
-  const res = await fetch('/api/upload', {
-    method: 'POST',
-    body: formData
-  });
-  if (!res.ok) {
-    const errData = await res.json().catch(() => ({}));
-    throw new Error(errData.error || `Upload failed with status ${res.status}`);
-  }
-  return await res.json();
-}
+
 
 function formatBytes(bytes) {
   if (!bytes) return '';
@@ -1512,7 +1501,7 @@ export default function AdminPage() {
   // =========================================
   const filteredRings = allRings.filter((ring) => {
     const matchesShape = filterShape === 'all' || ring.shape === filterShape;
-    const matchesSearch = !searchQuery.trim() || 
+    const matchesSearch = !searchQuery.trim() ||
       ring.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       (ring.specs || '').toLowerCase().includes(searchQuery.toLowerCase());
     return matchesShape && matchesSearch;
@@ -1526,7 +1515,7 @@ export default function AdminPage() {
           <img src="/icon.svg" alt="KOZMA JEWELS" style={{ width: '30px', height: '30px', borderRadius: '7px', boxShadow: '0 2px 8px rgba(0,0,0,0.4)' }} />
           <span className={styles.portalTitle}>KOZMAJEWELS ATELIER PORTAL</span>
           <span className={styles.sessionBadge}>Logged in as Administrator</span>
-          
+
           {/* Upstash Redis Live Connection Status */}
           <div className={styles.dbStatusBadge}>
             <span className={styles.dbPulseDot} />
@@ -1959,7 +1948,7 @@ export default function AdminPage() {
                 {/* Background Image Selection */}
                 <div className={styles.inputGroup}>
                   <label className={styles.inputLabel}>Hero Background Image *</label>
-                  
+
                   {/* File Upload Area */}
                   <div
                     onDragOver={(e) => {
@@ -2657,9 +2646,9 @@ export default function AdminPage() {
                           <div className={styles.uploadSpinner} />
                         ) : (
                           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                            <polyline points="17 8 12 3 7 8"/>
-                            <line x1="12" y1="3" x2="12" y2="15"/>
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="17 8 12 3 7 8" />
+                            <line x1="12" y1="3" x2="12" y2="15" />
                           </svg>
                         )}
                       </div>
@@ -2791,10 +2780,10 @@ export default function AdminPage() {
                 r.name.toLowerCase().includes(lgSearchQuery.toLowerCase()) ||
                 (r.specs || '').toLowerCase().includes(lgSearchQuery.toLowerCase())
               ).length === 0 && (
-                <p style={{ color: '#6b6960', fontSize: '0.85rem', textAlign: 'center', padding: '2rem 0' }}>
-                  No rings found. Add your first lab grown ring above.
-                </p>
-              )}
+                  <p style={{ color: '#6b6960', fontSize: '0.85rem', textAlign: 'center', padding: '2rem 0' }}>
+                    No rings found. Add your first lab grown ring above.
+                  </p>
+                )}
             </div>
 
             {/* EDIT LAB GROWN RING MODAL */}
@@ -2906,9 +2895,9 @@ export default function AdminPage() {
                               <div className={styles.uploadSpinner} />
                             ) : (
                               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                                <polyline points="17 8 12 3 7 8"/>
-                                <line x1="12" y1="3" x2="12" y2="15"/>
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="17 8 12 3 7 8" />
+                                <line x1="12" y1="3" x2="12" y2="15" />
                               </svg>
                             )}
                           </div>
@@ -3156,9 +3145,9 @@ export default function AdminPage() {
                           <div className={styles.uploadSpinner} />
                         ) : (
                           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                            <polyline points="17 8 12 3 7 8"/>
-                            <line x1="12" y1="3" x2="12" y2="15"/>
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="17 8 12 3 7 8" />
+                            <line x1="12" y1="3" x2="12" y2="15" />
                           </svg>
                         )}
                       </div>
@@ -3292,10 +3281,10 @@ export default function AdminPage() {
                 r.name.toLowerCase().includes(moiSearchQuery.toLowerCase()) ||
                 (r.specs || '').toLowerCase().includes(moiSearchQuery.toLowerCase())
               ).length === 0 && (
-                <p style={{ color: '#6b6960', fontSize: '0.85rem', textAlign: 'center', padding: '2rem 0' }}>
-                  No rings found. Add your first moissanite ring above.
-                </p>
-              )}
+                  <p style={{ color: '#6b6960', fontSize: '0.85rem', textAlign: 'center', padding: '2rem 0' }}>
+                    No rings found. Add your first moissanite ring above.
+                  </p>
+                )}
             </div>
 
             {/* EDIT MOISSANITE RING MODAL */}
@@ -3407,9 +3396,9 @@ export default function AdminPage() {
                               <div className={styles.uploadSpinner} />
                             ) : (
                               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                                <polyline points="17 8 12 3 7 8"/>
-                                <line x1="12" y1="3" x2="12" y2="15"/>
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="17 8 12 3 7 8" />
+                                <line x1="12" y1="3" x2="12" y2="15" />
                               </svg>
                             )}
                           </div>
@@ -3622,9 +3611,9 @@ export default function AdminPage() {
                 <div className={styles.mediaSectionHeader}>
                   <h3 className={styles.mediaSectionTitle}>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>
-                      <circle cx="9" cy="9" r="2"/>
-                      <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+                      <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+                      <circle cx="9" cy="9" r="2" />
+                      <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
                     </svg>
                     Luxury Product Media Vault
                   </h3>
@@ -3683,9 +3672,9 @@ export default function AdminPage() {
                           <div className={styles.uploadSpinner} />
                         ) : (
                           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                            <polyline points="17 8 12 3 7 8"/>
-                            <line x1="12" y1="3" x2="12" y2="15"/>
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="17 8 12 3 7 8" />
+                            <line x1="12" y1="3" x2="12" y2="15" />
                           </svg>
                         )}
                       </div>
@@ -3776,9 +3765,9 @@ export default function AdminPage() {
                         <div className={styles.uploadSpinner} />
                       ) : (
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                          <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>
-                          <path d="M12 8v8"/>
-                          <path d="M8 12h8"/>
+                          <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+                          <path d="M12 8v8" />
+                          <path d="M8 12h8" />
                         </svg>
                       )}
                     </div>
@@ -3872,8 +3861,8 @@ export default function AdminPage() {
                           <div className={styles.uploadSpinner} />
                         ) : (
                           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <polygon points="23 7 16 12 23 17 23 7"/>
-                            <rect width="14" height="14" x="1" y="5" rx="2" ry="2"/>
+                            <polygon points="23 7 16 12 23 17 23 7" />
+                            <rect width="14" height="14" x="1" y="5" rx="2" ry="2" />
                           </svg>
                         )}
                       </div>
@@ -4673,7 +4662,7 @@ export default function AdminPage() {
 
             {/* Form & Live Preview Grid */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(420px, 1fr))', gap: '1.5rem', marginBottom: '2.5rem' }}>
-              
+
               {/* Left Column: Edit Form */}
               <div className={styles.formCard}>
                 <div className={styles.formHeader} style={{ marginBottom: '1.25rem' }}>
@@ -5273,7 +5262,7 @@ export default function AdminPage() {
                 {/* Row 5: Ring Image Upload Dropzone */}
                 <div className={styles.inputGroup} style={{ marginTop: '0.5rem' }}>
                   <label className={styles.inputLabel}>Ring Photograph (Upload Device Photo or Pick Preset)</label>
-                  
+
                   {/* Hidden file input */}
                   <input
                     type="file"
@@ -5437,8 +5426,8 @@ export default function AdminPage() {
                     const statusClass = item.status?.toLowerCase().includes('craft')
                       ? '#38bdf8'
                       : item.status?.toLowerCase().includes('cert')
-                      ? '#34d399'
-                      : '#c084fc';
+                        ? '#34d399'
+                        : '#c084fc';
 
                     return (
                       <div
@@ -6148,8 +6137,8 @@ export default function AdminPage() {
                         {feIsUploadingAdd
                           ? 'Uploading image from device...'
                           : feUploadedAddFile
-                          ? `✓ Uploaded: ${feUploadedAddFile.name} (${formatBytes(feUploadedAddFile.size)})`
-                          : 'Drag & drop ring image here, or click to browse from device'}
+                            ? `✓ Uploaded: ${feUploadedAddFile.name} (${formatBytes(feUploadedAddFile.size)})`
+                            : 'Drag & drop ring image here, or click to browse from device'}
                       </span>
                       <span style={{ fontSize: '0.72rem', color: '#b6b0a4' }}>
                         Supports JPEG, PNG, WEBP, AVIF high-res jewelry photography

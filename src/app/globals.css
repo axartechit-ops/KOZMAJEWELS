@@ -125,3 +125,13 @@ img {
 ::-webkit-scrollbar-thumb:hover {
   background: #d7bc85;
 }
+
+/* Hide Next.js dev indicator floating badge */
+nextjs-portal,
+[data-nextjs-toast],
+[data-nextjs-dev-overlay] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+

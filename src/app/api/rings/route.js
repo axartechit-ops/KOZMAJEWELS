@@ -1,6 +1,6 @@
-﻿import { NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import { redis } from '@/lib/redis';
-import { INITIAL_SHAPE_RINGS } from '@/data/shapeRings';
+import { isDemoShapeRing } from '@/data/shapeRings';
 
 const REDIS_KEY = 'KOZMAJEWELS:shape_rings';
 
@@ -8,10 +8,15 @@ export async function GET() {
   try {
     let rings = await redis.get(REDIS_KEY);
 
-    if (!rings || !Array.isArray(rings) || rings.length === 0) {
-      // Seed Redis with initial curated rings catalog
-      await redis.set(REDIS_KEY, INITIAL_SHAPE_RINGS);
-      rings = INITIAL_SHAPE_RINGS;
+    if (!rings || !Array.isArray(rings)) {
+      rings = [];
+    } else {
+      // Purge any factory demo rings from Redis so ONLY admin-uploaded rings remain
+      const cleaned = rings.filter((r) => !isDemoShapeRing(r));
+      if (cleaned.length !== rings.length) {
+        rings = cleaned;
+        await redis.set(REDIS_KEY, rings);
+      }
     }
 
     return NextResponse.json({
@@ -26,7 +31,7 @@ export async function GET() {
       success: false,
       source: 'fallback',
       error: error.message,
-      rings: INITIAL_SHAPE_RINGS
+      rings: []
     });
   }
 }
@@ -43,12 +48,13 @@ export async function POST(request) {
       );
     }
 
-    await redis.set(REDIS_KEY, rings);
+    const cleaned = rings.filter((r) => !isDemoShapeRing(r));
+    await redis.set(REDIS_KEY, cleaned);
 
     return NextResponse.json({
       success: true,
       message: 'Successfully persisted rings to Upstash Redis database',
-      count: rings.length
+      count: cleaned.length
     });
   } catch (error) {
     console.error('Error saving rings to Upstash Redis:', error);
@@ -58,4 +64,3 @@ export async function POST(request) {
     );
   }
 }
-

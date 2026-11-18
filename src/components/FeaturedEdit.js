@@ -25,7 +25,11 @@ export default function FeaturedEdit({
   const title = config?.title || 'Pieces to Keep Close';
   const shopAllText = config?.shopAllText || 'Shop by shape';
   const shopAllLink = config?.shopAllLink || '#shop-by-shape';
-  const items = (config?.items || PRODUCTS).filter((p) => p.isActive !== false);
+  const items = (config?.items || []).filter((p) => p && p.isActive !== false);
+
+  if (items.length === 0) {
+    return null;
+  }
 
   return (
     <section id="the-edit" className={styles.section}>

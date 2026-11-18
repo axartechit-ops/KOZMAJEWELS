@@ -62,9 +62,16 @@ export async function compressImageIfNeeded(file, maxDimension = 2048, quality =
           ctx.imageSmoothingQuality = 'high';
           ctx.drawImage(img, 0, 0, width, height);
 
-          // Use WebP when supported, or fallback to JPEG
-          // WebP provides 30-50% smaller sizes at identical visual fidelity
-          const targetType = 'image/webp';
+          // Test if canvas supports webp
+          let targetType = 'image/webp';
+          try {
+            const dataUrl = canvas.toDataURL('image/webp');
+            if (!dataUrl.startsWith('data:image/webp')) {
+              targetType = 'image/jpeg';
+            }
+          } catch (_) {
+            targetType = 'image/jpeg';
+          }
 
           canvas.toBlob(
             (blob) => {
@@ -73,16 +80,22 @@ export async function compressImageIfNeeded(file, maxDimension = 2048, quality =
                 return resolve(file);
               }
 
-              // Build new filename with webp extension
+              const ext = targetType === 'image/webp' ? '.webp' : '.jpg';
               const baseName = file.name.replace(/\.[^/.]+$/, '');
-              const newFileName = `${baseName}.webp`;
+              const newFileName = `${baseName}${ext}`;
 
-              const compressedFile = new File([blob], newFileName, {
-                type: blob.type || targetType,
-                lastModified: Date.now()
-              });
-
-              resolve(compressedFile);
+              try {
+                const compressedFile = new File([blob], newFileName, {
+                  type: blob.type || targetType,
+                  lastModified: Date.now()
+                });
+                resolve(compressedFile);
+              } catch (_) {
+                // Fallback for older browsers without File constructor
+                blob.name = newFileName;
+                blob.lastModified = Date.now();
+                resolve(blob);
+              }
             },
             targetType,
             quality
@@ -140,7 +153,7 @@ export async function uploadFileToServer(file) {
     if (res.status === 413) {
       errorMessage =
         'File size exceeds the server limit (HTTP 413: Payload Too Large). ' +
-        'Please ensure images are under 15MB or update Nginx "client_max_body_size 50M;" on the live server.';
+        'Please ensure images are under 15MB or video under 30MB.';
     }
 
     throw new Error(errorMessage);

@@ -6,11 +6,13 @@ import { readFile } from 'fs/promises';
 export async function GET(request, { params }) {
   try {
     const resolvedParams = await params;
-    const id = resolvedParams?.id;
+    const rawId = resolvedParams?.id;
 
-    if (!id) {
+    if (!rawId) {
       return new NextResponse('Media ID missing', { status: 400 });
     }
+
+    const id = decodeURIComponent(rawId);
 
     // 1. Try reading from local public/uploads directory first (for local dev / VPS)
     try {
@@ -42,9 +44,14 @@ export async function GET(request, { params }) {
       // Not on local disk (or running in Vercel serverless where files are in Upstash Redis)
     }
 
-    // 2. Fetch from Upstash Redis media store
-    const redisKey = `KOZMAJEWELS:media:${id}`;
-    const media = await redis.get(redisKey);
+    // 2. Fetch from Upstash Redis media store (try clean ID then raw ID)
+    let redisKey = `KOZMAJEWELS:media:${id}`;
+    let media = await redis.get(redisKey);
+
+    if (!media && rawId !== id) {
+      redisKey = `KOZMAJEWELS:media:${rawId}`;
+      media = await redis.get(redisKey);
+    }
 
     if (!media || !media.data) {
       return new NextResponse('Media not found', { status: 404 });

@@ -37,35 +37,45 @@ export async function POST(request) {
       
       const fileName = `${Date.now()}-${Math.random().toString(36).substring(2, 7)}-${safeBase}${ext.toLowerCase()}`;
       
-      let publicUrl = null;
-
       // 1. Attempt writing to public/uploads (works on Localhost / VPS / Docker)
       try {
         const uploadDir = path.join(process.cwd(), 'public', 'uploads');
         await mkdir(uploadDir, { recursive: true });
         const filePath = path.join(uploadDir, fileName);
         await writeFile(filePath, buffer);
-        publicUrl = `/uploads/${fileName}`;
       } catch (fsErr) {
         // Expected on Vercel / AWS Lambda serverless (EROFS: read-only file system)
-        console.warn('Filesystem is read-only (Serverless/Vercel). Storing in Upstash Redis media store:', fsErr.message);
+        console.warn('Filesystem is read-only (Serverless/Vercel):', fsErr.message);
       }
 
-      // 2. If filesystem write failed (EROFS on Vercel), persist in Upstash Redis
-      if (!publicUrl) {
+      // 2. Persist in Upstash Redis media store for cloud/serverless permanence
+      let savedToRedis = false;
+      try {
+        const redisKey = `KOZMAJEWELS:media:${fileName}`;
+        const base64Data = buffer.toString('base64');
+        await redis.set(redisKey, {
+          name: file.name,
+          mimeType: mimeType || (isVideo ? 'video/mp4' : 'image/webp'),
+          data: base64Data,
+          size: file.size,
+          createdAt: Date.now()
+        });
+        savedToRedis = true;
+      } catch (redisErr) {
+        console.warn('Notice: Upstash Redis media storage:', redisErr.message);
+      }
+
+      // Consistent media URL
+      let publicUrl = `/api/media/${fileName}`;
+
+      // If both filesystem write and Redis failed, fallback to Data URL so upload never fails
+      if (!savedToRedis) {
         try {
-          const redisKey = `KOZMAJEWELS:media:${fileName}`;
+          const testPath = path.join(process.cwd(), 'public', 'uploads', fileName);
+          // If we couldn't save to Redis and couldn't write to disk, use inline data URL
           const base64Data = buffer.toString('base64');
-          await redis.set(redisKey, {
-            name: file.name,
-            mimeType: mimeType || (isVideo ? 'video/mp4' : 'image/webp'),
-            data: base64Data,
-            size: file.size,
-            createdAt: Date.now()
-          });
-          publicUrl = `/api/media/${fileName}`;
-        } catch (redisErr) {
-          console.error('Failed to save to Upstash Redis, falling back to data URL:', redisErr);
+          publicUrl = `data:${mimeType || 'image/webp'};base64,${base64Data}`;
+        } catch (_) {
           const base64Data = buffer.toString('base64');
           publicUrl = `data:${mimeType || 'image/webp'};base64,${base64Data}`;
         }

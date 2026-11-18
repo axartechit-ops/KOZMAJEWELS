@@ -27,6 +27,11 @@ export async function generateStaticParams() {
     DEFAULT_FEATURED_EDIT_CONFIG.items.forEach(addId);
   }
 
+  // Next.js 16 Cache Components requires at least 1 static param for build validation
+  if (params.length === 0) {
+    params.push({ id: 'preview' });
+  }
+
   return params;
 }
 

@@ -317,21 +317,21 @@ export default function AdminPage() {
 
     // Fetch live database state from Upstash Redis
     fetchLiveRingsFromUpstash().then((liveRings) => {
-      if (liveRings && liveRings.length > 0) {
+      if (Array.isArray(liveRings)) {
         setAllRings(liveRings);
       }
     });
 
     // Fetch live lab grown rings from Upstash Redis
     fetchLiveLabGrownRingsFromUpstash().then((liveLabRings) => {
-      if (liveLabRings && liveLabRings.length > 0) {
+      if (Array.isArray(liveLabRings)) {
         setLabGrownRings(liveLabRings);
       }
     });
 
     // Fetch live moissanite rings from Upstash Redis
     fetchLiveMoissaniteRingsFromUpstash().then((liveMoiRings) => {
-      if (liveMoiRings && liveMoiRings.length > 0) {
+      if (Array.isArray(liveMoiRings)) {
         setMoissaniteRings(liveMoiRings);
       }
     });
@@ -721,13 +721,14 @@ export default function AdminPage() {
   };
 
   const handleResetDefaultFeaturedEdit = async () => {
-    if (!confirm('Reset "Pieces to Keep Close" to default curated collection?')) return;
-    await handleSaveFeaturedEditConfig(DEFAULT_FEATURED_EDIT_CONFIG);
+    if (!confirm('Clear all items from "Pieces to Keep Close"?')) return;
+    await handleSaveFeaturedEditConfig({ ...DEFAULT_FEATURED_EDIT_CONFIG, items: [] });
+    setFeaturedEditConfig({ ...DEFAULT_FEATURED_EDIT_CONFIG, items: [] });
     setFeEyebrow(DEFAULT_FEATURED_EDIT_CONFIG.eyebrow);
     setFeTitle(DEFAULT_FEATURED_EDIT_CONFIG.title);
     setFeShopAllText(DEFAULT_FEATURED_EDIT_CONFIG.shopAllText);
     setFeShopAllLink(DEFAULT_FEATURED_EDIT_CONFIG.shopAllLink);
-    setStatusMessage('"Pieces to Keep Close" reset to default curated atelier collection.');
+    setStatusMessage('"Pieces to Keep Close" items cleared.');
   };
 
   const handleSaveHeroSlides = async (updatedSlides) => {
@@ -1122,11 +1123,40 @@ export default function AdminPage() {
   };
 
   const handleResetDefaults = () => {
-    if (confirm('Reset the entire live rings catalog back to factory defaults? Any custom added rings will be removed.')) {
-      setAllRings(INITIAL_SHAPE_RINGS);
-      saveStoredShapeRings(INITIAL_SHAPE_RINGS);
-      setStatusMessage('Catalog successfully reset to factory defaults.');
+    if (confirm('Clear all rings from this catalog? Only newly uploaded rings by you will be shown.')) {
+      setAllRings([]);
+      saveStoredShapeRings([]);
+      setStatusMessage('Catalog cleared. Only newly uploaded rings will appear.');
       setTimeout(() => setStatusMessage(''), 4000);
+    }
+  };
+
+  const handlePurgeAllDemoData = async () => {
+    if (!confirm('Are you sure you want to remove ALL demo products from the store and database? Only newly uploaded products by you will be shown.')) {
+      return;
+    }
+    try {
+      // 1. Clear Shape Rings
+      setAllRings([]);
+      saveStoredShapeRings([]);
+
+      // 2. Clear Lab Grown Rings
+      setLabGrownRings([]);
+      await handleLgSaveToRedis([]);
+
+      // 3. Clear Moissanite Rings
+      setMoissaniteRings([]);
+      await handleMoiSaveToRedis([]);
+
+      // 4. Clear Featured Edit items
+      const cleanFe = { ...featuredEditConfig, items: [] };
+      setFeaturedEditConfig(cleanFe);
+      await handleSaveFeaturedEditConfig(cleanFe);
+
+      setStatusMessage('✨ Success! All demo products have been completely removed. Only products you upload will now be shown on the live store.');
+      setTimeout(() => setStatusMessage(''), 6000);
+    } catch (err) {
+      alert('Error purging demo data: ' + err.message);
     }
   };
 
@@ -1269,10 +1299,10 @@ export default function AdminPage() {
   };
 
   const handleLgReset = async () => {
-    if (!confirm('Reset Lab Grown collection to default curated rings? Custom rings will be removed.')) return;
-    setLabGrownRings(LAB_GROWN_TRENDY_RINGS);
-    await handleLgSaveToRedis(LAB_GROWN_TRENDY_RINGS);
-    setStatusMessage('Lab Grown collection reset to defaults.');
+    if (!confirm('Clear all Lab Grown rings? Custom rings will be removed.')) return;
+    setLabGrownRings([]);
+    await handleLgSaveToRedis([]);
+    setStatusMessage('Lab Grown collection cleared.');
   };
 
   // ── Moissanite Rings CRUD Handlers ────────────────────────────────────────
@@ -1414,10 +1444,10 @@ export default function AdminPage() {
   };
 
   const handleMoiReset = async () => {
-    if (!confirm('Reset Moissanite collection to default curated rings? Custom rings will be removed.')) return;
-    setMoissaniteRings(MOISSANITE_TRENDY_RINGS);
-    await handleMoiSaveToRedis(MOISSANITE_TRENDY_RINGS);
-    setStatusMessage('Moissanite collection reset to defaults.');
+    if (!confirm('Clear all Moissanite rings? Custom rings will be removed.')) return;
+    setMoissaniteRings([]);
+    await handleMoiSaveToRedis([]);
+    setStatusMessage('Moissanite collection cleared.');
   };
 
 
@@ -1527,6 +1557,27 @@ export default function AdminPage() {
         </div>
 
         <div className={styles.navRight}>
+          <button
+            type="button"
+            onClick={handlePurgeAllDemoData}
+            style={{
+              padding: '8px 14px',
+              background: '#8f2323',
+              color: '#ffffff',
+              border: '1px solid #b83232',
+              borderRadius: '6px',
+              fontSize: '0.8rem',
+              fontWeight: 600,
+              cursor: 'pointer',
+              letterSpacing: '0.03em',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px'
+            }}
+            title="Purge all demo products from store and database"
+          >
+            <span>🧹</span> Remove All Demo Products
+          </button>
           <Link href="/" target="_blank" className={styles.storefrontBtn}>
             View Live Storefront ↗
           </Link>
@@ -4043,8 +4094,8 @@ export default function AdminPage() {
 
             {/* Reset Defaults */}
             <div style={{ marginTop: '3rem' }}>
-              <button type="button" className={styles.resetCatalogBtn} onClick={handleResetDefaults}>
-                Reset Entire Catalog to Factory Curated Defaults
+              <button type="button" className={styles.resetCatalogBtn} onClick={handleResetDefaults} style={{ background: 'transparent', borderColor: '#b83232', color: '#e06c6c' }}>
+                Clear Entire Shape Rings Catalog
               </button>
             </div>
           </div>

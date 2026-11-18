@@ -11,9 +11,9 @@ import SideDrawer from '@/components/SideDrawer';
 import Toast from '@/components/Toast';
 import ImageLightboxModal from '@/components/ImageLightboxModal';
 import RingSizeGuideModal from '@/components/RingSizeGuideModal';
-import { INITIAL_SHAPE_RINGS, getStoredShapeRings, generateAutomaticSku } from '@/data/shapeRings';
-import { PRODUCTS } from '@/components/FeaturedEdit';
-import { ALL_TRENDY_RINGS } from '@/data/trendyRings';
+import { getStoredShapeRings, fetchLiveRingsFromUpstash, generateAutomaticSku } from '@/data/shapeRings';
+import { getStoredLabGrownRings, getStoredMoissaniteRings, fetchLiveLabGrownRingsFromUpstash, fetchLiveMoissaniteRingsFromUpstash } from '@/data/trendyRings';
+import { getStoredFeaturedEditConfig, fetchLiveFeaturedEditConfigFromUpstash } from '@/data/featuredEditData';
 import { METAL_OPTIONS, CARAT_OPTIONS, RING_SIZES } from '@/components/QuickViewModal';
 import styles from './productPage.module.css';
 
@@ -22,16 +22,16 @@ function ProductDetailContent({ params }) {
   const resolvedParams = params && typeof params.then === 'function' ? use(params) : params;
   const productId = resolvedParams?.id;
 
-  // Initialize with catalog match immediately (prevents layout flash and hydration discrepancy)
+  // Initialize with catalog match immediately
   const initialRing = useMemo(() => {
-    if (!productId) return INITIAL_SHAPE_RINGS[0];
-    return (
-      INITIAL_SHAPE_RINGS.find((r) => r.id === productId || r.handle === productId) ||
-      ALL_TRENDY_RINGS.find((r) => r.id === productId || r.handle === productId) ||
-      PRODUCTS.find((p) => p.id === productId || p.handle === productId) ||
-      INITIAL_SHAPE_RINGS.find((r) => r.id === 'ring-emerald-vintage-floral') ||
-      INITIAL_SHAPE_RINGS[0]
-    );
+    if (!productId) return null;
+    const allStored = [
+      ...getStoredShapeRings(),
+      ...getStoredLabGrownRings(),
+      ...getStoredMoissaniteRings(),
+      ...(getStoredFeaturedEditConfig()?.items || [])
+    ];
+    return allStored.find((r) => r.id === productId || r.handle === productId) || null;
   }, [productId]);
 
   const [ring, setRing] = useState(initialRing);
@@ -113,12 +113,14 @@ function ProductDetailContent({ params }) {
 
   // Find ring in catalog
   useEffect(() => {
-    const catalog = getStoredShapeRings();
-    const found = catalog.find((r) => r.id === productId || r.handle === productId) ||
-                  INITIAL_SHAPE_RINGS.find((r) => r.id === productId || r.handle === productId) ||
-                  ALL_TRENDY_RINGS.find((r) => r.id === productId || r.handle === productId) ||
-                  PRODUCTS.find((p) => p.id === productId || p.handle === productId) ||
-                  INITIAL_SHAPE_RINGS.find((r) => r.id === 'ring-emerald-vintage-floral');
+    if (!productId) return;
+    const allStored = [
+      ...getStoredShapeRings(),
+      ...getStoredLabGrownRings(),
+      ...getStoredMoissaniteRings(),
+      ...(getStoredFeaturedEditConfig()?.items || [])
+    ];
+    const found = allStored.find((r) => r.id === productId || r.handle === productId);
 
     if (found) {
       setRing(found);
@@ -127,6 +129,30 @@ function ProductDetailContent({ params }) {
         const cNum = parseFloat(found.carat.replace(/[^0-9.]/g, ''));
         if (cNum) setSelectedCarat(cNum.toFixed(2));
       }
+    } else {
+      // Also fetch live from Upstash
+      Promise.all([
+        fetchLiveRingsFromUpstash(),
+        fetchLiveLabGrownRingsFromUpstash(),
+        fetchLiveMoissaniteRingsFromUpstash(),
+        fetchLiveFeaturedEditConfigFromUpstash()
+      ]).then(([r1, r2, r3, feConfig]) => {
+        const liveCatalog = [
+          ...(r1 || []),
+          ...(r2 || []),
+          ...(r3 || []),
+          ...(feConfig?.items || [])
+        ];
+        const liveFound = liveCatalog.find((r) => r.id === productId || r.handle === productId);
+        if (liveFound) {
+          setRing(liveFound);
+          if (liveFound.metal) setSelectedMetal(liveFound.metal);
+          if (liveFound.carat) {
+            const cNum = parseFloat(liveFound.carat.replace(/[^0-9.]/g, ''));
+            if (cNum) setSelectedCarat(cNum.toFixed(2));
+          }
+        }
+      });
     }
   }, [productId]);
 
@@ -257,10 +283,30 @@ function ProductDetailContent({ params }) {
     });
   };
 
+  const [loadTimedOut, setLoadTimedOut] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setLoadTimedOut(true), 2500);
+    return () => clearTimeout(timer);
+  }, []);
+
   if (!ring) {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#111210', color: '#d7bc85', letterSpacing: '0.2em' }}>
-        LOADING ATELIER MASTERPIECE...
+      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', backgroundColor: '#111210', color: '#d7bc85', letterSpacing: '0.1em', padding: '20px', textAlign: 'center' }}>
+        <div style={{ fontSize: '1.8rem', marginBottom: '16px' }}>✦</div>
+        {loadTimedOut ? (
+          <>
+            <h2 style={{ fontFamily: 'Playfair Display, serif', color: '#f5f0eb', marginBottom: '12px', fontSize: '1.5rem' }}>Piece Not Found</h2>
+            <p style={{ color: '#888', maxWidth: '420px', marginBottom: '24px', fontSize: '0.9rem', lineHeight: 1.6 }}>
+              This jewelry piece is not in the live collection or has been removed.
+            </p>
+            <Link href="/" style={{ padding: '12px 28px', background: '#c5a880', color: '#0d0d0d', fontWeight: 600, textDecoration: 'none', fontSize: '0.8rem', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+              Return to Storefront
+            </Link>
+          </>
+        ) : (
+          <div>LOADING ATELIER MASTERPIECE...</div>
+        )}
       </div>
     );
   }

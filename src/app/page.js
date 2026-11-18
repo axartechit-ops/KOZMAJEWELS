@@ -83,27 +83,27 @@ export default function Home() {
 
     // 2. Fetch live database state from Upstash Redis
     fetchLiveRingsFromUpstash().then((liveRings) => {
-      if (liveRings && liveRings.length > 0) {
+      if (Array.isArray(liveRings)) {
         setShapeRings(liveRings);
       }
     });
 
     fetchLiveHeroSlidesFromUpstash().then((liveSlides) => {
-      if (liveSlides && liveSlides.length > 0) {
+      if (Array.isArray(liveSlides) && liveSlides.length > 0) {
         setHeroSlides(liveSlides);
       }
     });
 
     // Fetch live lab grown rings from Upstash Redis
     fetchLiveLabGrownRingsFromUpstash().then((liveLabRings) => {
-      if (liveLabRings && liveLabRings.length > 0) {
+      if (Array.isArray(liveLabRings)) {
         setLabGrownRings(liveLabRings);
       }
     });
 
     // Fetch live moissanite rings from Upstash Redis
     fetchLiveMoissaniteRingsFromUpstash().then((liveMoiRings) => {
-      if (liveMoiRings && liveMoiRings.length > 0) {
+      if (Array.isArray(liveMoiRings)) {
         setMoissaniteRings(liveMoiRings);
       }
     });

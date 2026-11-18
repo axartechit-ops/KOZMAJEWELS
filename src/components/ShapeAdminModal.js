@@ -41,7 +41,7 @@ export default function ShapeAdminModal({
   const [setting, setSetting] = useState('Classic Solitaire');
   const [priceInr, setPriceInr] = useState('₹1,95,000');
   const [priceUsd, setPriceUsd] = useState('≈ $2,340 USD');
-  const [selectedImage, setSelectedImage] = useState(PRESET_IMAGES[0].path);
+  const [selectedImage, setSelectedImage] = useState('');
   const [customImage, setCustomImage] = useState('');
   const [description, setDescription] = useState('');
   const [details, setDetails] = useState('');

@@ -1,6 +1,4 @@
-import { INITIAL_SHAPE_RINGS } from '@/data/shapeRings';
-import { ALL_TRENDY_RINGS } from '@/data/trendyRings';
-import { DEFAULT_FEATURED_EDIT_CONFIG } from '@/data/featuredEditData';
+import { redis } from '@/lib/redis';
 
 export default async function sitemap() {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://kozmajewels.com';
@@ -39,16 +37,20 @@ export default async function sitemap() {
     }
   };
 
-  if (Array.isArray(INITIAL_SHAPE_RINGS)) {
-    INITIAL_SHAPE_RINGS.forEach(addProductRoute);
-  }
+  try {
+    const [shapeRings, labRings, moiRings, feConfig] = await Promise.all([
+      redis.get('KOZMAJEWELS:shape_rings'),
+      redis.get('kozmajewels:lab_grown_rings'),
+      redis.get('kozmajewels:moissanite_rings'),
+      redis.get('kozmajewels:featured_edit_config'),
+    ]);
 
-  if (Array.isArray(ALL_TRENDY_RINGS)) {
-    ALL_TRENDY_RINGS.forEach(addProductRoute);
-  }
-
-  if (DEFAULT_FEATURED_EDIT_CONFIG?.items && Array.isArray(DEFAULT_FEATURED_EDIT_CONFIG.items)) {
-    DEFAULT_FEATURED_EDIT_CONFIG.items.forEach(addProductRoute);
+    if (Array.isArray(shapeRings)) shapeRings.forEach(addProductRoute);
+    if (Array.isArray(labRings)) labRings.forEach(addProductRoute);
+    if (Array.isArray(moiRings)) moiRings.forEach(addProductRoute);
+    if (feConfig && Array.isArray(feConfig.items)) feConfig.items.forEach(addProductRoute);
+  } catch (err) {
+    console.warn('Sitemap live products fetch error:', err);
   }
 
   return [...staticRoutes, ...productRoutes];

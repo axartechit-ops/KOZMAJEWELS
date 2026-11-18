@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { redis } from '@/lib/redis';
-import { DEFAULT_FEATURED_EDIT_CONFIG } from '@/data/featuredEditData';
+import { DEFAULT_FEATURED_EDIT_CONFIG, isDemoFeaturedEditItem } from '@/data/featuredEditData';
 
 const REDIS_KEY = 'kozmajewels:featured_edit_config';
 
@@ -9,13 +9,15 @@ export async function GET() {
     let config = (await redis.get(REDIS_KEY)) || (await redis.get('aureliafine:featured_edit_config'));
 
     if (!config || typeof config !== 'object') {
-      await redis.set(REDIS_KEY, DEFAULT_FEATURED_EDIT_CONFIG);
       config = DEFAULT_FEATURED_EDIT_CONFIG;
     } else {
+      const cleanItems = Array.isArray(config.items)
+        ? config.items.filter((item) => !isDemoFeaturedEditItem(item))
+        : [];
       config = {
         ...DEFAULT_FEATURED_EDIT_CONFIG,
         ...config,
-        items: Array.isArray(config.items) && config.items.length > 0 ? config.items : DEFAULT_FEATURED_EDIT_CONFIG.items
+        items: cleanItems
       };
       await redis.set(REDIS_KEY, config);
     }
@@ -41,10 +43,14 @@ export async function POST(request) {
       return NextResponse.json({ success: false, error: 'Expected config object' }, { status: 400 });
     }
 
+    const cleanItems = Array.isArray(config.items)
+      ? config.items.filter((item) => !isDemoFeaturedEditItem(item))
+      : [];
+
     const merged = {
       ...DEFAULT_FEATURED_EDIT_CONFIG,
       ...config,
-      items: Array.isArray(config.items) ? config.items : DEFAULT_FEATURED_EDIT_CONFIG.items
+      items: cleanItems
     };
 
     await redis.set(REDIS_KEY, merged);

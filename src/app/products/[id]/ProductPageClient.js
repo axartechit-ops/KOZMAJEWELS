@@ -344,7 +344,7 @@ function ProductDetailContent({ params }) {
             <span className={styles.breadcrumbSep}>/</span>
             <Link href="/#shop-by-shape" className={styles.breadcrumbLink}>{shapeTitle} Cut Rings</Link>
             <span className={`${styles.breadcrumbSep} ${styles.breadcrumbDesktopOnly}`}>/</span>
-            <span className={`${styles.breadcrumbCurrent} ${styles.breadcrumbDesktopOnly}`}>{ring.name}</span>
+            <span className={`${styles.breadcrumbCurrent} ${styles.breadcrumbDesktopOnly}`} title={ring.name}>{ring.name}</span>
           </nav>
 
           {/* Product Layout Grid */}
@@ -568,10 +568,10 @@ function ProductDetailContent({ params }) {
                   type="button"
                   className={styles.skuBadgeBtn}
                   onClick={handleCopySku}
-                  title="Click to copy exact SKU"
+                  title={`Click to copy exact SKU: ${activeSku}`}
                 >
                   <span className={styles.skuLabel}>SKU:</span>
-                  <span className={styles.skuCode}>{activeSku}</span>
+                  <span className={styles.skuCode} title={activeSku}>{activeSku}</span>
                   {copiedSku && <span className={styles.skuCopied}>Copied!</span>}
                 </button>
               </div>

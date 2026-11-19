@@ -50,6 +50,22 @@ function ProductDetailContent({ params }) {
   const [selectedSize, setSelectedSize] = useState('US 7 (Standard)');
   const [activeTab, setActiveTab] = useState('diamond'); // 'diamond' | 'band' | 'inclusions' | 'shipping'
   const [copiedSku, setCopiedSku] = useState(false);
+  const [engravingText, setEngravingText] = useState('');
+  const [showEngraving, setShowEngraving] = useState(false);
+
+  const getMetalGradient = (metal) => {
+    const lbl = metal?.label || '';
+    if (lbl.includes('Yellow') || lbl.includes('10K')) {
+      return 'radial-gradient(circle at 35% 35%, #fff5c0 0%, #e6be53 45%, #9c7b20 100%)';
+    }
+    if (lbl.includes('Rose')) {
+      return 'radial-gradient(circle at 35% 35%, #ffebe3 0%, #e8a593 45%, #b5604b 100%)';
+    }
+    if (lbl.includes('Platinum')) {
+      return 'radial-gradient(circle at 35% 35%, #f4f6f8 0%, #cbd2d9 50%, #7b8590 100%)';
+    }
+    return 'radial-gradient(circle at 35% 35%, #ffffff 0%, #e2e6eb 50%, #9ba3ab 100%)';
+  };
 
   // Interactive Loupe & Lightbox Inspection State
   const [isHoveringZoom, setIsHoveringZoom] = useState(false);
@@ -235,9 +251,10 @@ function ProductDetailContent({ params }) {
   };
 
   const handleInquire = () => {
+    const engravingNote = engravingText ? ` · Engraved: "${engravingText}"` : '';
     setInquiryData({
-      piece: `${ring?.name} (${selectedMetal} · ${selectedCarat} Ct · Size ${selectedSize})`,
-      message: `I would like to inquire about the ${ring?.name} (SKU: ${activeSku}) configured in ${selectedMetal} with a ${selectedCarat} Ct diamond (Size: ${selectedSize}) priced at ${displayInr}. Please advise on certification details and delivery schedule.`
+      piece: `${ring?.name} (${selectedMetal} · ${selectedCarat} Ct · Size ${selectedSize}${engravingNote})`,
+      message: `I would like to inquire about the ${ring?.name} (SKU: ${activeSku}) configured in ${selectedMetal} with a ${selectedCarat} Ct diamond (Size: ${selectedSize}${engravingNote}) priced at ${displayInr}. Please advise on certification details and delivery schedule.`
     });
     setInquiryModalOpen(true);
   };
@@ -246,12 +263,13 @@ function ProductDetailContent({ params }) {
     if (!ring) return;
     const configuredItem = {
       ...ring,
-      id: `${ring.id}-${selectedMetal}-${selectedCarat}-${selectedSize}`,
+      id: `${ring.id}-${selectedMetal}-${selectedCarat}-${selectedSize}${engravingText ? `-${engravingText}` : ''}`,
       name: ring.name,
       sku: activeSku,
       selectedMetal,
       selectedCarat: `${selectedCarat} CT`,
       selectedSize,
+      engraving: engravingText || undefined,
       priceInr: displayInr,
       priceUsd: displayUsd
     };
@@ -657,7 +675,7 @@ function ProductDetailContent({ params }) {
                           className={`${styles.metalChip} ${isSelected ? styles.activeChip : ''}`}
                           onClick={() => setSelectedMetal(metal.label)}
                         >
-                          <span className={styles.metalSwatch} style={{ backgroundColor: metal.colorHex }} />
+                          <span className={styles.metalSwatch} style={{ background: getMetalGradient(metal) }} />
                           <span>{metal.short}</span>
                         </button>
                       );
@@ -716,6 +734,35 @@ function ProductDetailContent({ params }) {
                     <span className={styles.sizeNote}>
                       Complimentary 1-time free resizing included.
                     </span>
+                  </div>
+
+                  {/* Complimentary Laser Engraving Option */}
+                  <div className={styles.engravingBlock}>
+                    <button
+                      type="button"
+                      className={styles.engravingToggleBtn}
+                      onClick={() => setShowEngraving((prev) => !prev)}
+                    >
+                      <span className={styles.engravingToggleIcon}>✦</span>
+                      <span>
+                        {showEngraving
+                          ? 'Remove Custom Laser Engraving'
+                          : '+ Complimentary Laser Engraving (Free Inside Band)'}
+                      </span>
+                    </button>
+                    {showEngraving && (
+                      <div className={styles.engravingInputRow}>
+                        <input
+                          type="text"
+                          maxLength={24}
+                          value={engravingText}
+                          onChange={(e) => setEngravingText(e.target.value)}
+                          placeholder="e.g. Forever & Always, 12.04.24, A & S"
+                          className={styles.engravingInput}
+                        />
+                        <span className={styles.engravingCounter}>{24 - engravingText.length} left</span>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
@@ -925,6 +972,68 @@ function ProductDetailContent({ params }) {
             </div>
           </div>
 
+          {/* THE KOZMA ATELIER HERITAGE & PROMISES */}
+          <section className={styles.heritageSection}>
+            <div className={styles.heritageHeader}>
+              <span className={styles.heritageEyebrow}>THE ATELIER STANDARD</span>
+              <h2 className={styles.heritageTitle}>Uncompromising Craftsmanship &amp; Trust</h2>
+            </div>
+            <div className={styles.heritageGrid}>
+              <div className={styles.heritageCard}>
+                <div className={styles.heritageIcon}>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg>
+                </div>
+                <h3 className={styles.heritageCardTitle}>Master Bench Forged</h3>
+                <p className={styles.heritageCardDesc}>
+                  Individually forged in solid gold or 950 platinum with microscopically calibrated needle-claw prongs.
+                </p>
+              </div>
+
+              <div className={styles.heritageCard}>
+                <div className={styles.heritageIcon}>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                </div>
+                <h3 className={styles.heritageCardTitle}>IGI Certified &amp; Ethical</h3>
+                <p className={styles.heritageCardDesc}>
+                  Accompanied by an official international gemological report verifying color, clarity, and precision step cut.
+                </p>
+              </div>
+
+              <div className={styles.heritageCard}>
+                <div className={styles.heritageIcon}>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                    <rect x="1" y="3" width="15" height="13" />
+                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+                    <circle cx="5.5" cy="18.5" r="2.5" />
+                    <circle cx="18.5" cy="18.5" r="2.5" />
+                  </svg>
+                </div>
+                <h3 className={styles.heritageCardTitle}>Armored Insured Transit</h3>
+                <p className={styles.heritageCardDesc}>
+                  Dispatched in tamper-evident security packaging with 100% insured transit and zero-risk Cash on Delivery (COD).
+                </p>
+              </div>
+
+              <div className={styles.heritageCard}>
+                <div className={styles.heritageIcon}>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                    <path d="M3 3v5h5" />
+                  </svg>
+                </div>
+                <h3 className={styles.heritageCardTitle}>Lifetime Atelier Care</h3>
+                <p className={styles.heritageCardDesc}>
+                  Complimentary 1-time ring resizing, annual ultrasonic deep cleaning, and lifetime manufacturing warranty.
+                </p>
+              </div>
+            </div>
+          </section>
+
           {/* CUSTOMER REVIEWS SECTION (JUST LIKE CLAIRE DIAMONDS) */}
           <section className={styles.reviewsSection}>
             <div className={styles.reviewsHeader}>
@@ -1047,7 +1156,8 @@ function ProductDetailContent({ params }) {
             size: selectedSize,
             priceInr: displayInr,
             priceUsd: displayUsd,
-            shape: ring.shape || 'round'
+            shape: ring.shape || 'round',
+            engraving: engravingText || undefined
           }}
           onOrderPlaced={(order) => {
             addToast(`Commission confirmed for ${order.productName}! Reference: ${order.orderId}`);

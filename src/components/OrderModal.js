@@ -56,8 +56,8 @@ export default function OrderModal({
   const [country, setCountry] = useState('India');
   const [address, setAddress] = useState('');
   const [pincode, setPincode] = useState('');
-  const [selectedSize, setSelectedSize] = useState('US 7 (17.3mm)');
-  const [engraving, setEngraving] = useState('');
+  const [selectedSize, setSelectedSize] = useState(() => primaryItem?.size || 'US 7 (17.3mm)');
+  const [engraving, setEngraving] = useState(() => primaryItem?.engraving || '');
   const [giftNotes, setGiftNotes] = useState('');
   const [paymentMethod, setPaymentMethod] = useState('cod');
 

@@ -963,7 +963,7 @@ export default function AdminPage() {
     const user = loginUser.trim().toLowerCase();
     const pass = loginPass.trim();
 
-    if ((user === 'admin' || user === 'admin@kozmajewels.com') && pass === 'admin123') {
+    if ((user === 'kozmajwe' || user === 'kozmajwe@kozmajewels.com') && pass === 'kozma@2026') {
       sessionStorage.setItem('kozmajewels_admin_logged_in', 'true');
       setIsAuthenticated(true);
       setLoginUser('');
@@ -1513,9 +1513,9 @@ export default function AdminPage() {
             </button>
           </form>
 
-          {/* Quick Demo Credentials Info */}
-          <div className={styles.demoCredentials}>
-            Admin Demo Credentials: Username: <code>admin</code> | Password: <code>admin123</code>
+          {/* Secure Portal Info */}
+          <div className={styles.demoCredentials} style={{ color: '#8c877e', fontSize: '0.78rem' }}>
+            Kozma Jewels Atelier Portal &middot; Authorized Personnel Only
           </div>
 
           <div className={styles.backLink}>

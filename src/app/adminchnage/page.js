@@ -210,7 +210,7 @@ export default function AdminPage() {
   const [contactWhatsapp, setContactWhatsapp] = useState(DEFAULT_CONTACT_INFO.whatsapp || DEFAULT_CONTACT_INFO.phone);
   const [contactInstagram, setContactInstagram] = useState(DEFAULT_CONTACT_INFO.instagram || 'https://instagram.com');
   const [contactFacebook, setContactFacebook] = useState(DEFAULT_CONTACT_INFO.facebook || 'https://facebook.com');
-  const [contactAdminUrl, setContactAdminUrl] = useState(DEFAULT_CONTACT_INFO.adminUrl || '/admin');
+  const [contactAdminUrl, setContactAdminUrl] = useState(DEFAULT_CONTACT_INFO.adminUrl || '/adminchnage');
   const [contactSaving, setContactSaving] = useState(false);
 
   // ── Recent Client Commissions Showcase State (Admin customizable & on/off toggle) ──
@@ -4861,7 +4861,7 @@ export default function AdminPage() {
                         className={styles.inputField}
                         value={contactAdminUrl}
                         onChange={(e) => setContactAdminUrl(e.target.value)}
-                        placeholder="/admin or http://localhost:3000/admin"
+                        placeholder="/adminchnage or https://kozmajewels.com/adminchnage"
                       />
                     </div>
                   </div>
@@ -4968,8 +4968,8 @@ export default function AdminPage() {
                         <a href={`https://wa.me/${(contactWhatsapp || contactPhone || '').replace(/[^0-9]/g, '')}`} target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.74rem', color: '#25d366', textDecoration: 'none', display: 'flex', justifyContent: 'space-between' }}>
                           <span>💬 WhatsApp Concierge ↗</span> <span style={{ color: '#888', fontSize: '0.68rem' }}>{contactWhatsapp}</span>
                         </a>
-                        <Link href={contactAdminUrl || '/admin'} style={{ fontSize: '0.74rem', color: '#34d399', textDecoration: 'none', display: 'flex', justifyContent: 'space-between' }}>
-                          <span>🔐 Atelier Admin Login</span> <span>{contactAdminUrl || '/admin'}</span>
+                        <Link href={contactAdminUrl || '/adminchnage'} style={{ fontSize: '0.74rem', color: '#34d399', textDecoration: 'none', display: 'flex', justifyContent: 'space-between' }}>
+                          <span>🔐 Atelier Admin Login</span> <span>{contactAdminUrl || '/adminchnage'}</span>
                         </Link>
                       </div>
                     </div>

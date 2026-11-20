@@ -232,7 +232,7 @@ export default function ContactPage() {
               </a>
 
               <Link
-                href={contactInfo?.adminUrl || '/admin'}
+                href={contactInfo?.adminUrl || '/adminchnage'}
                 className={`${styles.channelLinkItem} ${styles.channelAdminItem}`}
               >
                 <span>Atelier Admin Login</span>
@@ -258,7 +258,7 @@ export default function ContactPage() {
               WhatsApp Concierge ↗
             </a>
             <span className={styles.quickDot}>•</span>
-            <Link href={contactInfo?.adminUrl || '/admin'}>
+            <Link href={contactInfo?.adminUrl || '/adminchnage'}>
               Atelier Admin Login ↗
             </Link>
           </div>

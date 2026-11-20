@@ -7,6 +7,7 @@ export default function robots() {
         userAgent: '*',
         allow: '/',
         disallow: [
+          '/adminchnage',
           '/admin',
           '/api/',
           '/_next/',
@@ -16,6 +17,7 @@ export default function robots() {
         userAgent: 'Googlebot',
         allow: '/',
         disallow: [
+          '/adminchnage',
           '/admin',
           '/api/',
         ],
@@ -24,6 +26,7 @@ export default function robots() {
         userAgent: 'Bingbot',
         allow: '/',
         disallow: [
+          '/adminchnage',
           '/admin',
           '/api/',
         ],

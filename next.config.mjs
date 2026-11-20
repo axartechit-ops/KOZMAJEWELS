@@ -9,6 +9,15 @@ const nextConfig = {
       bodySizeLimit: '50mb',
     },
   },
+  async redirects() {
+    return [
+      {
+        source: '/admin',
+        destination: '/adminchnage',
+        permanent: false,
+      },
+    ];
+  },
   async rewrites() {
     return [
       {

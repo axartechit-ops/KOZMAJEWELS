@@ -11,7 +11,7 @@ export const DEFAULT_CONTACT_INFO = {
   googleMapsUrl: 'https://maps.google.com/?q=Bandra+Kurla+Complex+Mumbai',
   instagram: 'https://instagram.com',
   facebook: 'https://facebook.com',
-  adminUrl: '/admin',
+  adminUrl: '/adminchnage',
 };
 
 const CONTACT_STORAGE_KEY = 'kozmajewels_contact_info_v1';

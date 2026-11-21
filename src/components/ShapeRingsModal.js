@@ -1,9 +1,10 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { DiamondShapeIcon } from './DiamondShapeIcons';
+import { GlassCardSkeleton, GlassScrollIndicator } from './GlassLoader';
 import styles from './ShapeRingsModal.module.css';
 
 export default function ShapeRingsModal({
@@ -44,7 +45,53 @@ export default function ShapeRingsModal({
     });
   }, [rings, selectedMetal, selectedStoneType]);
 
+  // Infinite Scroll & Progressive Scroll Loading State
+  const BATCH_SIZE = 8;
+  const [visibleCount, setVisibleCount] = useState(BATCH_SIZE);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
+  const observerTarget = useRef(null);
+  const modalBodyRef = useRef(null);
+
+  // Reset pagination when shape or filters switch
+  useEffect(() => {
+    setVisibleCount(BATCH_SIZE);
+    setIsLoadingMore(false);
+    if (modalBodyRef.current) {
+      modalBodyRef.current.scrollTop = 0;
+    }
+  }, [shape?.id, selectedMetal, selectedStoneType]);
+
+  // Scroll sentinel detection via IntersectionObserver
+  useEffect(() => {
+    const target = observerTarget.current;
+    if (!target) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && visibleCount < filteredRings.length && !isLoadingMore) {
+          setIsLoadingMore(true);
+          setTimeout(() => {
+            setVisibleCount((prev) => Math.min(prev + BATCH_SIZE, filteredRings.length));
+            setIsLoadingMore(false);
+          }, 350);
+        }
+      },
+      {
+        root: modalBodyRef.current,
+        rootMargin: '160px',
+        threshold: 0.05
+      }
+    );
+
+    observer.observe(target);
+    return () => {
+      if (target) observer.unobserve(target);
+    };
+  }, [visibleCount, filteredRings.length, isLoadingMore]);
+
   if (!isOpen || !shape) return null;
+
+  const displayedRings = filteredRings.slice(0, visibleCount);
 
   return (
     <div className={styles.backdrop} onClick={onClose} role="dialog" aria-modal="true">
@@ -133,10 +180,11 @@ export default function ShapeRingsModal({
         </div>
 
         {/* Modal Body: Rings Grid */}
-        <div className={styles.modalBody}>
+        <div className={styles.modalBody} ref={modalBodyRef}>
           {filteredRings.length > 0 ? (
-            <div className={styles.ringsGrid}>
-              {filteredRings.map((ring) => {
+            <>
+              <div className={styles.ringsGrid}>
+                {displayedRings.map((ring) => {
                 const isWishlisted = wishlistIds.includes(ring.id);
                 const isMoiss = (ring.badgeText === 'Moissanite') || ((ring.collection || '').toLowerCase().includes('moissanite')) || ((ring.name || '').toLowerCase().includes('moissanite'));
 
@@ -285,7 +333,20 @@ export default function ShapeRingsModal({
                   </div>
                 );
               })}
+
+              {/* Frosted Glass Skeletons while loading on scroll */}
+              {isLoadingMore && <GlassCardSkeleton count={4} />}
             </div>
+
+            {/* Scroll to Load Sentinel & Interactive Glass Progress Pill */}
+            <div ref={observerTarget} style={{ width: '100%', minHeight: '30px' }}>
+              <GlassScrollIndicator
+                current={Math.min(visibleCount, filteredRings.length)}
+                total={filteredRings.length}
+                loading={isLoadingMore}
+              />
+            </div>
+          </>
           ) : (
             <div className={styles.emptyState}>
               <div className={styles.emptyIcon}>✦</div>

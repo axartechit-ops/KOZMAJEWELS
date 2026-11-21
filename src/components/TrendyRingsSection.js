@@ -18,6 +18,7 @@ export default function TrendyRingsSection({
   onOpenOrder,
 }) {
   const [activeTab, setActiveTab] = useState('new-arrival'); // 'new-arrival' | 'top-trending'
+  const [scrollProgress, setScrollProgress] = useState(0);
   const sliderRef = useRef(null);
 
   // Filter rings by selected tab
@@ -28,6 +29,16 @@ export default function TrendyRingsSection({
 
   // If a tab has fewer items, fallback to displaying all rings from this collection
   const displayedRings = filteredRings.length > 0 ? filteredRings : rings;
+
+  const handleSliderScroll = () => {
+    if (sliderRef.current) {
+      const { scrollLeft, scrollWidth, clientWidth } = sliderRef.current;
+      const maxScroll = scrollWidth - clientWidth;
+      if (maxScroll > 0) {
+        setScrollProgress(Math.round((scrollLeft / maxScroll) * 100));
+      }
+    }
+  };
 
   const handleScroll = (direction) => {
     if (sliderRef.current) {
@@ -83,7 +94,7 @@ export default function TrendyRingsSection({
               </svg>
             </button>
 
-            <div className={styles.slider} ref={sliderRef}>
+            <div className={styles.slider} ref={sliderRef} onScroll={handleSliderScroll}>
               {displayedRings.map((ring) => {
                 const isWishlisted = wishlistIds.includes(ring.id);
 
@@ -230,6 +241,15 @@ export default function TrendyRingsSection({
                 <path d="M9 18l6-6-6-6" />
               </svg>
             </button>
+
+            {displayedRings.length > 3 && (
+              <div className={styles.sliderProgressRow}>
+                <div className={styles.sliderTrackWrapper}>
+                  <div className={styles.sliderTrackFill} style={{ width: `${Math.max(14, scrollProgress)}%` }} />
+                </div>
+                <span className={styles.sliderScrollHint}>✦ Scroll / Drag to Discover Master Cuts ({scrollProgress}%)</span>
+              </div>
+            )}
           </div>
         ) : (
           <div style={{ textAlign: 'center', padding: '60px 20px', background: 'rgba(255, 255, 255, 0.02)', borderRadius: '8px', border: '1px solid rgba(255, 255, 255, 0.06)', margin: '20px 0' }}>

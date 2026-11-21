@@ -125,18 +125,23 @@
   min-width: 270px;
   max-width: 330px;
   scroll-snap-align: start;
-  background: var(--bg-card);
-  border: 1px solid #1c1d1a;
+  background: linear-gradient(145deg, rgba(28, 30, 24, 0.82) 0%, rgba(17, 18, 15, 0.94) 100%);
+  border: 1px solid rgba(215, 188, 133, 0.2);
+  border-radius: 12px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: all 0.35s ease;
+  transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
   position: relative;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .card:hover {
-  border-color: rgba(215, 188, 133, 0.35);
-  transform: translateY(-5px);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+  border-color: rgba(215, 188, 133, 0.5);
+  transform: translateY(-6px);
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 0 25px rgba(215, 188, 133, 0.15);
 }
 
 /* Nav arrows */
@@ -172,6 +177,42 @@
 
 .nextArrow {
   right: -22px;
+}
+
+/* Slider Scroll Progress Bar */
+.sliderProgressRow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.sliderTrackWrapper {
+  width: 180px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 9999px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(215, 188, 133, 0.2);
+}
+
+.sliderTrackFill {
+  height: 100%;
+  background: linear-gradient(90deg, #b89347, #f7e2a9);
+  border-radius: 9999px;
+  transition: width 0.25s ease-out;
+  box-shadow: 0 0 8px rgba(215, 188, 133, 0.5);
+}
+
+.sliderScrollHint {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-primary, #d7bc85);
+  font-weight: 600;
 }
 
 /* Image Box */

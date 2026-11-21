@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useMemo, use, Suspense } from 'react';
+import { useState, useEffect, useMemo, useRef, use, Suspense } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
@@ -11,7 +11,7 @@ import SideDrawer from '@/components/SideDrawer';
 import Toast from '@/components/Toast';
 import ImageLightboxModal from '@/components/ImageLightboxModal';
 import RingSizeGuideModal from '@/components/RingSizeGuideModal';
-import GlassLoader from '@/components/GlassLoader';
+import GlassLoader, { GlassCardSkeleton, GlassScrollIndicator } from '@/components/GlassLoader';
 import { getStoredShapeRings, fetchLiveRingsFromUpstash, generateAutomaticSku } from '@/data/shapeRings';
 import { getStoredLabGrownRings, getStoredMoissaniteRings, fetchLiveLabGrownRingsFromUpstash, fetchLiveMoissaniteRingsFromUpstash } from '@/data/trendyRings';
 import { getStoredFeaturedEditConfig, fetchLiveFeaturedEditConfigFromUpstash } from '@/data/featuredEditData';
@@ -73,6 +73,46 @@ function ProductDetailContent({ params }) {
   const [zoomPosition, setZoomPosition] = useState({ x: 50, y: 50 });
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
+
+  // Progressive Scroll to Load Atelier Recommendations
+  const [relatedVisibleCount, setRelatedVisibleCount] = useState(4);
+  const [isLoadingRelated, setIsLoadingRelated] = useState(false);
+  const relatedObserverRef = useRef(null);
+
+  const relatedRings = useMemo(() => {
+    const all = [
+      ...getStoredShapeRings(),
+      ...getStoredLabGrownRings(),
+      ...getStoredMoissaniteRings(),
+    ];
+    return all.filter((r) => r.id !== productId && r.handle !== productId);
+  }, [productId]);
+
+  useEffect(() => {
+    const target = relatedObserverRef.current;
+    if (!target) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && relatedVisibleCount < relatedRings.length && !isLoadingRelated) {
+          setIsLoadingRelated(true);
+          setTimeout(() => {
+            setRelatedVisibleCount((prev) => Math.min(prev + 4, relatedRings.length));
+            setIsLoadingRelated(false);
+          }, 350);
+        }
+      },
+      {
+        rootMargin: '180px',
+        threshold: 0.05
+      }
+    );
+
+    observer.observe(target);
+    return () => {
+      if (target) observer.unobserve(target);
+    };
+  }, [relatedVisibleCount, relatedRings.length, isLoadingRelated]);
 
   // Mobile Touch Swipe Handling
   const [touchStartX, setTouchStartX] = useState(null);
@@ -1080,6 +1120,57 @@ function ProductDetailContent({ params }) {
               </div>
             </div>
           </section>
+
+          {/* CURATED ATELIER RECOMMENDATIONS - SCROLL TO LOAD */}
+          {relatedRings.length > 0 && (
+            <section className={styles.relatedSection}>
+              <div className={styles.relatedHeader}>
+                <span className={styles.relatedEyebrow}>HAUTE JOAILLERIE COMPANIONS</span>
+                <h2 className={styles.relatedTitle}>You May Also Admire</h2>
+                <p className={styles.relatedSubtitle}>
+                  Meticulously hand-forged companion pieces and solitaire cuts from our atelier vault.
+                </p>
+              </div>
+
+              <div className={styles.relatedGrid}>
+                {relatedRings.slice(0, relatedVisibleCount).map((r) => (
+                  <div key={r.id} className={styles.relatedCard}>
+                    <div className={styles.relatedImageBox}>
+                      <Link href={`/products/${r.handle || r.id}`}>
+                        <Image
+                          src={r.image || '/images/ring-solitaire.jpg'}
+                          alt={r.name}
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"
+                          className={styles.relatedImg}
+                        />
+                      </Link>
+                      {r.carat && <span className={styles.relatedBadge}>{r.carat}</span>}
+                    </div>
+                    <div className={styles.relatedBody}>
+                      <span className={styles.relatedSpecs}>{r.specs || '18K Solid Gold · Certified'}</span>
+                      <Link href={`/products/${r.handle || r.id}`} className={styles.relatedNameLink}>
+                        <h4 className={styles.relatedName}>{r.name}</h4>
+                      </Link>
+                      <div className={styles.relatedPrice}>{r.priceInr || r.priceUsd}</div>
+                    </div>
+                  </div>
+                ))}
+
+                {isLoadingRelated && <GlassCardSkeleton count={4} />}
+              </div>
+
+              {relatedRings.length > relatedVisibleCount && (
+                <div ref={relatedObserverRef} style={{ width: '100%', marginTop: '1.5rem' }}>
+                  <GlassScrollIndicator
+                    current={Math.min(relatedVisibleCount, relatedRings.length)}
+                    total={relatedRings.length}
+                    loading={isLoadingRelated}
+                  />
+                </div>
+              )}
+            </section>
+          )}
         </div>
       </main>
 

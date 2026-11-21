@@ -11,6 +11,7 @@ import SideDrawer from '@/components/SideDrawer';
 import Toast from '@/components/Toast';
 import ImageLightboxModal from '@/components/ImageLightboxModal';
 import RingSizeGuideModal from '@/components/RingSizeGuideModal';
+import GlassLoader from '@/components/GlassLoader';
 import { getStoredShapeRings, fetchLiveRingsFromUpstash, generateAutomaticSku } from '@/data/shapeRings';
 import { getStoredLabGrownRings, getStoredMoissaniteRings, fetchLiveLabGrownRingsFromUpstash, fetchLiveMoissaniteRingsFromUpstash } from '@/data/trendyRings';
 import { getStoredFeaturedEditConfig, fetchLiveFeaturedEditConfigFromUpstash } from '@/data/featuredEditData';
@@ -309,24 +310,21 @@ function ProductDetailContent({ params }) {
   }, []);
 
   if (!ring) {
-    return (
-      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', backgroundColor: '#111210', color: '#d7bc85', letterSpacing: '0.1em', padding: '20px', textAlign: 'center' }}>
-        <div style={{ fontSize: '1.8rem', marginBottom: '16px' }}>✦</div>
-        {loadTimedOut ? (
-          <>
-            <h2 style={{ fontFamily: 'Playfair Display, serif', color: '#f5f0eb', marginBottom: '12px', fontSize: '1.5rem' }}>Piece Not Found</h2>
-            <p style={{ color: '#888', maxWidth: '420px', marginBottom: '24px', fontSize: '0.9rem', lineHeight: 1.6 }}>
-              This jewelry piece is not in the live collection or has been removed.
-            </p>
-            <Link href="/" style={{ padding: '12px 28px', background: '#c5a880', color: '#0d0d0d', fontWeight: 600, textDecoration: 'none', fontSize: '0.8rem', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-              Return to Storefront
-            </Link>
-          </>
-        ) : (
-          <div>LOADING ATELIER MASTERPIECE...</div>
-        )}
-      </div>
-    );
+    if (loadTimedOut) {
+      return (
+        <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', backgroundColor: '#111210', color: '#d7bc85', letterSpacing: '0.1em', padding: '20px', textAlign: 'center' }}>
+          <div style={{ fontSize: '1.8rem', marginBottom: '16px' }}>✦</div>
+          <h2 style={{ fontFamily: 'Playfair Display, serif', color: '#f5f0eb', marginBottom: '12px', fontSize: '1.5rem' }}>Piece Not Found</h2>
+          <p style={{ color: '#888', maxWidth: '420px', marginBottom: '24px', fontSize: '0.9rem', lineHeight: 1.6 }}>
+            This jewelry piece is not in the live collection or has been removed.
+          </p>
+          <Link href="/" style={{ padding: '12px 28px', background: '#c5a880', color: '#0d0d0d', fontWeight: 600, textDecoration: 'none', fontSize: '0.8rem', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+            Return to Storefront
+          </Link>
+        </div>
+      );
+    }
+    return <GlassLoader mode="product-skeleton" />;
   }
 
   const currentMedia = mediaList[selectedMediaIdx] || mediaList[0];
@@ -1214,13 +1212,7 @@ function ProductDetailContent({ params }) {
 
 export default function ProductDetailPage(props) {
   return (
-    <Suspense
-      fallback={
-        <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#111210', color: '#d7bc85', letterSpacing: '0.2em', fontFamily: 'monospace' }}>
-          LOADING ATELIER MASTERPIECE...
-        </div>
-      }
-    >
+    <Suspense fallback={<GlassLoader mode="product-skeleton" />}>
       <ProductDetailContent {...props} />
     </Suspense>
   );

@@ -22,8 +22,26 @@ export default function ShapeRingsModal({
   const [selectedMetal, setSelectedMetal] = useState('ALL');
   const [selectedStoneType, setSelectedStoneType] = useState('ALL'); // 'ALL' | 'LAB GROWN' | 'MOISSANITE'
 
+  // Lock background body scroll while modal is open
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isOpen]);
+
   const metals = ['ALL', 'Yellow Gold', 'White Gold', 'Rose Gold', 'Platinum'];
   const stoneTypes = ['ALL', 'Lab Grown', 'Moissanite'];
+
+  const cleanUsdPrice = (val) => {
+    if (!val) return '';
+    let str = String(val).trim();
+    return str.replace(/([0-9])USD/gi, '$1 USD');
+  };
 
   const filteredRings = useMemo(() => {
     return rings.filter((ring) => {
@@ -100,7 +118,7 @@ export default function ShapeRingsModal({
         <div className={styles.modalHeader}>
           <div className={styles.headerLeft}>
             <div className={styles.shapeBadge}>
-              <DiamondShapeIcon shape={shape.id} size={48} />
+              <DiamondShapeIcon shape={shape.id} size={36} />
             </div>
             <div className={styles.titleArea}>
               <div className={styles.eyebrowRow}>
@@ -272,9 +290,9 @@ export default function ShapeRingsModal({
                       {/* Pricing Display */}
                       <div className={styles.pricingBox}>
                         <div className={styles.mainPriceRow}>
-                          <span className={styles.priceVal}>{ring.priceUsd || ring.priceInr}</span>
+                          <span className={styles.priceVal}>{cleanUsdPrice(ring.priceUsd) || ring.priceInr}</span>
                           {ring.comparePriceUsd && (
-                            <span className={styles.compareVal}>{ring.comparePriceUsd}</span>
+                            <span className={styles.compareVal}>{cleanUsdPrice(ring.comparePriceUsd)}</span>
                           )}
                           {ring.discountCode && (
                             <span className={styles.couponTag}>{ring.discountCode}</span>
@@ -284,7 +302,7 @@ export default function ShapeRingsModal({
                           <div className={styles.subPriceRow}>
                             <span>Est. {ring.priceInr}</span>
                             {ring.payPriceUsd && (
-                              <span className={styles.payHighlight}>· Pay {ring.payPriceUsd}</span>
+                              <span className={styles.payHighlight}>· Pay {cleanUsdPrice(ring.payPriceUsd)}</span>
                             )}
                           </div>
                         )}

@@ -3,11 +3,11 @@
   inset: 0;
   background: rgba(0, 0, 0, 0.88);
   backdrop-filter: blur(12px);
-  z-index: 1000;
+  z-index: 200000;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.5rem;
+  padding: 1.25rem 1rem;
   animation: fadeIn 0.25s ease-out;
 }
 
@@ -19,10 +19,10 @@
 .modal {
   background: #131411;
   border: 1px solid rgba(215, 188, 133, 0.35);
-  border-radius: 12px;
+  border-radius: 14px;
   width: 100%;
-  max-width: 1240px;
-  max-height: 92vh;
+  max-width: 1260px;
+  max-height: 94vh;
   display: flex;
   flex-direction: column;
   position: relative;
@@ -35,10 +35,10 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  padding: 1.6rem 2.2rem 1.2rem;
+  padding: 1.15rem 1.8rem 0.95rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   background: #161713;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .headerLeft {
@@ -48,11 +48,11 @@
 }
 
 .shapeBadge {
-  width: 62px;
-  height: 62px;
+  width: 48px;
+  height: 48px;
   background: rgba(215, 188, 133, 0.08);
   border: 1px solid rgba(215, 188, 133, 0.3);
-  border-radius: 10px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -91,17 +91,17 @@
 
 .title {
   font-family: var(--font-serif, "Cormorant Garamond", Georgia, serif);
-  font-size: 2rem;
+  font-size: 1.65rem;
   font-weight: 400;
   color: var(--text-ivory, #f2ede3);
-  margin: 0 0 0.35rem 0;
+  margin: 0 0 0.2rem 0;
   line-height: 1.2;
 }
 
 .shapeDesc {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   color: var(--text-muted, #b6b0a4);
-  line-height: 1.5;
+  line-height: 1.45;
   max-width: 650px;
   margin: 0;
 }
@@ -137,10 +137,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.85rem 2.2rem;
+  padding: 0.65rem 1.8rem;
   background: #11120f;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  gap: 1.5rem;
+  gap: 1.25rem;
   flex-wrap: wrap;
 }
 
@@ -207,7 +207,7 @@
 
 /* Modal Body */
 .modalBody {
-  padding: 1.75rem 2.2rem;
+  padding: 1.15rem 1.8rem 1.4rem;
   overflow-y: auto;
   flex: 1;
   background: #131411;
@@ -227,8 +227,14 @@
 /* Grid */
 .ringsGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.15rem;
+}
+
+@media (max-width: 1100px) {
+  .ringsGrid {
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  }
 }
 
 .ringCard {
@@ -255,7 +261,7 @@
 .imageBox {
   position: relative;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 1.15 / 1;
   background: #1a1b16;
   overflow: hidden;
 }
@@ -420,7 +426,7 @@
 
 /* Card Content */
 .cardContent {
-  padding: 0.95rem 1rem 1rem;
+  padding: 0.75rem 0.85rem 0.85rem;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -439,15 +445,16 @@
 
 .titleLink {
   text-decoration: none;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.35rem;
 }
 
 .ringName {
   font-family: var(--font-serif, "Cormorant Garamond", Georgia, serif);
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   font-weight: 400;
   color: var(--text-ivory, #f2ede3);
-  line-height: 1.3;
+  line-height: 1.25;
+  height: 2.35rem;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -462,9 +469,9 @@
 /* Pricing */
 .pricingBox {
   margin-top: auto;
-  padding-top: 0.55rem;
+  padding-top: 0.45rem;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.65rem;
 }
 
 .mainPriceRow {
@@ -475,7 +482,7 @@
 }
 
 .priceVal {
-  font-size: 1.12rem;
+  font-size: 1.05rem;
   font-weight: 600;
   color: var(--text-ivory);
 }
@@ -510,20 +517,20 @@
 /* Actions */
 .actionRow {
   display: flex;
-  gap: 0.45rem;
+  gap: 0.4rem;
   align-items: center;
 }
 
 .orderBtn {
   flex: 2;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  padding: 0.6rem 0.4rem;
+  padding: 0.55rem 0.4rem;
   background: var(--gold-primary);
   color: #111210;
   border: 1px solid var(--gold-primary);
-  border-radius: 2px;
+  border-radius: 4px;
   text-align: center;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -537,14 +544,14 @@
 
 .inquireBtn {
   flex: 1.5;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.08em;
-  padding: 0.6rem 0.4rem;
+  padding: 0.55rem 0.4rem;
   background: transparent;
   color: var(--text-muted);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 2px;
+  border-radius: 4px;
   text-align: center;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -556,15 +563,15 @@
 }
 
 .cartIconBtn {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: var(--text-ivory);
-  border-radius: 2px;
+  border-radius: 4px;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -626,7 +633,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1.1rem 2.2rem;
+  padding: 0.75rem 1.8rem;
   background: #10110e;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   gap: 1rem;

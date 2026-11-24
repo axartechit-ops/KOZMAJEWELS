@@ -84,9 +84,42 @@
   border-color: #d7bc85;
 }
 
+/* Breadcrumb Bar */
+.breadcrumbBar {
+  max-width: 1200px;
+  width: 100%;
+  margin: 1.5rem auto 0;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8e8d86;
+}
+
+.breadcrumbBar a {
+  color: #bfa87a;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.breadcrumbBar a:hover {
+  color: #f7f6f2;
+}
+
+.breadcrumbSep {
+  color: #55544e;
+}
+
+.breadcrumbCurrent {
+  color: #dcdad4;
+}
+
 /* Hero Section */
 .heroSection {
-  padding: 5rem 1.5rem 3.5rem;
+  padding: 3rem 1.5rem 3.5rem;
   text-align: center;
   max-width: 900px;
   margin: 0 auto;

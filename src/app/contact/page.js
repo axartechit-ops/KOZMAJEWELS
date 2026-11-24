@@ -2,12 +2,20 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import InquiryModal from '@/components/InquiryModal';
+import SideDrawer from '@/components/SideDrawer';
 import { DEFAULT_CONTACT_INFO, getStoredContactInfo, fetchLiveContactInfoFromUpstash } from '@/data/contactInfo';
 import styles from './contact.module.css';
 
 export default function ContactPage() {
   const [contactInfo, setContactInfo] = useState(DEFAULT_CONTACT_INFO);
+  const [wishlist, setWishlist] = useState([]);
+  const [cart, setCart] = useState([]);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerView, setDrawerView] = useState('cart'); // 'cart' or 'wishlist'
+  const [inquiryModalOpen, setInquiryModalOpen] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -23,16 +31,40 @@ export default function ContactPage() {
     // Client-side hydration sync
     setContactInfo(getStoredContactInfo());
 
+    // Load wishlist & cart from localStorage
+    try {
+      const storedWish = JSON.parse(localStorage.getItem('kozma_wishlist') || '[]');
+      setWishlist(storedWish);
+      const storedCart = JSON.parse(localStorage.getItem('kozma_cart') || '[]');
+      setCart(storedCart);
+    } catch (e) {}
+
     fetchLiveContactInfoFromUpstash().then((live) => {
       if (live) setContactInfo(live);
     });
 
     const sync = () => setContactInfo(getStoredContactInfo());
+    const syncStorage = () => {
+      try {
+        const storedWish = JSON.parse(localStorage.getItem('kozma_wishlist') || '[]');
+        setWishlist(storedWish);
+        const storedCart = JSON.parse(localStorage.getItem('kozma_cart') || '[]');
+        setCart(storedCart);
+      } catch (e) {}
+    };
+
     window.addEventListener('storage', sync);
+    window.addEventListener('storage', syncStorage);
     window.addEventListener('contact_info_updated', sync);
+    window.addEventListener('cart_updated', syncStorage);
+    window.addEventListener('wishlist_updated', syncStorage);
+
     return () => {
       window.removeEventListener('storage', sync);
+      window.removeEventListener('storage', syncStorage);
       window.removeEventListener('contact_info_updated', sync);
+      window.removeEventListener('cart_updated', syncStorage);
+      window.removeEventListener('wishlist_updated', syncStorage);
     };
   }, []);
 
@@ -74,20 +106,27 @@ export default function ContactPage() {
 
   return (
     <div className={styles.contactPage}>
-      {/* Top Header Navigation */}
-      <header className={styles.topNav}>
-        <Link href="/" className={styles.brand}>
-          <img src="/icon.svg" alt="KOZMA JEWELS" className={styles.brandLogoIcon} width="36" height="36" />
-          <div className={styles.brandTextGroup}>
-            <span className={styles.brandName}>KOZMA</span>
-            <span className={styles.brandSub}>JEWELS</span>
-          </div>
-        </Link>
+      {/* Global Navigation Bar */}
+      <Navbar
+        onOpenInquire={() => setInquiryModalOpen(true)}
+        wishlistCount={wishlist.length}
+        cartCount={cart.length}
+        onOpenWishlist={() => {
+          setDrawerView('wishlist');
+          setDrawerOpen(true);
+        }}
+        onOpenCart={() => {
+          setDrawerView('cart');
+          setDrawerOpen(true);
+        }}
+      />
 
-        <Link href="/" className={styles.backHomeLink}>
-          ← Return to Atelier Storefront
-        </Link>
-      </header>
+      {/* Breadcrumb Bar */}
+      <nav className={styles.breadcrumbBar} aria-label="Breadcrumb">
+        <Link href="/">Home</Link>
+        <span className={styles.breadcrumbSep}>/</span>
+        <span className={styles.breadcrumbCurrent}>Contact &amp; Private Salon</span>
+      </nav>
 
       {/* Hero Section */}
       <section className={styles.heroSection}>
@@ -400,6 +439,33 @@ export default function ContactPage() {
 
       {/* Global Footer */}
       <Footer />
+
+      {/* Inquiry Modal */}
+      <InquiryModal
+        isOpen={inquiryModalOpen}
+        onClose={() => setInquiryModalOpen(false)}
+        initialData={{ piece: 'Private Atelier Consultation & Salon Appointment' }}
+      />
+
+      {/* Cart & Wishlist Drawer */}
+      <SideDrawer
+        isOpen={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        view={drawerView}
+        items={drawerView === 'cart' ? cart : wishlist}
+        onRemoveItem={(item) => {
+          const key = drawerView === 'cart' ? 'kozma_cart' : 'kozma_wishlist';
+          const updated = (drawerView === 'cart' ? cart : wishlist).filter((i) => i.id !== item.id);
+          if (drawerView === 'cart') setCart(updated);
+          else setWishlist(updated);
+          localStorage.setItem(key, JSON.stringify(updated));
+        }}
+        onSwitchView={(newView) => setDrawerView(newView)}
+        onOpenInquire={(item) => {
+          setDrawerOpen(false);
+          setInquiryModalOpen(true);
+        }}
+      />
     </div>
   );
 }

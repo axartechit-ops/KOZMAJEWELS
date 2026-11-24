@@ -1,4 +1,4 @@
-﻿// Seed / Default curated slides for the Hero Banner Slider
+// Seed / Default curated slides for the Hero Banner Slider
 export const INITIAL_HERO_SLIDES = [
   {
     id: 'slide-hero-1',

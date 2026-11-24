@@ -2,11 +2,13 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import styles from './Navbar.module.css';
 
 export default function Navbar({ onOpenInquire, wishlistCount = 0, cartCount = 0, onOpenWishlist, onOpenCart }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -47,7 +49,7 @@ export default function Navbar({ onOpenInquire, wishlistCount = 0, cartCount = 0
   const navLinks = [
     { label: 'HOME', href: '/', sectionId: 'home' },
     { label: 'SHAPES', href: '/', sectionId: 'shop-by-shape' },
-    { label: 'RINGS', href: '/', sectionId: 'the-edit' },
+    { label: 'RINGS', href: '/rings' },
     { label: 'EARRINGS', href: '/', sectionId: 'the-edit' },
     { label: 'ABOUT', href: '/', sectionId: 'about' },
     { label: 'CONTACT', href: '/contact' },
@@ -82,9 +84,7 @@ export default function Navbar({ onOpenInquire, wishlistCount = 0, cartCount = 0
             } catch (err) {}
           }
         } else {
-          // Navigating from a subpage (e.g. /products/... or /contact) to homepage section
-          // Save target in sessionStorage so home page scrolls to it on mount,
-          // while browser URL stays completely clean as '/' without any '#'
+          // Navigating from a subpage (e.g. /rings, /products/..., or /contact) to homepage section
           if (sectionId !== 'home') {
             try {
               sessionStorage.setItem('kozma_scroll_target', sectionId);
@@ -109,16 +109,19 @@ export default function Navbar({ onOpenInquire, wishlistCount = 0, cartCount = 0
 
         {/* Desktop Navigation */}
         <nav className={styles.desktopNav} aria-label="Main Navigation">
-          {navLinks.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              className={styles.navLink}
-              onClick={(e) => handleNavClick(e, link)}
-            >
-              {link.label}
-            </Link>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = link.href === pathname && !link.sectionId;
+            return (
+              <Link
+                key={link.label}
+                href={link.href}
+                className={`${styles.navLink} ${isActive ? styles.navLinkActive : ''}`}
+                onClick={(e) => handleNavClick(e, link)}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </nav>
 
         {/* Right Actions */}
@@ -202,17 +205,20 @@ export default function Navbar({ onOpenInquire, wishlistCount = 0, cartCount = 0
       {/* Mobile Drawer Menu */}
       <div className={`${styles.mobileDrawer} ${mobileMenuOpen ? styles.mobileDrawerOpen : ''}`} role="dialog" aria-modal="true">
         <div className={styles.mobileNavList}>
-          {navLinks.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              className={styles.mobileNavLink}
-              onClick={(e) => handleNavClick(e, link)}
-            >
-              <span className={styles.mobileNavText}>{link.label}</span>
-              <span className={styles.mobileNavArrow}>✦</span>
-            </Link>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = link.href === pathname && !link.sectionId;
+            return (
+              <Link
+                key={link.label}
+                href={link.href}
+                className={`${styles.mobileNavLink} ${isActive ? styles.mobileNavLinkActive : ''}`}
+                onClick={(e) => handleNavClick(e, link)}
+              >
+                <span className={styles.mobileNavText}>{link.label}</span>
+                <span className={styles.mobileNavArrow}>✦</span>
+              </Link>
+            );
+          })}
         </div>
 
         <div className={styles.mobileDrawerFooter}>

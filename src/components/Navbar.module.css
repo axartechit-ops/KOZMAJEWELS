@@ -97,6 +97,10 @@
   color: var(--gold-primary);
 }
 
+.navLinkActive {
+  color: var(--gold-primary) !important;
+}
+
 .navLink::after {
   content: '';
   position: absolute;
@@ -108,7 +112,8 @@
   transition: width 0.25s ease;
 }
 
-.navLink:hover::after {
+.navLink:hover::after,
+.navLinkActive::after {
   width: 100%;
 }
 
@@ -310,10 +315,16 @@
   }
 
   .mobileNavLink:hover,
-  .mobileNavLink:active {
-    color: var(--gold-primary, #d7bc85);
+  .mobileNavLink:active,
+  .mobileNavLinkActive {
+    color: var(--gold-primary, #d7bc85) !important;
     padding-left: 0.75rem;
-    border-bottom-color: rgba(215, 188, 133, 0.35);
+    border-bottom-color: rgba(215, 188, 133, 0.45);
+  }
+
+  .mobileNavLinkActive .mobileNavArrow {
+    opacity: 1;
+    transform: translateX(4px);
   }
 
   .mobileNavArrow {

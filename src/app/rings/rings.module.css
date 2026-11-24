@@ -1,0 +1,654 @@
+/* KOZMA JEWELS — Rings Catalog Luxury Dark Theme */
+
+.pageContainer {
+  background: #0d0e0c;
+  color: #f7f6f2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.mainContent {
+  flex: 1;
+  padding-bottom: 6rem;
+}
+
+/* Breadcrumb Bar */
+.breadcrumbBar {
+  max-width: 1320px;
+  width: 100%;
+  margin: 1.5rem auto 0;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8e8d86;
+}
+
+.breadcrumbBar a {
+  color: #bfa87a;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.breadcrumbBar a:hover {
+  color: #f7f6f2;
+}
+
+.breadcrumbSep {
+  color: #55544e;
+}
+
+.breadcrumbCurrent {
+  color: #dcdad4;
+}
+
+/* Hero Header */
+.heroHeader {
+  padding: 3rem 1.5rem 2.5rem;
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-primary, #d7bc85);
+  margin-bottom: 0.85rem;
+}
+
+.eyebrow::before,
+.eyebrow::after {
+  content: '✦';
+  font-size: 0.65rem;
+  opacity: 0.75;
+}
+
+.title {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  font-weight: 400;
+  color: #f7f6f2;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.titleGold {
+  color: var(--gold-primary, #d7bc85);
+  font-style: italic;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #a3a199;
+  max-width: 720px;
+  margin: 0 auto 1.5rem;
+}
+
+/* Filter & Controls Toolbar */
+.filterContainer {
+  max-width: 1320px;
+  margin: 0 auto 2.5rem;
+  padding: 0 1.5rem;
+}
+
+.filterCard {
+  background: rgba(22, 23, 19, 0.75);
+  border: 1px solid rgba(215, 188, 133, 0.2);
+  border-radius: 16px;
+  padding: 1.5rem;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Search and Dropdowns Row */
+.searchControlsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.searchWrap {
+  flex: 1;
+  min-width: 260px;
+  position: relative;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8e8d86;
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 11px 16px 11px 40px;
+  background: rgba(13, 14, 12, 0.85);
+  border: 1px solid rgba(215, 188, 133, 0.22);
+  border-radius: 8px;
+  color: #f7f6f2;
+  font-size: 0.88rem;
+  font-family: inherit;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.searchInput:focus {
+  border-color: #d7bc85;
+  box-shadow: 0 0 12px rgba(215, 188, 133, 0.25);
+}
+
+.dropdownGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.selectInput {
+  background: rgba(13, 14, 12, 0.85);
+  border: 1px solid rgba(215, 188, 133, 0.22);
+  border-radius: 8px;
+  color: #f7f6f2;
+  padding: 10px 32px 10px 14px;
+  font-size: 0.85rem;
+  outline: none;
+  font-family: inherit;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d7bc85' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.selectInput:focus {
+  border-color: #d7bc85;
+  box-shadow: 0 0 10px rgba(215, 188, 133, 0.2);
+}
+
+/* Stone Category Tabs */
+.categoryTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border-bottom: 1px solid rgba(215, 188, 133, 0.12);
+  padding-bottom: 1rem;
+}
+
+.categoryTabBtn {
+  background: transparent;
+  border: 1px solid rgba(215, 188, 133, 0.18);
+  border-radius: 30px;
+  color: #b0ada5;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 7px 16px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.categoryTabBtn:hover {
+  color: #f7f6f2;
+  border-color: rgba(215, 188, 133, 0.45);
+  background: rgba(215, 188, 133, 0.06);
+}
+
+.categoryTabActive {
+  background: var(--gold-primary, #d7bc85) !important;
+  color: #111210 !important;
+  border-color: var(--gold-primary, #d7bc85) !important;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(215, 188, 133, 0.35);
+}
+
+/* Shape Filter Bar */
+.shapeFilterBar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(215, 188, 133, 0.3) transparent;
+}
+
+.shapePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(13, 14, 12, 0.65);
+  border: 1px solid rgba(215, 188, 133, 0.15);
+  border-radius: 8px;
+  color: #a3a098;
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.shapePill:hover {
+  color: #f7f6f2;
+  border-color: rgba(215, 188, 133, 0.35);
+  background: rgba(215, 188, 133, 0.08);
+}
+
+.shapePillActive {
+  background: rgba(215, 188, 133, 0.15) !important;
+  color: var(--gold-primary, #d7bc85) !important;
+  border-color: var(--gold-primary, #d7bc85) !important;
+  font-weight: 600;
+}
+
+.shapeIconSvg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+}
+
+/* Active Count & Clear */
+.resultsSummaryRow {
+  max-width: 1320px;
+  margin: 0 auto 1.5rem;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #8e8d86;
+}
+
+.countNumber {
+  color: var(--gold-primary, #d7bc85);
+  font-weight: 600;
+}
+
+.clearFiltersBtn {
+  background: none;
+  border: none;
+  color: #d7bc85;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 4px 8px;
+  transition: opacity 0.2s ease;
+}
+
+.clearFiltersBtn:hover {
+  opacity: 0.8;
+}
+
+/* Rings Cards Grid */
+.gridContainer {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+@media (max-width: 1200px) {
+  .gridContainer {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .gridContainer {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .gridContainer {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Individual Ring Card */
+.card {
+  background: #141512;
+  border: 1px solid rgba(215, 188, 133, 0.16);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(215, 188, 133, 0.45);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), 0 0 25px rgba(215, 188, 133, 0.12);
+}
+
+/* Card Image Box */
+.imageBox {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #181915;
+  overflow: hidden;
+}
+
+.productImg {
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.card:hover .productImg {
+  transform: scale(1.06);
+}
+
+/* Badges */
+.badgeLeft {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(13, 14, 12, 0.82);
+  border: 1px solid rgba(215, 188, 133, 0.3);
+  color: #d7bc85;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 4px 8px;
+  border-radius: 4px;
+  backdrop-filter: blur(8px);
+  z-index: 2;
+  text-transform: uppercase;
+}
+
+.videoBadge {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: rgba(13, 14, 12, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #f7f6f2;
+  font-size: 0.65rem;
+  padding: 3px 8px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  z-index: 2;
+}
+
+/* Floating Actions (Wishlist & Quick View) */
+.floatingActions {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 3;
+}
+
+.iconCircle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(13, 14, 12, 0.78);
+  border: 1px solid rgba(215, 188, 133, 0.22);
+  color: #e5ded1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(8px);
+}
+
+.iconCircle:hover {
+  background: #d7bc85;
+  color: #111210;
+  border-color: #d7bc85;
+  transform: scale(1.08);
+}
+
+.activeWishlist {
+  background: rgba(220, 38, 38, 0.2) !important;
+  color: #ef4444 !important;
+  border-color: #ef4444 !important;
+}
+
+/* Card Content Details */
+.cardBody {
+  padding: 1.15rem 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.ratingRow {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.45rem;
+}
+
+.stars {
+  color: #e5be53;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+}
+
+.ratingText {
+  font-size: 0.72rem;
+  color: #8e8d86;
+}
+
+.cardTitle {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #f7f6f2;
+  text-decoration: none;
+  margin-bottom: 0.35rem;
+  transition: color 0.2s ease;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  height: 2.6rem;
+}
+
+.cardTitle:hover {
+  color: #d7bc85;
+}
+
+.specsLine {
+  font-size: 0.75rem;
+  color: #9e9d96;
+  margin-bottom: 0.85rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Price Box */
+.priceBox {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(215, 188, 133, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.currentPrice {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #f7f6f2;
+}
+
+.originalPrice {
+  font-size: 0.85rem;
+  color: #78756d;
+  text-decoration: line-through;
+}
+
+.discountBadge {
+  background: rgba(215, 188, 133, 0.15);
+  color: #d7bc85;
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.usdPrice {
+  font-size: 0.72rem;
+  color: #8e8d86;
+}
+
+/* Action Buttons inside Card */
+.cardActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.viewDetailsBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 8px;
+  background: transparent;
+  border: 1px solid rgba(215, 188, 133, 0.35);
+  border-radius: 6px;
+  color: #d7bc85;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.viewDetailsBtn:hover {
+  background: rgba(215, 188, 133, 0.1);
+  border-color: #d7bc85;
+  color: #fff;
+}
+
+.orderNowBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 8px;
+  background: #d7bc85;
+  border: 1px solid #d7bc85;
+  border-radius: 6px;
+  color: #111210;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.orderNowBtn:hover {
+  background: #e5cca0;
+  border-color: #e5cca0;
+  box-shadow: 0 4px 12px rgba(215, 188, 133, 0.4);
+}
+
+/* Empty State */
+.emptyState {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 5rem 1.5rem;
+  background: rgba(22, 23, 19, 0.5);
+  border: 1px dashed rgba(215, 188, 133, 0.25);
+  border-radius: 16px;
+}
+
+.emptyIcon {
+  font-size: 2.5rem;
+  color: #d7bc85;
+  margin-bottom: 1rem;
+}
+
+.emptyTitle {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: #f7f6f2;
+  margin-bottom: 0.5rem;
+}
+
+.emptyText {
+  font-size: 0.9rem;
+  color: #9e9d96;
+  max-width: 450px;
+  margin: 0 auto 1.5rem;
+}
+
+.resetBtn {
+  background: #d7bc85;
+  border: none;
+  border-radius: 6px;
+  color: #111210;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 10px 24px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.resetBtn:hover {
+  background: #e5cca0;
+}
+
+/* Infinite Scroll Sentinel */
+.sentinel {
+  height: 40px;
+  margin-top: 2rem;
+  width: 100%;
+}

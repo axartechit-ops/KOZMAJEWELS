@@ -37,6 +37,30 @@ export default function Footer({ onOpenInquire, onOpenStory, onOpenCraftsmanship
     }
   };
 
+  const handleSectionScroll = (sectionId) => (e) => {
+    if (typeof window !== 'undefined') {
+      if (window.location.pathname === '/') {
+        e.preventDefault();
+        const el = document.getElementById(sectionId);
+        if (el) {
+          const navHeight = window.innerWidth <= 640 ? 68 : 84;
+          const elementPosition = el.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - navHeight;
+          window.scrollTo({ top: Math.max(0, offsetPosition), behavior: 'smooth' });
+        }
+        if (window.location.hash) {
+          try {
+            window.history.replaceState(null, '', window.location.pathname);
+          } catch (err) {}
+        }
+      } else {
+        try {
+          sessionStorage.setItem('kozma_scroll_target', sectionId);
+        } catch (err) {}
+      }
+    }
+  };
+
   return (
     <footer id="contact" className={styles.footer}>
       <div className="site-container">
@@ -144,18 +168,30 @@ export default function Footer({ onOpenInquire, onOpenStory, onOpenCraftsmanship
             <h4 className={styles.columnTitle}>COLLECTIONS</h4>
             <ul className={styles.linkList}>
               <li className={styles.linkItem}>
-                <a href="/#lab-grown-collection">
+                <Link href="/" onClick={handleSectionScroll('lab-grown-collection')}>
                   Lab Grown Rings <span className={styles.badgePill}>New</span>
-                </a>
+                </Link>
               </li>
               <li className={styles.linkItem}>
-                <a href="/#moissanite-collection">
+                <Link href="/" onClick={handleSectionScroll('moissanite-collection')}>
                   Moissanite Rings <span className={styles.badgePill}>Trending</span>
-                </a>
+                </Link>
               </li>
-              <li className={styles.linkItem}><a href="/#shop-by-shape">Shop by Diamond Shape</a></li>
-              <li className={styles.linkItem}><a href="/#the-edit">The Edit — Featured Pieces</a></li>
-              <li className={styles.linkItem}><a href="/#bespoke">Custom Atelier Bespoke</a></li>
+              <li className={styles.linkItem}>
+                <Link href="/" onClick={handleSectionScroll('shop-by-shape')}>
+                  Shop by Diamond Shape
+                </Link>
+              </li>
+              <li className={styles.linkItem}>
+                <Link href="/" onClick={handleSectionScroll('the-edit')}>
+                  The Edit — Featured Pieces
+                </Link>
+              </li>
+              <li className={styles.linkItem}>
+                <Link href="/" onClick={handleSectionScroll('bespoke')}>
+                  Custom Atelier Bespoke
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -164,40 +200,44 @@ export default function Footer({ onOpenInquire, onOpenStory, onOpenCraftsmanship
             <h4 className={styles.columnTitle}>THE ATELIER</h4>
             <ul className={styles.linkList}>
               <li className={styles.linkItem}>
-                <a 
-                  href="/#about"
+                <Link 
+                  href="/"
                   onClick={(e) => {
                     if (onOpenStory) {
                       e.preventDefault();
                       onOpenStory();
+                    } else {
+                      handleSectionScroll('about')(e);
                     }
                   }}
                 >
                   Our Heritage &amp; Story
-                </a>
+                </Link>
               </li>
               <li className={styles.linkItem}>
-                <a 
-                  href="#craftsmanship"
+                <Link 
+                  href="/"
                   onClick={(e) => {
                     if (onOpenCraftsmanship) {
                       e.preventDefault();
                       onOpenCraftsmanship();
+                    } else {
+                      handleSectionScroll('craftsmanship')(e);
                     }
                   }}
                 >
                   Master Craftsmanship
-                </a>
+                </Link>
               </li>
               <li className={styles.linkItem}>
-                <a href="#recent-acquisitions">
+                <Link href="/" onClick={handleSectionScroll('recent-acquisitions')}>
                   Client Commissions
-                </a>
+                </Link>
               </li>
               <li className={styles.linkItem}>
-                <a href="#commitment-to-excellence">
+                <Link href="/" onClick={handleSectionScroll('commitment-to-excellence')}>
                   Our Quality Commitment
-                </a>
+                </Link>
               </li>
               <li className={styles.linkItem}>
                 <Link href="/contact">

@@ -283,9 +283,9 @@ export default function AdminPage() {
   const [slideImage, setSlideImage] = useState(HERO_PRESET_IMAGES[0].path);
   const [slideCustomImage, setSlideCustomImage] = useState('');
   const [slidePrimaryBtnText, setSlidePrimaryBtnText] = useState('EXPLORE RINGS');
-  const [slidePrimaryBtnLink, setSlidePrimaryBtnLink] = useState('/#the-edit');
+  const [slidePrimaryBtnLink, setSlidePrimaryBtnLink] = useState('');
   const [slideSecondaryBtnText, setSlideSecondaryBtnText] = useState('SHOP BY SHAPE');
-  const [slideSecondaryBtnLink, setSlideSecondaryBtnLink] = useState('/#shop-by-shape');
+  const [slideSecondaryBtnLink, setSlideSecondaryBtnLink] = useState('');
   const [slideIsActive, setSlideIsActive] = useState(true);
   const [isUploadingSlideImage, setIsUploadingSlideImage] = useState(false);
   const [isDraggingSlideImage, setIsDraggingSlideImage] = useState(false);
@@ -2214,12 +2214,12 @@ export default function AdminPage() {
                       <div className={styles.slideButtonsPreview}>
                         {slide.primaryButtonText && (
                           <span className={styles.slideBtnTag}>
-                            Primary: {slide.primaryButtonText} ({slide.primaryButtonLink || '#the-edit'})
+                            Primary: {slide.primaryButtonText} ({slide.primaryButtonLink || 'Explore'})
                           </span>
                         )}
                         {slide.secondaryButtonText && (
                           <span className={styles.slideBtnTag}>
-                            Secondary: {slide.secondaryButtonText} ({slide.secondaryButtonLink || '#shop-by-shape'})
+                            Secondary: {slide.secondaryButtonText} ({slide.secondaryButtonLink || 'Shop By Shape'})
                           </span>
                         )}
                       </div>

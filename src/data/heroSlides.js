@@ -11,9 +11,9 @@ export const INITIAL_HERO_SLIDES = [
     discount: '',
     imageUrl: '/images/hero.jpg',
     primaryButtonText: 'EXPLORE RINGS',
-    primaryButtonLink: '#the-edit',
+    primaryButtonLink: '/',
     secondaryButtonText: 'SHOP BY SHAPE',
-    secondaryButtonLink: '#shop-by-shape',
+    secondaryButtonLink: '/',
     isActive: true,
     order: 1
   },
@@ -30,7 +30,7 @@ export const INITIAL_HERO_SLIDES = [
     primaryButtonText: 'INQUIRE PRIVILEGE',
     primaryButtonLink: '#inquire',
     secondaryButtonText: 'EXPLORE BRIDAL',
-    secondaryButtonLink: '#the-edit',
+    secondaryButtonLink: '/',
     isActive: true,
     order: 2
   },
@@ -45,7 +45,7 @@ export const INITIAL_HERO_SLIDES = [
     discount: '',
     imageUrl: '/images/ring-lifestyle.jpg',
     primaryButtonText: 'SHOP BY SHAPE',
-    primaryButtonLink: '#shop-by-shape',
+    primaryButtonLink: '/',
     secondaryButtonText: 'COMMISSION BESPOKE',
     secondaryButtonLink: '#inquire',
     isActive: true,
@@ -64,7 +64,7 @@ export const INITIAL_HERO_SLIDES = [
     primaryButtonText: 'START YOUR DESIGN',
     primaryButtonLink: '#inquire',
     secondaryButtonText: 'DISCOVER CRAFT',
-    secondaryButtonLink: '#craftsmanship',
+    secondaryButtonLink: '/',
     isActive: true,
     order: 4
   }

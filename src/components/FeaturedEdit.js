@@ -24,8 +24,27 @@ export default function FeaturedEdit({
   const eyebrow = config?.eyebrow || 'THE EDIT';
   const title = config?.title || 'Pieces to Keep Close';
   const shopAllText = config?.shopAllText || 'Shop by shape';
-  const shopAllLink = config?.shopAllLink || '#shop-by-shape';
   const items = (config?.items || []).filter((p) => p && p.isActive !== false);
+
+  const handleShopAllClick = (e) => {
+    e.preventDefault();
+    if (onOpenShapeRings) {
+      onOpenShapeRings();
+    } else {
+      const el = document.getElementById('shop-by-shape');
+      if (el) {
+        const navHeight = window.innerWidth <= 640 ? 68 : 84;
+        const elementPosition = el.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - navHeight;
+        window.scrollTo({ top: Math.max(0, offsetPosition), behavior: 'smooth' });
+      }
+    }
+    if (typeof window !== 'undefined' && window.location.hash) {
+      try {
+        window.history.replaceState(null, '', window.location.pathname);
+      } catch (err) {}
+    }
+  };
 
   if (items.length === 0) {
     return null;
@@ -40,9 +59,9 @@ export default function FeaturedEdit({
             <span className={styles.eyebrow}>{eyebrow}</span>
             <h2 className={styles.title}>{title}</h2>
           </div>
-          <a href={shopAllLink} className={styles.shopAllLink}>
+          <Link href="/" onClick={handleShopAllClick} className={styles.shopAllLink}>
             {shopAllText} <span>&rarr;</span>
-          </a>
+          </Link>
         </div>
 
         {/* Product Cards Grid */}

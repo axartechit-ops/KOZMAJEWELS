@@ -396,9 +396,25 @@ function ProductDetailContent({ params }) {
           <nav className={styles.breadcrumbNav} aria-label="Breadcrumb">
             <Link href="/" className={styles.breadcrumbLink}>Home</Link>
             <span className={styles.breadcrumbSep}>/</span>
-            <Link href="/#shop-by-shape" className={styles.breadcrumbLink}>Engagement Rings</Link>
+            <Link
+              href="/"
+              className={styles.breadcrumbLink}
+              onClick={() => {
+                try { sessionStorage.setItem('kozma_scroll_target', 'shop-by-shape'); } catch (err) {}
+              }}
+            >
+              Engagement Rings
+            </Link>
             <span className={styles.breadcrumbSep}>/</span>
-            <Link href="/#shop-by-shape" className={styles.breadcrumbLink}>{shapeTitle} Cut Rings</Link>
+            <Link
+              href="/"
+              className={styles.breadcrumbLink}
+              onClick={() => {
+                try { sessionStorage.setItem('kozma_scroll_target', 'shop-by-shape'); } catch (err) {}
+              }}
+            >
+              {shapeTitle} Cut Rings
+            </Link>
             <span className={`${styles.breadcrumbSep} ${styles.breadcrumbDesktopOnly}`}>/</span>
             <span className={`${styles.breadcrumbCurrent} ${styles.breadcrumbDesktopOnly}`} title={ring.name}>{ring.name}</span>
           </nav>

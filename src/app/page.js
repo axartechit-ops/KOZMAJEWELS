@@ -193,37 +193,53 @@ export default function Home() {
     };
   }, []);
 
-  // Smoothly scroll to URL hash (e.g. /#shop-by-shape, /#the-edit) on initial load or cross-page landing
+  // Smoothly scroll to target section while keeping URL 100% clean (removes any '#' from browser address bar)
   useEffect(() => {
-    const scrollToHash = () => {
-      if (typeof window === 'undefined') return;
-      const hash = window.location.hash;
-      if (hash && hash.length > 1) {
-        const targetId = hash.replace('#', '');
-        const el = document.getElementById(targetId);
-        if (el) {
-          const navHeight = window.innerWidth <= 640 ? 68 : 84;
-          const elementPosition = el.getBoundingClientRect().top;
-          const offsetPosition = elementPosition + window.pageYOffset - navHeight;
-          window.scrollTo({
-            top: Math.max(0, offsetPosition),
-            behavior: 'smooth',
-          });
+    if (typeof window === 'undefined') return;
+
+    let targetId = '';
+
+    // If an external link or old bookmark has a '#', remove it immediately from the address bar
+    if (window.location.hash && window.location.hash.length > 1) {
+      targetId = window.location.hash.replace('#', '');
+      try {
+        window.history.replaceState(null, '', window.location.pathname);
+      } catch (err) {}
+    } else {
+      // Check if arriving from a subpage via sessionStorage
+      try {
+        const stored = sessionStorage.getItem('kozma_scroll_target');
+        if (stored) {
+          targetId = stored;
+          sessionStorage.removeItem('kozma_scroll_target');
         }
+      } catch (err) {}
+    }
+
+    if (!targetId) return;
+
+    const scrollToTarget = () => {
+      const el = document.getElementById(targetId);
+      if (el) {
+        const navHeight = window.innerWidth <= 640 ? 68 : 84;
+        const elementPosition = el.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - navHeight;
+        window.scrollTo({
+          top: Math.max(0, offsetPosition),
+          behavior: 'smooth',
+        });
       }
     };
 
     // Staged timers handle async DOM mount and hero image/slide layout adjustments
-    const t1 = setTimeout(scrollToHash, 100);
-    const t2 = setTimeout(scrollToHash, 400);
-    const t3 = setTimeout(scrollToHash, 800);
+    const t1 = setTimeout(scrollToTarget, 100);
+    const t2 = setTimeout(scrollToTarget, 400);
+    const t3 = setTimeout(scrollToTarget, 800);
 
-    window.addEventListener('hashchange', scrollToHash);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
       clearTimeout(t3);
-      window.removeEventListener('hashchange', scrollToHash);
     };
   }, []);
 

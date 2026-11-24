@@ -1,40 +1,41 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import styles from './CollectionsGrid.module.css';
 
 export const COLLECTIONS = [
   {
     title: 'Rings',
-    href: '#the-edit',
+    targetId: 'the-edit',
     image: '/images/coll-rings.jpg',
     alt: 'Fine Diamond Rings Collection'
   },
   {
     title: 'Necklaces',
-    href: '#the-edit',
+    targetId: 'the-edit',
     image: '/images/coll-necklaces.jpg',
     alt: 'Diamond and Gold Necklaces Collection'
   },
   {
     title: 'Earrings',
-    href: '#the-edit',
+    targetId: 'the-edit',
     image: '/images/coll-earrings.jpg',
     alt: 'Fine Diamond Earrings Collection'
   },
   {
     title: 'Bracelets',
-    href: '#the-edit',
+    targetId: 'the-edit',
     image: '/images/coll-bracelets.jpg',
     alt: 'Aarya Diamond Bracelet Collection'
   },
   {
     title: 'Bridal Jewellery',
-    href: '#the-edit',
+    targetId: 'the-edit',
     image: '/images/coll-bridal.jpg',
     alt: 'Noor Bridal Jewellery Set Collection'
   },
   {
     title: 'Custom Jewellery',
-    href: '#bespoke',
+    targetId: 'bespoke',
     image: '/images/coll-custom.jpg',
     alt: 'Bespoke Custom Jewellery Studio'
   }
@@ -49,13 +50,27 @@ export default function CollectionsGrid({ onSelectCollection }) {
 
         <div className={styles.grid}>
           {COLLECTIONS.map((col) => (
-            <a
+            <Link
               key={col.title}
-              href={col.href}
+              href="/"
               className={styles.card}
               onClick={(e) => {
                 if (onSelectCollection) {
                   onSelectCollection(col);
+                } else if (col.targetId) {
+                  e.preventDefault();
+                  const el = document.getElementById(col.targetId);
+                  if (el) {
+                    const navHeight = window.innerWidth <= 640 ? 68 : 84;
+                    const elementPosition = el.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - navHeight;
+                    window.scrollTo({ top: Math.max(0, offsetPosition), behavior: 'smooth' });
+                  }
+                  if (typeof window !== 'undefined' && window.location.hash) {
+                    try {
+                      window.history.replaceState(null, '', window.location.pathname);
+                    } catch (err) {}
+                  }
                 }
               }}
             >
@@ -72,7 +87,7 @@ export default function CollectionsGrid({ onSelectCollection }) {
                   {col.title} <span className={styles.arrow}>&rarr;</span>
                 </span>
               </div>
-            </a>
+            </Link>
           ))}
         </div>
       </div>

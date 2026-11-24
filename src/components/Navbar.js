@@ -45,40 +45,52 @@ export default function Navbar({ onOpenInquire, wishlistCount = 0, cartCount = 0
   }, []);
 
   const navLinks = [
-    { label: 'HOME', href: '/' },
-    { label: 'SHAPES', href: '/#shop-by-shape' },
-    { label: 'RINGS', href: '/#the-edit' },
-    { label: 'EARRINGS', href: '/#the-edit' },
-    { label: 'ABOUT', href: '/#about' },
+    { label: 'HOME', href: '/', sectionId: 'home' },
+    { label: 'SHAPES', href: '/', sectionId: 'shop-by-shape' },
+    { label: 'RINGS', href: '/', sectionId: 'the-edit' },
+    { label: 'EARRINGS', href: '/', sectionId: 'the-edit' },
+    { label: 'ABOUT', href: '/', sectionId: 'about' },
     { label: 'CONTACT', href: '/contact' },
   ];
 
-  const handleNavClick = (e, href) => {
+  const handleNavClick = (e, linkOrHref) => {
     setMobileMenuOpen(false);
-    if (href.startsWith('/#')) {
-      const targetId = href.replace('/#', '');
+    const sectionId = typeof linkOrHref === 'object' ? linkOrHref.sectionId : (linkOrHref.startsWith('/#') ? linkOrHref.replace('/#', '') : (linkOrHref === '/' ? 'home' : null));
+
+    if (sectionId) {
       if (typeof window !== 'undefined') {
         if (window.location.pathname === '/') {
           e.preventDefault();
-          const el = document.getElementById(targetId);
-          if (el) {
-            const navHeight = window.innerWidth <= 640 ? 68 : 84;
-            const elementPosition = el.getBoundingClientRect().top;
-            const offsetPosition = elementPosition + window.pageYOffset - navHeight;
-            window.scrollTo({
-              top: Math.max(0, offsetPosition),
-              behavior: 'smooth'
-            });
-            window.history.pushState(null, '', `/#${targetId}`);
+          if (sectionId === 'home') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            const el = document.getElementById(sectionId);
+            if (el) {
+              const navHeight = window.innerWidth <= 640 ? 68 : 84;
+              const elementPosition = el.getBoundingClientRect().top;
+              const offsetPosition = elementPosition + window.pageYOffset - navHeight;
+              window.scrollTo({
+                top: Math.max(0, offsetPosition),
+                behavior: 'smooth'
+              });
+            }
+          }
+          // Remove any '#' from URL bar immediately so it stays completely clean
+          if (window.location.hash) {
+            try {
+              window.history.replaceState(null, '', window.location.pathname);
+            } catch (err) {}
+          }
+        } else {
+          // Navigating from a subpage (e.g. /products/... or /contact) to homepage section
+          // Save target in sessionStorage so home page scrolls to it on mount,
+          // while browser URL stays completely clean as '/' without any '#'
+          if (sectionId !== 'home') {
+            try {
+              sessionStorage.setItem('kozma_scroll_target', sectionId);
+            } catch (err) {}
           }
         }
-        // When not on '/', Link navigates to `/#targetId`, and the page.js hydration scroll handler handles the smooth alignment!
-      }
-    } else if (href === '/') {
-      if (typeof window !== 'undefined' && window.location.pathname === '/') {
-        e.preventDefault();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        window.history.pushState(null, '', '/');
       }
     }
   };
@@ -87,7 +99,7 @@ export default function Navbar({ onOpenInquire, wishlistCount = 0, cartCount = 0
     <header className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}>
       <div className={styles.navContainer}>
         {/* Brand Logo */}
-        <Link href="/" className={styles.brand} onClick={(e) => handleNavClick(e, '/')}>
+        <Link href="/" className={styles.brand} onClick={(e) => handleNavClick(e, { sectionId: 'home' })}>
           <img src="/icon.svg" alt="KOZMA JEWELS" className={styles.brandLogoIcon} width="36" height="36" />
           <div className={styles.brandTextGroup}>
             <span className={styles.brandName}>KOZMA</span>
@@ -102,7 +114,7 @@ export default function Navbar({ onOpenInquire, wishlistCount = 0, cartCount = 0
               key={link.label}
               href={link.href}
               className={styles.navLink}
-              onClick={(e) => handleNavClick(e, link.href)}
+              onClick={(e) => handleNavClick(e, link)}
             >
               {link.label}
             </Link>
@@ -195,7 +207,7 @@ export default function Navbar({ onOpenInquire, wishlistCount = 0, cartCount = 0
               key={link.label}
               href={link.href}
               className={styles.mobileNavLink}
-              onClick={(e) => handleNavClick(e, link.href)}
+              onClick={(e) => handleNavClick(e, link)}
             >
               <span className={styles.mobileNavText}>{link.label}</span>
               <span className={styles.mobileNavArrow}>✦</span>

@@ -19,7 +19,7 @@ export const DEFAULT_FEATURED_EDIT_CONFIG = {
   eyebrow: 'THE EDIT',
   title: 'Pieces to Keep Close',
   shopAllText: 'Shop by shape',
-  shopAllLink: '#shop-by-shape',
+  shopAllLink: '/',
   items: []
 };
 

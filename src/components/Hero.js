@@ -63,7 +63,7 @@ export default function Hero({
       }
     }
 
-    if (linkLower === '#shop-by-shape' || textLower.includes('shape')) {
+    if (linkLower === '#shop-by-shape' || linkLower === '/#shop-by-shape' || linkLower === 'shop-by-shape' || textLower.includes('shape')) {
       if (onShopByShape) {
         e.preventDefault();
         onShopByShape();
@@ -71,7 +71,7 @@ export default function Hero({
       }
     }
 
-    if (linkLower === '#craftsmanship' || textLower.includes('craft')) {
+    if (linkLower === '#craftsmanship' || linkLower === '/#craftsmanship' || linkLower === 'craftsmanship' || textLower.includes('craft')) {
       if (onOpenCraftsmanship) {
         e.preventDefault();
         onOpenCraftsmanship();
@@ -79,7 +79,7 @@ export default function Hero({
       }
     }
 
-    if (linkLower === '#the-edit' || textLower.includes('explore') || textLower.includes('ring') || textLower.includes('bridal') || textLower.includes('view')) {
+    if (linkLower === '#the-edit' || linkLower === '/#the-edit' || linkLower === 'the-edit' || textLower.includes('explore') || textLower.includes('ring') || textLower.includes('bridal') || textLower.includes('view')) {
       if (onExploreRings) {
         e.preventDefault();
         onExploreRings();
@@ -96,7 +96,11 @@ export default function Hero({
         const navHeight = window.innerWidth <= 640 ? 68 : 84;
         const offsetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
         window.scrollTo({ top: Math.max(0, offsetPosition), behavior: 'smooth' });
-        window.history.pushState(null, '', `/#${targetId}`);
+      }
+      if (window.location.hash) {
+        try {
+          window.history.replaceState(null, '', window.location.pathname);
+        } catch (err) {}
       }
     }
   };
@@ -202,9 +206,9 @@ export default function Hero({
           <div className={styles.buttonGroup}>
             {currentSlide.primaryButtonText && (
               <a
-                href={currentSlide.primaryButtonLink || '#the-edit'}
+                href={currentSlide.primaryButtonLink && !currentSlide.primaryButtonLink.startsWith('#') ? currentSlide.primaryButtonLink : '/'}
                 className={styles.primaryButton}
-                onClick={(e) => handleButtonClick(e, currentSlide.primaryButtonText, currentSlide.primaryButtonLink)}
+                onClick={(e) => handleButtonClick(e, currentSlide.primaryButtonText, currentSlide.primaryButtonLink || 'the-edit')}
               >
                 {currentSlide.primaryButtonText}
               </a>
@@ -212,9 +216,9 @@ export default function Hero({
 
             {currentSlide.secondaryButtonText && (
               <a
-                href={currentSlide.secondaryButtonLink || '#shop-by-shape'}
+                href={currentSlide.secondaryButtonLink && !currentSlide.secondaryButtonLink.startsWith('#') ? currentSlide.secondaryButtonLink : '/'}
                 className={styles.secondaryButton}
-                onClick={(e) => handleButtonClick(e, currentSlide.secondaryButtonText, currentSlide.secondaryButtonLink)}
+                onClick={(e) => handleButtonClick(e, currentSlide.secondaryButtonText, currentSlide.secondaryButtonLink || 'shop-by-shape')}
               >
                 {currentSlide.secondaryButtonText}
               </a>

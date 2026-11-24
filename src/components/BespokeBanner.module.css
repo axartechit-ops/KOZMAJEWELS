@@ -6,6 +6,13 @@
   text-align: center;
   position: relative;
   overflow: hidden;
+  scroll-margin-top: 86px;
+}
+
+@media (max-width: 640px) {
+  .bannerSection {
+    scroll-margin-top: 68px;
+  }
 }
 
 .bannerSection::before {

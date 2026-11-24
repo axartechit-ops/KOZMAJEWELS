@@ -41,11 +41,29 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 86px;
   background-color: var(--bg-primary);
   color: var(--text-ivory);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+@media (max-width: 640px) {
+  html {
+    scroll-padding-top: 68px;
+  }
+}
+
+/* Ensure any element with an ID that can be targeted by a hash anchor has scroll-margin-top */
+[id] {
+  scroll-margin-top: 86px;
+}
+
+@media (max-width: 640px) {
+  [id] {
+    scroll-margin-top: 68px;
+  }
 }
 
 body {

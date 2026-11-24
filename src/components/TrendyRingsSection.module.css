@@ -3,6 +3,13 @@
   background-color: #111210;
   border-top: 1px solid #1c1d1a;
   position: relative;
+  scroll-margin-top: 86px;
+}
+
+@media (max-width: 640px) {
+  .section {
+    scroll-margin-top: 68px;
+  }
 }
 
 .container {

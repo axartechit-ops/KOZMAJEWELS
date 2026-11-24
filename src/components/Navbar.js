@@ -48,7 +48,7 @@ export default function Navbar({ onOpenInquire, wishlistCount = 0, cartCount = 0
     { label: 'HOME', href: '/' },
     { label: 'SHAPES', href: '/#shop-by-shape' },
     { label: 'RINGS', href: '/#the-edit' },
-    { label: 'COLLECTIONS', href: '/#lab-grown-collection' },
+    { label: 'EARRINGS', href: '/#the-edit' },
     { label: 'ABOUT', href: '/#about' },
     { label: 'CONTACT', href: '/contact' },
   ];
@@ -57,18 +57,28 @@ export default function Navbar({ onOpenInquire, wishlistCount = 0, cartCount = 0
     setMobileMenuOpen(false);
     if (href.startsWith('/#')) {
       const targetId = href.replace('/#', '');
-      if (typeof window !== 'undefined' && window.location.pathname === '/') {
-        e.preventDefault();
-        const el = document.getElementById(targetId);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
-          window.history.pushState(null, '', `/#${targetId}`);
+      if (typeof window !== 'undefined') {
+        if (window.location.pathname === '/') {
+          e.preventDefault();
+          const el = document.getElementById(targetId);
+          if (el) {
+            const navHeight = window.innerWidth <= 640 ? 68 : 84;
+            const elementPosition = el.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - navHeight;
+            window.scrollTo({
+              top: Math.max(0, offsetPosition),
+              behavior: 'smooth'
+            });
+            window.history.pushState(null, '', `/#${targetId}`);
+          }
         }
+        // When not on '/', Link navigates to `/#targetId`, and the page.js hydration scroll handler handles the smooth alignment!
       }
     } else if (href === '/') {
       if (typeof window !== 'undefined' && window.location.pathname === '/') {
         e.preventDefault();
         window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.history.pushState(null, '', '/');
       }
     }
   };

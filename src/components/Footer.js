@@ -144,18 +144,18 @@ export default function Footer({ onOpenInquire, onOpenStory, onOpenCraftsmanship
             <h4 className={styles.columnTitle}>COLLECTIONS</h4>
             <ul className={styles.linkList}>
               <li className={styles.linkItem}>
-                <a href="#lab-grown-collection">
+                <a href="/#lab-grown-collection">
                   Lab Grown Rings <span className={styles.badgePill}>New</span>
                 </a>
               </li>
               <li className={styles.linkItem}>
-                <a href="#moissanite-collection">
+                <a href="/#moissanite-collection">
                   Moissanite Rings <span className={styles.badgePill}>Trending</span>
                 </a>
               </li>
-              <li className={styles.linkItem}><a href="#shop-by-shape">Shop by Diamond Shape</a></li>
-              <li className={styles.linkItem}><a href="#the-edit">The Edit — Featured Pieces</a></li>
-              <li className={styles.linkItem}><a href="#bespoke">Custom Atelier Bespoke</a></li>
+              <li className={styles.linkItem}><a href="/#shop-by-shape">Shop by Diamond Shape</a></li>
+              <li className={styles.linkItem}><a href="/#the-edit">The Edit — Featured Pieces</a></li>
+              <li className={styles.linkItem}><a href="/#bespoke">Custom Atelier Bespoke</a></li>
             </ul>
           </div>
 
@@ -165,7 +165,7 @@ export default function Footer({ onOpenInquire, onOpenStory, onOpenCraftsmanship
             <ul className={styles.linkList}>
               <li className={styles.linkItem}>
                 <a 
-                  href="#about"
+                  href="/#about"
                   onClick={(e) => {
                     if (onOpenStory) {
                       e.preventDefault();

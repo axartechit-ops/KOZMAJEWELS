@@ -5,6 +5,13 @@
   background-color: var(--bg-primary, #111210);
   position: relative;
   overflow: hidden;
+  scroll-margin-top: 86px;
+}
+
+@media (max-width: 640px) {
+  .section {
+    scroll-margin-top: 68px;
+  }
 }
 
 .section::before {

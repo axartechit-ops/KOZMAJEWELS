@@ -88,11 +88,15 @@ export default function Hero({
     }
 
     // Default hash navigation or external link
-    if (buttonLink && buttonLink.startsWith('#')) {
+    if (buttonLink && (buttonLink.startsWith('#') || buttonLink.startsWith('/#'))) {
       e.preventDefault();
-      const target = document.querySelector(buttonLink);
+      const targetId = buttonLink.replace('/#', '').replace('#', '');
+      const target = document.getElementById(targetId);
       if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
+        const navHeight = window.innerWidth <= 640 ? 68 : 84;
+        const offsetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
+        window.scrollTo({ top: Math.max(0, offsetPosition), behavior: 'smooth' });
+        window.history.pushState(null, '', `/#${targetId}`);
       }
     }
   };

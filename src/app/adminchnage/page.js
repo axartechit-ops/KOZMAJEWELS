@@ -283,9 +283,9 @@ export default function AdminPage() {
   const [slideImage, setSlideImage] = useState(HERO_PRESET_IMAGES[0].path);
   const [slideCustomImage, setSlideCustomImage] = useState('');
   const [slidePrimaryBtnText, setSlidePrimaryBtnText] = useState('EXPLORE RINGS');
-  const [slidePrimaryBtnLink, setSlidePrimaryBtnLink] = useState('#the-edit');
+  const [slidePrimaryBtnLink, setSlidePrimaryBtnLink] = useState('/#the-edit');
   const [slideSecondaryBtnText, setSlideSecondaryBtnText] = useState('SHOP BY SHAPE');
-  const [slideSecondaryBtnLink, setSlideSecondaryBtnLink] = useState('#shop-by-shape');
+  const [slideSecondaryBtnLink, setSlideSecondaryBtnLink] = useState('/#shop-by-shape');
   const [slideIsActive, setSlideIsActive] = useState(true);
   const [isUploadingSlideImage, setIsUploadingSlideImage] = useState(false);
   const [isDraggingSlideImage, setIsDraggingSlideImage] = useState(false);

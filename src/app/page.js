@@ -193,6 +193,40 @@ export default function Home() {
     };
   }, []);
 
+  // Smoothly scroll to URL hash (e.g. /#shop-by-shape, /#the-edit) on initial load or cross-page landing
+  useEffect(() => {
+    const scrollToHash = () => {
+      if (typeof window === 'undefined') return;
+      const hash = window.location.hash;
+      if (hash && hash.length > 1) {
+        const targetId = hash.replace('#', '');
+        const el = document.getElementById(targetId);
+        if (el) {
+          const navHeight = window.innerWidth <= 640 ? 68 : 84;
+          const elementPosition = el.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - navHeight;
+          window.scrollTo({
+            top: Math.max(0, offsetPosition),
+            behavior: 'smooth',
+          });
+        }
+      }
+    };
+
+    // Staged timers handle async DOM mount and hero image/slide layout adjustments
+    const t1 = setTimeout(scrollToHash, 100);
+    const t2 = setTimeout(scrollToHash, 400);
+    const t3 = setTimeout(scrollToHash, 800);
+
+    window.addEventListener('hashchange', scrollToHash);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+      clearTimeout(t3);
+      window.removeEventListener('hashchange', scrollToHash);
+    };
+  }, []);
+
   // Merged shape rings pool including curated diamond shapes and authentic lab grown / moissanite rings
   const allAvailableRings = useMemo(() => {
     const trendyMapped = ALL_TRENDY_RINGS.map((r) => {

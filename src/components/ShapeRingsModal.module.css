@@ -832,22 +832,22 @@
 
   /* Modal Body & Ring Cards */
   .modalBody {
-    padding: 0.85rem 1rem;
+    padding: 0.75rem 0.75rem;
     flex: 1;
   }
 
   .ringsGrid {
-    grid-template-columns: 1fr;
-    gap: 1.1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
   }
 
   .ringCard {
-    border-radius: 8px;
+    border-radius: 10px;
   }
 
   .imageBox {
-    aspect-ratio: 16 / 11;
-    max-height: 250px;
+    aspect-ratio: 1 / 1;
+    max-height: unset;
   }
 
   .hoverQuickBar {
@@ -855,44 +855,68 @@
   }
 
   .cardContent {
-    padding: 0.85rem 0.95rem 0.95rem;
+    padding: 0.65rem 0.6rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
   }
 
   .specsText {
-    font-size: 0.64rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.2rem;
   }
 
   .ringName {
-    font-size: 1.05rem;
-    line-height: 1.3;
+    font-size: 0.88rem;
+    line-height: 1.25;
+    margin-bottom: 0.25rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
   .pricingBox {
-    padding-top: 0.45rem;
-    margin-bottom: 0.65rem;
+    padding-top: 0.35rem;
+    margin-bottom: 0.45rem;
+    margin-top: auto;
   }
 
   .priceVal {
-    font-size: 1.12rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .compareVal {
+    font-size: 0.68rem;
+  }
+
+  .subPriceRow {
+    font-size: 0.6rem;
+    line-height: 1.3;
   }
 
   .actionRow {
-    gap: 0.45rem;
+    gap: 0.35rem;
+    margin-top: 0.35rem;
   }
 
   .orderBtn {
-    padding: 0.65rem 0.5rem;
-    font-size: 0.72rem;
+    padding: 0.5rem 0.4rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.04em;
+    flex: 1;
   }
 
   .inquireBtn {
-    padding: 0.65rem 0.5rem;
-    font-size: 0.7rem;
+    display: none;
   }
 
   .cartIconBtn {
-    width: 38px;
-    height: 38px;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
   }
 
   /* Modal Footer */
@@ -1003,7 +1027,16 @@
   }
 
   .imageBox {
-    aspect-ratio: 4 / 3;
-    max-height: 220px;
+    aspect-ratio: 1 / 1 !important;
+    max-height: unset !important;
+  }
+
+  .ringsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.5rem !important;
+  }
+
+  .modalBody {
+    padding: 0.65rem 0.5rem !important;
   }
 }

@@ -1012,10 +1012,10 @@
   }
 
   .mainImageWrapper {
-    aspect-ratio: 4 / 3;
-    max-height: 240px;
-    margin-bottom: 0.65rem;
-    border-radius: 6px;
+    aspect-ratio: 1 / 1;
+    max-height: 290px;
+    margin: 0 auto 0.75rem;
+    border-radius: 10px;
   }
 
   .thumbnailRow {

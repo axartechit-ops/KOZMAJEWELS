@@ -548,7 +548,7 @@
 
 @media (max-width: 960px) {
   .cardsGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
     gap: 1.25rem;
   }
   .formSection {
@@ -561,5 +561,39 @@
   }
   .title {
     font-size: 2.4rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .cardsGrid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .cardsContainer {
+    padding: 0 1rem 3rem;
+  }
+  .heroSection {
+    padding: 2rem 1rem 2rem;
+  }
+  .breadcrumbBar {
+    padding: 0 1rem;
+    margin-top: 1rem;
+    font-size: 0.7rem;
+  }
+  .title {
+    font-size: 1.85rem;
+  }
+  .subtitle {
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+  .formSection {
+    padding: 1.5rem 1rem;
+    border-radius: 12px;
+  }
+  .submitBtn {
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 0.8rem;
   }
 }

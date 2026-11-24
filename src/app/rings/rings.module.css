@@ -327,12 +327,22 @@
   .gridContainer {
     grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
+    padding: 0 1rem;
   }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 640px) {
+  .gridContainer {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    padding: 0 0.75rem;
+  }
+}
+
+@media (max-width: 340px) {
   .gridContainer {
     grid-template-columns: 1fr;
+    gap: 1rem;
   }
 }
 
@@ -651,4 +661,189 @@
   height: 40px;
   margin-top: 2rem;
   width: 100%;
+}
+
+/* Comprehensive Mobile View Optimizations (< 640px) */
+@media (max-width: 640px) {
+  .heroHeader {
+    padding: 2rem 1rem 1.5rem;
+  }
+
+  .title {
+    font-size: 2rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .subtitle {
+    font-size: 0.85rem;
+    line-height: 1.55;
+    margin-bottom: 1rem;
+  }
+
+  .breadcrumbBar {
+    padding: 0 0.85rem;
+    margin-top: 1rem;
+    font-size: 0.7rem;
+  }
+
+  .filterContainer {
+    padding: 0 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .filterCard {
+    padding: 1rem 0.85rem;
+    gap: 0.85rem;
+    border-radius: 12px;
+  }
+
+  .searchControlsRow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+  }
+
+  .searchWrap {
+    width: 100%;
+    min-width: unset;
+  }
+
+  .searchInput {
+    padding: 9px 12px 9px 36px;
+    font-size: 0.82rem;
+  }
+
+  .dropdownGroup {
+    width: 100%;
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .selectInput {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.76rem;
+    padding: 8px 22px 8px 10px;
+  }
+
+  .categoryTabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.4rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.4rem;
+  }
+
+  .categoryTabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .categoryTabBtn {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 6px 12px;
+    font-size: 0.68rem;
+  }
+
+  .shapeFilterBar {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.45rem;
+  }
+
+  .shapeFilterBar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .shapePill {
+    padding: 5px 9px;
+    font-size: 0.72rem;
+  }
+
+  .resultsSummaryRow {
+    padding: 0 0.85rem;
+    margin-bottom: 1rem;
+    font-size: 0.78rem;
+  }
+
+  .card {
+    border-radius: 10px;
+  }
+
+  .cardBody {
+    padding: 0.75rem 0.65rem 0.85rem;
+  }
+
+  .cardTitle {
+    font-size: 0.92rem;
+    height: 2.3rem;
+    line-height: 1.25;
+    margin-bottom: 0.25rem;
+  }
+
+  .specsLine {
+    font-size: 0.68rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .currentPrice {
+    font-size: 0.95rem;
+  }
+
+  .originalPrice {
+    font-size: 0.72rem;
+  }
+
+  .discountBadge {
+    font-size: 0.58rem;
+    padding: 1px 4px;
+  }
+
+  .usdPrice {
+    display: none;
+  }
+
+  .cardActions {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+    margin-top: 0.65rem;
+  }
+
+  .viewDetailsBtn,
+  .orderNowBtn {
+    padding: 7px 6px;
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+  }
+
+  .badgeLeft {
+    top: 6px;
+    left: 6px;
+    font-size: 0.58rem;
+    padding: 2px 6px;
+  }
+
+  .floatingActions {
+    top: 6px;
+    right: 6px;
+    gap: 4px;
+  }
+
+  .iconCircle {
+    width: 28px;
+    height: 28px;
+  }
+
+  .iconCircle svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .videoBadge {
+    bottom: 6px;
+    left: 6px;
+    font-size: 0.58rem;
+    padding: 2px 6px;
+  }
 }

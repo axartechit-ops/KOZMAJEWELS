@@ -144,6 +144,24 @@ img {
   background: #d7bc85;
 }
 
+/* Mobile Touch, Selection & iOS Auto-Zoom Prevention */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(215, 188, 133, 0.35);
+  color: #f7f6f2;
+}
+
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
 /* Hide Next.js dev indicator floating badge */
 nextjs-portal,
 [data-nextjs-toast],

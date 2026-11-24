@@ -16,24 +16,68 @@ export default function Navbar({ onOpenInquire, wishlistCount = 0, cartCount = 0
         setScrolled(false);
       }
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+      document.body.style.touchAction = 'none';
+    } else {
+      document.body.style.overflow = '';
+      document.body.style.touchAction = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+      document.body.style.touchAction = '';
+    };
+  }, [mobileMenuOpen]);
+
+  // Close on Escape key
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
   const navLinks = [
-    { label: 'HOME', href: '#home' },
-    { label: 'SHAPES', href: '#shop-by-shape' },
-    { label: 'RINGS', href: '#the-edit' },
-    { label: 'EARRINGS', href: '#the-edit' },
-    { label: 'ABOUT', href: '#about' },
+    { label: 'HOME', href: '/' },
+    { label: 'SHAPES', href: '/#shop-by-shape' },
+    { label: 'RINGS', href: '/#the-edit' },
+    { label: 'COLLECTIONS', href: '/#lab-grown-collection' },
+    { label: 'ABOUT', href: '/#about' },
     { label: 'CONTACT', href: '/contact' },
   ];
+
+  const handleNavClick = (e, href) => {
+    setMobileMenuOpen(false);
+    if (href.startsWith('/#')) {
+      const targetId = href.replace('/#', '');
+      if (typeof window !== 'undefined' && window.location.pathname === '/') {
+        e.preventDefault();
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+          window.history.pushState(null, '', `/#${targetId}`);
+        }
+      }
+    } else if (href === '/') {
+      if (typeof window !== 'undefined' && window.location.pathname === '/') {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+  };
 
   return (
     <header className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}>
       <div className={styles.navContainer}>
         {/* Brand Logo */}
-        <Link href="/" className={styles.brand}>
+        <Link href="/" className={styles.brand} onClick={(e) => handleNavClick(e, '/')}>
           <img src="/icon.svg" alt="KOZMA JEWELS" className={styles.brandLogoIcon} width="36" height="36" />
           <div className={styles.brandTextGroup}>
             <span className={styles.brandName}>KOZMA</span>
@@ -42,11 +86,16 @@ export default function Navbar({ onOpenInquire, wishlistCount = 0, cartCount = 0
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className={styles.desktopNav}>
+        <nav className={styles.desktopNav} aria-label="Main Navigation">
           {navLinks.map((link) => (
-            <a key={link.label} href={link.href} className={styles.navLink}>
+            <Link
+              key={link.label}
+              href={link.href}
+              className={styles.navLink}
+              onClick={(e) => handleNavClick(e, link.href)}
+            >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -100,7 +149,8 @@ export default function Navbar({ onOpenInquire, wishlistCount = 0, cartCount = 0
             type="button"
             className={`${styles.iconActionBtn} ${styles.mobileMenuToggle}`}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle Navigation Menu"
+            aria-label={mobileMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? (
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -118,30 +168,76 @@ export default function Navbar({ onOpenInquire, wishlistCount = 0, cartCount = 0
         </div>
       </div>
 
+      {/* Backdrop Dimmer for Mobile Menu */}
+      {mobileMenuOpen && (
+        <div
+          className={styles.mobileBackdrop}
+          onClick={() => setMobileMenuOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
       {/* Mobile Drawer Menu */}
-      <div className={`${styles.mobileDrawer} ${mobileMenuOpen ? styles.mobileDrawerOpen : ''}`}>
-        {navLinks.map((link) => (
-          <a
-            key={link.label}
-            href={link.href}
-            className={styles.navLink}
-            onClick={() => setMobileMenuOpen(false)}
+      <div className={`${styles.mobileDrawer} ${mobileMenuOpen ? styles.mobileDrawerOpen : ''}`} role="dialog" aria-modal="true">
+        <div className={styles.mobileNavList}>
+          {navLinks.map((link) => (
+            <Link
+              key={link.label}
+              href={link.href}
+              className={styles.mobileNavLink}
+              onClick={(e) => handleNavClick(e, link.href)}
+            >
+              <span className={styles.mobileNavText}>{link.label}</span>
+              <span className={styles.mobileNavArrow}>✦</span>
+            </Link>
+          ))}
+        </div>
+
+        <div className={styles.mobileDrawerFooter}>
+          <button
+            type="button"
+            className={styles.mobileInquireBtn}
+            onClick={() => {
+              setMobileMenuOpen(false);
+              if (onOpenInquire) onOpenInquire();
+            }}
           >
-            {link.label}
-          </a>
-        ))}
-        <button
-          type="button"
-          className={styles.mobileInquire}
-          onClick={() => {
-            setMobileMenuOpen(false);
-            if (onOpenInquire) onOpenInquire();
-          }}
-        >
-          INQUIRE
-        </button>
+            <span>CONCIERGE INQUIRY</span>
+            <span className={styles.inquireStar}>✦</span>
+          </button>
+
+          <div className={styles.mobileQuickActions}>
+            <button
+              type="button"
+              className={styles.mobileQuickBtn}
+              onClick={() => {
+                setMobileMenuOpen(false);
+                if (onOpenWishlist) onOpenWishlist();
+              }}
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+              </svg>
+              <span>Wishlist ({wishlistCount})</span>
+            </button>
+            <button
+              type="button"
+              className={styles.mobileQuickBtn}
+              onClick={() => {
+                setMobileMenuOpen(false);
+                if (onOpenCart) onOpenCart();
+              }}
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                <path d="M3 6h18" />
+                <path d="M16 10a4 4 0 0 1-8 0" />
+              </svg>
+              <span>Bag ({cartCount})</span>
+            </button>
+          </div>
+        </div>
       </div>
     </header>
   );
 }
-

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { DiamondShapeIcon } from '@/components/DiamondShapeIcons';
@@ -135,6 +135,7 @@ export default function AdminPage() {
   const [lgIsDraggingEdit, setLgIsDraggingEdit] = useState(false);
   const [lgAddDescription, setLgAddDescription] = useState('');
   const [lgIsUploadingImage, setLgIsUploadingImage] = useState(false);
+  const [showLgUploadedPicker, setShowLgUploadedPicker] = useState(false);
   const lgAddImageInputRef = useRef(null);
 
   // Lab Grown — Edit form
@@ -150,6 +151,7 @@ export default function AdminPage() {
   const [lgEditImage, setLgEditImage] = useState('');
   const [lgEditDescription, setLgEditDescription] = useState('');
   const [lgIsUploadingEditImage, setLgIsUploadingEditImage] = useState(false);
+  const [showLgEditUploadedPicker, setShowLgEditUploadedPicker] = useState(false);
   const [lgSearchQuery, setLgSearchQuery] = useState('');
   const lgEditImageInputRef = useRef(null);
 
@@ -172,6 +174,7 @@ export default function AdminPage() {
   const [moiIsDraggingEdit, setMoiIsDraggingEdit] = useState(false);
   const [moiAddDescription, setMoiAddDescription] = useState('');
   const [moiIsUploadingImage, setMoiIsUploadingImage] = useState(false);
+  const [showMoiUploadedPicker, setShowMoiUploadedPicker] = useState(false);
   const moiAddImageInputRef = useRef(null);
 
   // Moissanite — Edit form
@@ -187,6 +190,7 @@ export default function AdminPage() {
   const [moiEditImage, setMoiEditImage] = useState('');
   const [moiEditDescription, setMoiEditDescription] = useState('');
   const [moiIsUploadingEditImage, setMoiIsUploadingEditImage] = useState(false);
+  const [showMoiEditUploadedPicker, setShowMoiEditUploadedPicker] = useState(false);
   const [moiSearchQuery, setMoiSearchQuery] = useState('');
   const moiEditImageInputRef = useRef(null);
 
@@ -1117,6 +1121,76 @@ export default function AdminPage() {
       alert('Error purging demo data: ' + err.message);
     }
   };
+
+  const uploadedAtelierImages = useMemo(() => {
+    const seen = new Set();
+    const list = [];
+    const pushImg = (url, label) => {
+      if (!url || typeof url !== 'string') return;
+      const clean = url.trim();
+      if (!clean || seen.has(clean)) return;
+      seen.add(clean);
+      list.push({ url: clean, label: label || 'Uploaded Image' });
+    };
+
+    labGrownRings.forEach((r) => {
+      pushImg(r.image, r.name);
+      if (Array.isArray(r.images)) r.images.forEach((img) => pushImg(img, r.name));
+    });
+    moissaniteRings.forEach((r) => {
+      pushImg(r.image, r.name);
+      if (Array.isArray(r.images)) r.images.forEach((img) => pushImg(img, r.name));
+    });
+    allRings.forEach((r) => {
+      pushImg(r.image, r.name);
+      if (Array.isArray(r.images)) r.images.forEach((img) => pushImg(img, r.name));
+    });
+    heroSlides.forEach((s) => pushImg(s.imageUrl, s.title || 'Hero Slide'));
+    featuredEditConfig?.items?.forEach((it) => pushImg(it.image, it.name || 'Featured Piece'));
+    commissionsConfig?.items?.forEach((it) => pushImg(it.image, it.productName || 'Commission'));
+    PRESET_IMAGES.forEach((p) => pushImg(p.path, p.label));
+
+    return list;
+  }, [allRings, labGrownRings, moissaniteRings, heroSlides, featuredEditConfig, commissionsConfig]);
+
+  const renderUploadedImagePicker = (selectedUrl, onSelect, onClose) => (
+    <div className={styles.uploadedPickerBox}>
+      <div className={styles.uploadedPickerHeader}>
+        <span>Select any uploaded image ({uploadedAtelierImages.length} available)</span>
+        <button
+          type="button"
+          onClick={onClose}
+          style={{ background: 'none', border: 'none', color: '#d7bc85', fontSize: '0.75rem', cursor: 'pointer' }}
+        >
+          Close ✕
+        </button>
+      </div>
+      <div className={styles.uploadedPickerGrid}>
+        {uploadedAtelierImages.map((item) => {
+          const isSelected = selectedUrl === item.url;
+          return (
+            <button
+              key={item.url}
+              type="button"
+              onClick={() => {
+                onSelect(item.url);
+                onClose();
+              }}
+              className={`${styles.uploadedPickerItem} ${isSelected ? styles.uploadedPickerItemActive : ''}`}
+              title={item.label}
+            >
+              <img
+                src={item.url}
+                alt={item.label}
+                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+              />
+              {isSelected && <span className={styles.uploadedPickerCheck}>✓</span>}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
 
   // ── Lab Grown Rings CRUD Handlers ─────────────────────────────────────────
 
@@ -2456,6 +2530,14 @@ export default function AdminPage() {
                   </p>
                 </div>
                 <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  <Link
+                    href="/"
+                    target="_blank"
+                    className={styles.secondaryButton}
+                    style={{ fontSize: '0.74rem', padding: '8px 16px', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.35rem', borderColor: '#d7bc85', color: '#d7bc85' }}
+                  >
+                    <span>↗</span> View on Home
+                  </Link>
                   <button
                     type="button"
                     onClick={handleLgReset}
@@ -2656,6 +2738,31 @@ export default function AdminPage() {
                       </div>
                     </div>
                   )}
+
+                  <div className={styles.uploadedPickerActions}>
+                    <button
+                      type="button"
+                      className={styles.uploadedPickerToggle}
+                      onClick={() => setShowLgUploadedPicker((prev) => !prev)}
+                    >
+                      <span>🖼️</span>
+                      <span>
+                        {showLgUploadedPicker
+                          ? 'Hide Uploaded Images'
+                          : `Select from Uploaded Images (${uploadedAtelierImages.length})`}
+                      </span>
+                    </button>
+                  </div>
+
+                  {showLgUploadedPicker &&
+                    renderUploadedImagePicker(
+                      lgAddImage,
+                      (url) => {
+                        setLgAddImage(url);
+                        setLgUploadedAddFile({ url, name: 'Selected from Atelier Vault', size: 0 });
+                      },
+                      () => setShowLgUploadedPicker(false)
+                    )}
                 </div>
 
                 {/* Description */}
@@ -2854,15 +2961,24 @@ export default function AdminPage() {
                             <span className={styles.uploadedName}>{lgEditName || 'Current Ring Photo'}</span>
                             <span className={styles.uploadedMeta}>Active Photo · Click below to replace from your computer or phone</span>
                           </div>
-                          <button
-                            type="button"
-                            className={styles.secondaryButton}
-                            onClick={() => lgEditImageInputRef.current?.click()}
-                            disabled={lgIsUploadingEditImage}
-                            style={{ padding: '8px 16px', fontSize: '0.74rem' }}
-                          >
-                            {lgIsUploadingEditImage ? 'Uploading…' : '↑ Replace Photo'}
-                          </button>
+                          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                            <button
+                              type="button"
+                              className={styles.secondaryButton}
+                              onClick={() => lgEditImageInputRef.current?.click()}
+                              disabled={lgIsUploadingEditImage}
+                              style={{ padding: '8px 14px', fontSize: '0.74rem' }}
+                            >
+                              {lgIsUploadingEditImage ? 'Uploading…' : '↑ Replace Photo'}
+                            </button>
+                            <button
+                              type="button"
+                              className={styles.removeMediaBtn}
+                              onClick={() => setLgEditImage('')}
+                            >
+                              ✕ Remove
+                            </button>
+                          </div>
                         </div>
                       ) : null}
 
@@ -2905,6 +3021,28 @@ export default function AdminPage() {
                           </div>
                         </div>
                       )}
+
+                      <div className={styles.uploadedPickerActions}>
+                        <button
+                          type="button"
+                          className={styles.uploadedPickerToggle}
+                          onClick={() => setShowLgEditUploadedPicker((prev) => !prev)}
+                        >
+                          <span>🖼️</span>
+                          <span>
+                            {showLgEditUploadedPicker
+                              ? 'Hide Uploaded Images'
+                              : `Select from Uploaded Images (${uploadedAtelierImages.length})`}
+                          </span>
+                        </button>
+                      </div>
+
+                      {showLgEditUploadedPicker &&
+                        renderUploadedImagePicker(
+                          lgEditImage,
+                          (url) => setLgEditImage(url),
+                          () => setShowLgEditUploadedPicker(false)
+                        )}
                     </div>
 
                     {/* Description */}
@@ -2949,6 +3087,14 @@ export default function AdminPage() {
                   </p>
                 </div>
                 <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  <Link
+                    href="/"
+                    target="_blank"
+                    className={styles.secondaryButton}
+                    style={{ fontSize: '0.74rem', padding: '8px 16px', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.35rem', borderColor: '#d7bc85', color: '#d7bc85' }}
+                  >
+                    <span>↗</span> View on Home
+                  </Link>
                   <button
                     type="button"
                     onClick={handleMoiReset}
@@ -3155,6 +3301,31 @@ export default function AdminPage() {
                       </div>
                     </div>
                   )}
+
+                  <div className={styles.uploadedPickerActions}>
+                    <button
+                      type="button"
+                      className={styles.uploadedPickerToggle}
+                      onClick={() => setShowMoiUploadedPicker((prev) => !prev)}
+                    >
+                      <span>🖼️</span>
+                      <span>
+                        {showMoiUploadedPicker
+                          ? 'Hide Uploaded Images'
+                          : `Select from Uploaded Images (${uploadedAtelierImages.length})`}
+                      </span>
+                    </button>
+                  </div>
+
+                  {showMoiUploadedPicker &&
+                    renderUploadedImagePicker(
+                      moiAddImage,
+                      (url) => {
+                        setMoiAddImage(url);
+                        setMoiUploadedAddFile({ url, name: 'Selected from Atelier Vault', size: 0 });
+                      },
+                      () => setShowMoiUploadedPicker(false)
+                    )}
                 </div>
 
                 {/* Description */}
@@ -3355,15 +3526,24 @@ export default function AdminPage() {
                             <span className={styles.uploadedName}>{moiEditName || 'Current Ring Photo'}</span>
                             <span className={styles.uploadedMeta}>Active Photo · Click below to replace from your computer or phone</span>
                           </div>
-                          <button
-                            type="button"
-                            className={styles.secondaryButton}
-                            onClick={() => moiEditImageInputRef.current?.click()}
-                            disabled={moiIsUploadingEditImage}
-                            style={{ padding: '8px 16px', fontSize: '0.74rem' }}
-                          >
-                            {moiIsUploadingEditImage ? 'Uploading…' : '↑ Replace Photo'}
-                          </button>
+                          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                            <button
+                              type="button"
+                              className={styles.secondaryButton}
+                              onClick={() => moiEditImageInputRef.current?.click()}
+                              disabled={moiIsUploadingEditImage}
+                              style={{ padding: '8px 14px', fontSize: '0.74rem' }}
+                            >
+                              {moiIsUploadingEditImage ? 'Uploading…' : '↑ Replace Photo'}
+                            </button>
+                            <button
+                              type="button"
+                              className={styles.removeMediaBtn}
+                              onClick={() => setMoiEditImage('')}
+                            >
+                              ✕ Remove
+                            </button>
+                          </div>
                         </div>
                       ) : null}
 
@@ -3406,6 +3586,28 @@ export default function AdminPage() {
                           </div>
                         </div>
                       )}
+
+                      <div className={styles.uploadedPickerActions}>
+                        <button
+                          type="button"
+                          className={styles.uploadedPickerToggle}
+                          onClick={() => setShowMoiEditUploadedPicker((prev) => !prev)}
+                        >
+                          <span>🖼️</span>
+                          <span>
+                            {showMoiEditUploadedPicker
+                              ? 'Hide Uploaded Images'
+                              : `Select from Uploaded Images (${uploadedAtelierImages.length})`}
+                          </span>
+                        </button>
+                      </div>
+
+                      {showMoiEditUploadedPicker &&
+                        renderUploadedImagePicker(
+                          moiEditImage,
+                          (url) => setMoiEditImage(url),
+                          () => setShowMoiEditUploadedPicker(false)
+                        )}
                     </div>
 
                     {/* Description */}

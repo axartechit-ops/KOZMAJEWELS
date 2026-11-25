@@ -58,7 +58,7 @@ export async function fetchLiveLabGrownRingsFromUpstash() {
   } catch (e) {
     console.warn('fetchLiveLabGrownRingsFromUpstash error:', e);
   }
-  return [];
+  return null;
 }
 
 export async function saveLabGrownRingsToUpstash(rings) {
@@ -114,7 +114,7 @@ export async function fetchLiveMoissaniteRingsFromUpstash() {
   } catch (e) {
     console.warn('fetchLiveMoissaniteRingsFromUpstash error:', e);
   }
-  return [];
+  return null;
 }
 
 export async function saveMoissaniteRingsToUpstash(rings) {

@@ -111,6 +111,12 @@ export default function TrendyRingsSection({
                           src={ring.image}
                           alt={ring.name}
                           fill
+                          unoptimized={Boolean(
+                            ring.image?.startsWith('/api/') ||
+                            ring.image?.startsWith('/uploads/') ||
+                            ring.image?.startsWith('data:') ||
+                            ring.image?.startsWith('http')
+                          )}
                           sizes="(max-width: 640px) 280px, (max-width: 1024px) 320px, 340px"
                           className={styles.productImg}
                         />

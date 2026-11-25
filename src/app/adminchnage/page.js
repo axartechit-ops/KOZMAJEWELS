@@ -87,11 +87,6 @@ export default function AdminPage() {
   const [isUploadingGallery, setIsUploadingGallery] = useState(false);
   const [isDraggingGallery, setIsDraggingGallery] = useState(false);
 
-  const [uploadedVideo, setUploadedVideo] = useState(null); // { url, name, size }
-  const [customVideoUrl, setCustomVideoUrl] = useState('');
-  const [isUploadingVideo, setIsUploadingVideo] = useState(false);
-  const [isDraggingVideo, setIsDraggingVideo] = useState(false);
-
   const [showPresets, setShowPresets] = useState(false);
 
   // Edit ring state
@@ -108,18 +103,14 @@ export default function AdminPage() {
   const [editDetails, setEditDetails] = useState('');
   const [editPrimary, setEditPrimary] = useState('');
   const [editGallery, setEditGallery] = useState([]);
-  const [editVideo, setEditVideo] = useState('');
   const [isEditUploadingPrimary, setIsEditUploadingPrimary] = useState(false);
   const [isEditUploadingGallery, setIsEditUploadingGallery] = useState(false);
-  const [isEditUploadingVideo, setIsEditUploadingVideo] = useState(false);
 
   // File input refs
   const primaryInputRef = useRef(null);
   const galleryInputRef = useRef(null);
-  const videoInputRef = useRef(null);
   const editPrimaryInputRef = useRef(null);
   const editGalleryInputRef = useRef(null);
-  const editVideoInputRef = useRef(null);
 
   // Catalog filters
   const [filterShape, setFilterShape] = useState('all');
@@ -930,31 +921,6 @@ export default function AdminPage() {
     }
   };
 
-  const handleVideoFileSelect = async (files) => {
-    if (!files || files.length === 0) return;
-    const file = files[0];
-    const isVid = file.type.startsWith('video/') || /\.(mp4|webm|mov|m4v|ogg)$/i.test(file.name);
-    if (!isVid) {
-      alert('Please select a valid video file (MP4, WebM, MOV, M4V)');
-      return;
-    }
-    setIsUploadingVideo(true);
-    try {
-      const data = await uploadFileToServer(file);
-      setUploadedVideo({
-        url: data.url,
-        name: file.name,
-        size: file.size
-      });
-      setCustomVideoUrl('');
-    } catch (err) {
-      console.error(err);
-      alert(`Video upload failed: ${err.message}`);
-    } finally {
-      setIsUploadingVideo(false);
-    }
-  };
-
   // Login handler
   const handleLogin = (e) => {
     e.preventDefault();
@@ -1003,9 +969,6 @@ export default function AdminPage() {
       name: ringName
     });
 
-    // Determine final video (if uploaded or entered by admin)
-    const finalVideo = uploadedVideo?.url || customVideoUrl.trim() || null;
-
     // Gallery images: ONLY include uploaded photos or chosen main photo
     // NO DEFAULT DUMMY PHOTOS ARE INJECTED!
     const galleryUrls = uploadedGallery.map((g) => g.url);
@@ -1027,8 +990,8 @@ export default function AdminPage() {
       priceUsd: priceUsd.includes('$') ? priceUsd : `≈ $${priceUsd} USD`,
       image: finalImage,
       images: finalImagesList,
-      video: finalVideo,
-      isCustomVideo: Boolean(finalVideo),
+      video: null,
+      isCustomVideo: false,
       description: description.trim() || `An exceptional certified ${shapeName} cut diamond ring set in ${metal} with a ${setting} mount.`,
       details: details.trim() || `Handcrafted in solid ${metal}. Features a certified ${shapeName} cut center stone with exquisite optical brilliance.`
     };
@@ -1046,9 +1009,7 @@ export default function AdminPage() {
     setDetails('');
     setUploadedPrimary(null);
     setUploadedGallery([]);
-    setUploadedVideo(null);
     setCustomImage('');
-    setCustomVideoUrl('');
     setActiveTab('catalog');
     setFilterShape(ringShape);
   };
@@ -1067,7 +1028,6 @@ export default function AdminPage() {
     setEditDetails(ring.details || '');
     setEditPrimary(ring.image || '');
     setEditGallery(ring.images ? ring.images.filter((img) => img !== ring.image) : []);
-    setEditVideo(ring.video || '');
   };
 
   const handleSaveEdit = (e) => {
@@ -1094,8 +1054,6 @@ export default function AdminPage() {
       priceUsd: editPriceUsd.includes('$') ? editPriceUsd : `≈ $${editPriceUsd} USD`,
       image: editPrimary,
       images: allImages,
-      video: editVideo.trim() || null,
-      isCustomVideo: Boolean(editVideo.trim()),
       description: editDesc.trim(),
       details: editDetails.trim()
     };
@@ -1560,20 +1518,7 @@ export default function AdminPage() {
           <button
             type="button"
             onClick={handlePurgeAllDemoData}
-            style={{
-              padding: '8px 14px',
-              background: '#8f2323',
-              color: '#ffffff',
-              border: '1px solid #b83232',
-              borderRadius: '6px',
-              fontSize: '0.8rem',
-              fontWeight: 600,
-              cursor: 'pointer',
-              letterSpacing: '0.03em',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px'
-            }}
+            className={styles.purgeBtn}
             title="Purge all demo products from store and database"
           >
             <span>🧹</span> Remove All Demo Products
@@ -3636,7 +3581,7 @@ export default function AdminPage() {
 
                 <div className={styles.formField}>
                   <label className={styles.formLabel}>Price INR &amp; USD</label>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+                  <div className={styles.priceDualGrid}>
                     <input
                       type="text"
                       className={styles.formInput}
@@ -3852,95 +3797,6 @@ export default function AdminPage() {
                     Note: If no gallery photos are uploaded, only the primary photo will be shown. No placeholder images will be forced.
                   </span>
                 </div>
-
-                {/* 3. Product 360° Video Upload */}
-                <div className={styles.formField}>
-                  <label className={styles.formLabel}>
-                    Product 360° Video (Uploaded from your device)
-                  </label>
-
-                  {uploadedVideo ? (
-                    <div className={styles.videoPreviewCard}>
-                      <div className={styles.videoPlayerContainer}>
-                        <video
-                          src={uploadedVideo.url}
-                          controls
-                          playsInline
-                          className={styles.adminVideoPlayer}
-                        />
-                      </div>
-                      <div className={styles.videoCardControls}>
-                        <div>
-                          <div className={styles.uploadedName}>{uploadedVideo.name}</div>
-                          <div className={styles.uploadedMeta}>
-                            {formatBytes(uploadedVideo.size)} · Video Uploaded &amp; Live Preview Active
-                          </div>
-                        </div>
-                        <button
-                          type="button"
-                          className={styles.removeMediaBtn}
-                          onClick={() => setUploadedVideo(null)}
-                        >
-                          ✕ Remove Video
-                        </button>
-                      </div>
-                    </div>
-                  ) : (
-                    <div
-                      className={`${styles.uploadDropzone} ${isDraggingVideo ? styles.dropzoneHover : ''}`}
-                      onDragOver={(e) => {
-                        e.preventDefault();
-                        setIsDraggingVideo(true);
-                      }}
-                      onDragLeave={() => setIsDraggingVideo(false)}
-                      onDrop={(e) => {
-                        e.preventDefault();
-                        setIsDraggingVideo(false);
-                        handleVideoFileSelect(e.dataTransfer.files);
-                      }}
-                      onClick={() => videoInputRef.current?.click()}
-                    >
-                      <input
-                        ref={videoInputRef}
-                        type="file"
-                        accept="video/mp4,video/webm,video/quicktime,video/m4v"
-                        className={styles.uploadInputHidden}
-                        onChange={(e) => handleVideoFileSelect(e.target.files)}
-                      />
-                      <div className={styles.dropzoneIcon}>
-                        {isUploadingVideo ? (
-                          <div className={styles.uploadSpinner} />
-                        ) : (
-                          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <polygon points="23 7 16 12 23 17 23 7" />
-                            <rect width="14" height="14" x="1" y="5" rx="2" ry="2" />
-                          </svg>
-                        )}
-                      </div>
-                      <div className={styles.dropzoneTitle}>
-                        {isUploadingVideo ? 'Uploading 360° video file...' : 'Upload Product 360° Video (.MP4, .WebM, .MOV)'}
-                      </div>
-                      <div className={styles.dropzoneSub}>
-                        Admin-uploaded videos will be displayed on the storefront Quick View and Ring Showcase.
-                      </div>
-                    </div>
-                  )}
-
-                  <input
-                    type="text"
-                    className={styles.formInput}
-                    style={{ marginTop: '0.65rem' }}
-                    placeholder="Or enter direct video URL (e.g. /videos/custom.mp4 or https://...)"
-                    value={customVideoUrl}
-                    onChange={(e) => {
-                      setCustomVideoUrl(e.target.value);
-                      if (e.target.value.trim()) setUploadedVideo(null);
-                    }}
-                  />
-                  <span style={{ fontSize: '0.72rem', color: '#8c8980', marginTop: '0.4rem', display: 'block' }}>
-                    Tip: If left blank, this ring will NOT show a video badge or play any default video.
-                  </span>
-                </div>
               </div>
 
               {/* Description & Craftsmanship Details */}
@@ -4015,7 +3871,6 @@ export default function AdminPage() {
             {filteredRings.length > 0 ? (
               <div className={styles.catalogGrid}>
                 {filteredRings.map((ring) => {
-                  const hasVideo = Boolean(ring.video);
                   const photosCount = ring.images?.length || 1;
                   return (
                     <div key={ring.id} className={styles.catalogCard}>
@@ -4025,14 +3880,6 @@ export default function AdminPage() {
 
                         {/* Media Badges */}
                         <div className={styles.cardMediaBadges}>
-                          {hasVideo && (
-                            <span className={styles.cardVideoTag}>
-                              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
-                                <polygon points="5 3 19 12 5 21 5 3" />
-                              </svg>
-                              360° VIDEO
-                            </span>
-                          )}
                           <span className={styles.cardPhotosTag}>
                             📸 {photosCount} {photosCount === 1 ? 'Photo' : 'Photos'}
                           </span>
@@ -4111,7 +3958,7 @@ export default function AdminPage() {
                 <div>
                   <h2 className={styles.formTitle}>Edit Ring &amp; Update Media</h2>
                   <p className={styles.formSubtitle}>
-                    Upload new photography, add gallery angles, or attach a 360° video directly from your device.
+                    Upload new photography and manage gallery angles directly from your device.
                   </p>
                 </div>
                 <button
@@ -4202,7 +4049,7 @@ export default function AdminPage() {
 
                 {/* EDIT MEDIA VAULT */}
                 <div className={styles.mediaSection}>
-                  <h3 className={styles.mediaSectionTitle}>Update Photography &amp; Video</h3>
+                  <h3 className={styles.mediaSectionTitle}>Update Photography</h3>
 
                   {/* Primary Photo */}
                   <div className={styles.formField}>
@@ -4286,63 +4133,6 @@ export default function AdminPage() {
                           alert(err.message);
                         } finally {
                           setIsEditUploadingGallery(false);
-                        }
-                      }}
-                    />
-                  </div>
-
-                  {/* Video */}
-                  <div className={styles.formField}>
-                    <label className={styles.formLabel}>360° Product Video</label>
-                    {editVideo ? (
-                      <div className={styles.videoPreviewCard}>
-                        <div className={styles.videoPlayerContainer}>
-                          <video src={editVideo} controls playsInline className={styles.adminVideoPlayer} />
-                        </div>
-                        <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
-                          <button
-                            type="button"
-                            className={styles.removeMediaBtn}
-                            onClick={() => setEditVideo('')}
-                          >
-                            ✕ Remove Video
-                          </button>
-                          <button
-                            type="button"
-                            className={styles.autoSkuBtn}
-                            onClick={() => editVideoInputRef.current?.click()}
-                          >
-                            Replace Video
-                          </button>
-                        </div>
-                      </div>
-                    ) : (
-                      <div>
-                        <button
-                          type="button"
-                          className={styles.autoSkuBtn}
-                          onClick={() => editVideoInputRef.current?.click()}
-                        >
-                          {isEditUploadingVideo ? 'Uploading video...' : 'Upload 360° Video (.MP4 / .WebM / .MOV)'}
-                        </button>
-                      </div>
-                    )}
-                    <input
-                      ref={editVideoInputRef}
-                      type="file"
-                      accept="video/mp4,video/webm,video/quicktime,video/m4v"
-                      style={{ display: 'none' }}
-                      onChange={async (e) => {
-                        const file = e.target.files?.[0];
-                        if (!file) return;
-                        setIsEditUploadingVideo(true);
-                        try {
-                          const res = await uploadFileToServer(file);
-                          setEditVideo(res.url);
-                        } catch (err) {
-                          alert(err.message);
-                        } finally {
-                          setIsEditUploadingVideo(false);
                         }
                       }}
                     />
@@ -4597,9 +4387,9 @@ export default function AdminPage() {
                     </div>
 
                     {/* Order Details Body */}
-                    <div style={{ display: 'grid', gridTemplateColumns: '120px 1fr 1fr', gap: '1.5rem', alignItems: 'start' }}>
+                    <div className={styles.orderDetailsGrid}>
                       {/* Product Thumbnail */}
-                      <div style={{ position: 'relative', width: '120px', height: '120px', borderRadius: '4px', overflow: 'hidden', border: '1px solid rgba(197, 160, 89, 0.3)', background: '#111210' }}>
+                      <div className={styles.orderThumbBox}>
                         <Image
                           src={ord.image || '/images/ring-solitaire.jpg'}
                           alt={ord.productName || 'KOZMAJEWELS Ring'}
@@ -4712,7 +4502,7 @@ export default function AdminPage() {
             </div>
 
             {/* Form & Live Preview Grid */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(420px, 1fr))', gap: '1.5rem', marginBottom: '2.5rem' }}>
+            <div className={styles.contactAdminGrid}>
 
               {/* Left Column: Edit Form */}
               <div className={styles.formCard}>
@@ -5471,7 +5261,7 @@ export default function AdminPage() {
               </div>
 
               {commissionsConfig?.items && commissionsConfig.items.length > 0 ? (
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(360px, 1fr))', gap: '1.25rem', marginTop: '1rem' }}>
+                <div className={styles.commissionsAdminGrid}>
                   {commissionsConfig.items.map((item, idx) => {
                     const isItemActive = item.isActive !== false;
                     const statusClass = item.status?.toLowerCase().includes('craft')
@@ -5739,7 +5529,7 @@ export default function AdminPage() {
                       </div>
                     </div>
 
-                    <div className={styles.formRow} style={{ gridTemplateColumns: '1fr 1fr 1fr' }}>
+                    <div className={`${styles.formRow} ${styles.formRowThree}`}>
                       <div className={styles.inputGroup}>
                         <label className={styles.inputLabel}>Metal</label>
                         <input

@@ -194,6 +194,12 @@ export default function AdminPage() {
   const [moiSearchQuery, setMoiSearchQuery] = useState('');
   const moiEditImageInputRef = useRef(null);
 
+  // Select uploaded catalog items into Lab Grown / Moissanite Trendy collections
+  const [lgCatalogSearch, setLgCatalogSearch] = useState('');
+  const [lgCatalogTag, setLgCatalogTag] = useState('new-arrival');
+  const [moiCatalogSearch, setMoiCatalogSearch] = useState('');
+  const [moiCatalogTag, setMoiCatalogTag] = useState('top-trending');
+
   // ── Contact Info State (synced with Upstash Redis & Footer/Contact Page) ──
   const [contactInfo, setContactInfo] = useState(getStoredContactInfo);
   const [contactPhone, setContactPhone] = useState(DEFAULT_CONTACT_INFO.phone);
@@ -1191,6 +1197,155 @@ export default function AdminPage() {
       </div>
     </div>
   );
+
+  const handleToggleCatalogItemInCollection = async (collectionType, catalogRing, selectedTag) => {
+    const isLab = collectionType === 'lab-grown';
+    const currentList = isLab ? labGrownRings : moissaniteRings;
+    const existing = currentList.find(
+      (r) => r.sourceRingId === catalogRing.id || r.id === catalogRing.id || (r.name === catalogRing.name && r.image === catalogRing.image)
+    );
+
+    let updated;
+    if (existing) {
+      updated = currentList.filter((r) => r.id !== existing.id);
+    } else {
+      const rawPrice = parseFloat(String(catalogRing.priceUsd || '').replace(/[^0-9.]/g, '')) || 0;
+      const formattedUsd = rawPrice > 0
+        ? `$${rawPrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+        : (catalogRing.priceUsd || '$0.00');
+      const payPrice = rawPrice > 0 ? `$${(rawPrice * 0.85).toFixed(2)}` : '';
+
+      const newTrendyRing = {
+        id: `${isLab ? 'lg' : 'moi'}-cat-${catalogRing.id}-${Date.now()}`,
+        sourceRingId: catalogRing.id,
+        collection: collectionType,
+        category: 'RINGS',
+        shape: catalogRing.shape || 'round',
+        tag: selectedTag || (isLab ? 'new-arrival' : 'top-trending'),
+        badgeText: selectedTag === 'top-trending' ? 'Top Trending' : 'New Arrival',
+        name: catalogRing.name,
+        fullTitle: catalogRing.fullTitle || catalogRing.name,
+        specs: catalogRing.specs || `${catalogRing.metal || '18K Solid Gold'} · ${catalogRing.carat || '2.00 Ct'}`,
+        carat: catalogRing.carat || '2.00 Ct',
+        metal: catalogRing.metal || '18K Solid Gold',
+        priceUsd: formattedUsd,
+        rawPrice,
+        comparePriceUsd: catalogRing.comparePriceUsd || '',
+        payPriceUsd: payPrice,
+        discountCode: catalogRing.discountCode || 'SAVE15',
+        priceInr: catalogRing.priceInr || '',
+        image: catalogRing.image,
+        images: Array.isArray(catalogRing.images) && catalogRing.images.length > 0 ? catalogRing.images : [catalogRing.image],
+        description: catalogRing.description || '',
+        details: catalogRing.details || catalogRing.description || '',
+        rating: '5.0',
+        reviewsCount: 14,
+      };
+      updated = [newTrendyRing, ...currentList];
+    }
+
+    if (isLab) {
+      setLabGrownRings(updated);
+      await handleLgSaveToRedis(updated);
+    } else {
+      setMoissaniteRings(updated);
+      await handleMoiSaveToRedis(updated);
+    }
+  };
+
+  const renderCatalogItemSelector = (collectionType, currentCollectionRings, searchVal, setSearchVal, selectedTag, setSelectedTag) => {
+    const filteredCatalog = allRings.filter((r) => {
+      if (!searchVal.trim()) return true;
+      const q = searchVal.toLowerCase();
+      return (
+        (r.name || '').toLowerCase().includes(q) ||
+        (r.shape || '').toLowerCase().includes(q) ||
+        (r.specs || '').toLowerCase().includes(q) ||
+        (r.sku || '').toLowerCase().includes(q)
+      );
+    });
+
+    return (
+      <div className={styles.formCard} style={{ marginBottom: '1.5rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1rem' }}>
+          <div>
+            <h3 className={styles.formTitle} style={{ fontSize: '1.1rem', marginBottom: '0.25rem' }}>
+              📦 Select Uploaded Catalog Items to Show on Home
+            </h3>
+            <p className={styles.formSubtitle} style={{ margin: 0 }}>
+              Pick any ring you already uploaded in <strong>Manage Catalog ({allRings.length})</strong> to display it directly in this Home collection.
+            </p>
+          </div>
+        </div>
+
+        <div className={styles.catalogSelectorControls}>
+          <input
+            type="text"
+            className={styles.formInput}
+            style={{ flex: '1 1 220px' }}
+            placeholder="Search uploaded catalog rings by name, shape, SKU..."
+            value={searchVal}
+            onChange={(e) => setSearchVal(e.target.value)}
+          />
+          <select
+            className={styles.formSelect}
+            style={{ width: 'auto', minWidth: '170px' }}
+            value={selectedTag}
+            onChange={(e) => setSelectedTag(e.target.value)}
+            title="Home tab placement when adding an item"
+          >
+            <option value="new-arrival">Add under: New Arrival</option>
+            <option value="top-trending">Add under: Top Trending</option>
+          </select>
+        </div>
+
+        {filteredCatalog.length > 0 ? (
+          <div className={styles.catalogPickerGrid}>
+            {filteredCatalog.map((ring) => {
+              const isAdded = currentCollectionRings.some(
+                (item) => item.sourceRingId === ring.id || item.id === ring.id || (item.name === ring.name && item.image === ring.image)
+              );
+              return (
+                <div
+                  key={ring.id}
+                  className={`${styles.catalogPickerCard} ${isAdded ? styles.catalogPickerCardActive : ''}`}
+                >
+                  <div className={styles.catalogPickerThumb}>
+                    <img
+                      src={ring.image}
+                      alt={ring.name}
+                      style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                    />
+                    <span className={styles.cardShapeBadge}>{ring.shape}</span>
+                  </div>
+                  <div className={styles.catalogPickerInfo}>
+                    <h4 className={styles.catalogPickerTitle}>{ring.name}</h4>
+                    <div className={styles.catalogPickerMeta}>{ring.specs || ring.metal}</div>
+                    <div className={styles.catalogPickerMeta} style={{ color: '#d7bc85', fontWeight: 600, marginBottom: '0.45rem' }}>
+                      {ring.priceUsd || ring.priceInr}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleToggleCatalogItemInCollection(collectionType, ring, selectedTag)}
+                      className={`${styles.catalogPickerBtn} ${isAdded ? styles.catalogPickerBtnActive : ''}`}
+                    >
+                      {isAdded ? '✓ Shown on Home (Remove)' : '+ Show in Collection'}
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          <div style={{ textAlign: 'center', padding: '1.75rem 1rem', color: '#8c8980', fontSize: '0.84rem' }}>
+            {allRings.length === 0
+              ? 'No catalog rings uploaded yet. Upload rings in "+ Add New Ring" first, or create one directly below.'
+              : 'No uploaded catalog rings match your search.'}
+          </div>
+        )}
+      </div>
+    );
+  };
 
   // ── Lab Grown Rings CRUD Handlers ─────────────────────────────────────────
 
@@ -2572,6 +2727,9 @@ export default function AdminPage() {
               </div>
             </div>
 
+            {/* SELECT UPLOADED CATALOG ITEMS TO SHOW IN LAB GROWN COLLECTION */}
+            {renderCatalogItemSelector('lab-grown', labGrownRings, lgCatalogSearch, setLgCatalogSearch, lgCatalogTag, setLgCatalogTag)}
+
             {/* ADD NEW LAB GROWN RING FORM */}
             <div className={styles.formCard} style={{ marginBottom: '1.5rem' }}>
               <h3 className={styles.formTitle} style={{ fontSize: '1.1rem', marginBottom: '1rem' }}>
@@ -3128,6 +3286,9 @@ export default function AdminPage() {
                 </div>
               </div>
             </div>
+
+            {/* SELECT UPLOADED CATALOG ITEMS TO SHOW IN MOISSANITE COLLECTION */}
+            {renderCatalogItemSelector('moissanite', moissaniteRings, moiCatalogSearch, setMoiCatalogSearch, moiCatalogTag, setMoiCatalogTag)}
 
             {/* ADD NEW MOISSANITE RING FORM */}
             <div className={styles.formCard} style={{ marginBottom: '1.5rem' }}>

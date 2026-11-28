@@ -88,23 +88,28 @@ export default function RingsCatalogPage() {
 
   // 1. Initial Load & Synchronization from Local Storage and Upstash Redis
   useEffect(() => {
-    const loadAllRings = () => {
-      const storedShapes = getStoredShapeRings();
-      const storedLab = getStoredLabGrownRings();
-      const storedMoi = getStoredMoissaniteRings();
-      const storedEdit = getStoredFeaturedEditConfig()?.items || [];
-
-      const rawCombined = [...storedShapes, ...storedLab, ...storedMoi, ...storedEdit];
-
-      // Deduplicate by id / handle
-      const seen = new Set();
+    const normalizeAndDeduplicateRings = (rawCombined) => {
+      const seenIds = new Set();
+      const seenSignatures = new Set();
       const normalized = [];
 
       for (const r of rawCombined) {
         if (!r) continue;
-        const key = r.id || r.handle || r.name;
-        if (!key || seen.has(key)) continue;
-        seen.add(key);
+
+        const idCandidates = [r.sourceRingId, r.id, r.handle].filter(Boolean).map((v) => String(v).trim());
+        if (idCandidates.some((idVal) => seenIds.has(idVal))) continue;
+
+        const normName = String(r.name || r.fullTitle || '')
+          .trim()
+          .toLowerCase()
+          .replace(/\s+/g, ' ');
+        const normImg = String(r.image || r.imageUrl || '').trim().toLowerCase();
+        const contentSig = normName && normImg ? `${normName}::${normImg}` : normName;
+
+        if (contentSig && seenSignatures.has(contentSig)) continue;
+
+        idCandidates.forEach((idVal) => seenIds.add(idVal));
+        if (contentSig) seenSignatures.add(contentSig);
 
         // Normalize ring data
         let inferredShape = (r.shape || '').toLowerCase();
@@ -123,13 +128,18 @@ export default function RingsCatalogPage() {
           else inferredShape = 'round';
         }
 
-        const priceNum = typeof r.price === 'number' 
-          ? r.price 
-          : parseInt(String(r.price || '').replace(/[^0-9]/g, ''), 10) || 195000;
+        const rawInrSource = r.price ?? r.priceInr ?? '';
+        const priceNum = typeof r.price === 'number'
+          ? r.price
+          : parseInt(String(rawInrSource).replace(/[^0-9]/g, ''), 10) || 195000;
 
         const origPriceNum = typeof r.originalPrice === 'number'
           ? r.originalPrice
           : parseInt(String(r.originalPrice || '').replace(/[^0-9]/g, ''), 10) || Math.round(priceNum * 1.25);
+
+        const cleanUsd = r.priceUsd
+          ? String(r.priceUsd).replace(/≈\s*/g, '').replace(/([0-9])USD/gi, '$1 USD').trim()
+          : `$${Math.round(priceNum / 83).toLocaleString('en-US')} USD`;
 
         normalized.push({
           ...r,
@@ -141,7 +151,7 @@ export default function RingsCatalogPage() {
           origPriceNum,
           formattedOrigPrice: `₹${origPriceNum.toLocaleString('en-IN')}`,
           discountText: r.discount || 'SAVE 20%',
-          usdPrice: `$${Math.round(priceNum / 83).toLocaleString('en-US')} USD`,
+          usdPrice: cleanUsd,
           metal: r.metal || '18K Yellow Gold',
           carat: r.carat || '2.00 Ct',
           image: r.image || r.imageUrl || '/images/hero.jpg',
@@ -150,7 +160,17 @@ export default function RingsCatalogPage() {
         });
       }
 
-      setAllRings(normalized);
+      return normalized;
+    };
+
+    const loadAllRings = () => {
+      const storedShapes = getStoredShapeRings();
+      const storedLab = getStoredLabGrownRings();
+      const storedMoi = getStoredMoissaniteRings();
+      const storedEdit = getStoredFeaturedEditConfig()?.items || [];
+
+      const rawCombined = [...storedShapes, ...storedLab, ...storedMoi, ...storedEdit];
+      setAllRings(normalizeAndDeduplicateRings(rawCombined));
       setIsLoadingInitial(false);
     };
 
@@ -171,58 +191,7 @@ export default function RingsCatalogPage() {
       ];
 
       if (rawCombined.length > 0) {
-        const seen = new Set();
-        const normalized = [];
-
-        for (const r of rawCombined) {
-          if (!r) continue;
-          const key = r.id || r.handle || r.name;
-          if (!key || seen.has(key)) continue;
-          seen.add(key);
-
-          let inferredShape = (r.shape || '').toLowerCase();
-          const text = ((r.fullTitle || '') + ' ' + (r.name || '') + ' ' + (r.specs || '')).toLowerCase();
-
-          if (!inferredShape) {
-            if (text.includes('oval')) inferredShape = 'oval';
-            else if (text.includes('emerald')) inferredShape = 'emerald';
-            else if (text.includes('pear')) inferredShape = 'pear';
-            else if (text.includes('radiant')) inferredShape = 'radiant';
-            else if (text.includes('cushion')) inferredShape = 'cushion';
-            else if (text.includes('princess')) inferredShape = 'princess';
-            else if (text.includes('marquise')) inferredShape = 'marquise';
-            else if (text.includes('asscher')) inferredShape = 'asscher';
-            else if (text.includes('heart')) inferredShape = 'heart';
-            else inferredShape = 'round';
-          }
-
-          const priceNum = typeof r.price === 'number' 
-            ? r.price 
-            : parseInt(String(r.price || '').replace(/[^0-9]/g, ''), 10) || 195000;
-
-          const origPriceNum = typeof r.originalPrice === 'number'
-            ? r.originalPrice
-            : parseInt(String(r.originalPrice || '').replace(/[^0-9]/g, ''), 10) || Math.round(priceNum * 1.25);
-
-          normalized.push({
-            ...r,
-            id: r.id || `ring-${Date.now()}-${Math.random()}`,
-            name: r.name || r.fullTitle || 'High Jewellery Solitaire Ring',
-            shape: inferredShape,
-            priceNum,
-            formattedPrice: `₹${priceNum.toLocaleString('en-IN')}`,
-            origPriceNum,
-            formattedOrigPrice: `₹${origPriceNum.toLocaleString('en-IN')}`,
-            discountText: r.discount || 'SAVE 20%',
-            usdPrice: `$${Math.round(priceNum / 83).toLocaleString('en-US')} USD`,
-            metal: r.metal || '18K Yellow Gold',
-            carat: r.carat || '2.00 Ct',
-            image: r.image || r.imageUrl || '/images/hero.jpg',
-            rating: r.rating || '5.0',
-            reviewsCount: r.reviewsCount || 48
-          });
-        }
-
+        const normalized = normalizeAndDeduplicateRings(rawCombined);
         if (normalized.length > 0) {
           setAllRings(normalized);
         }

@@ -264,7 +264,22 @@ export default function Home() {
       };
     });
 
-    return [...trendyMapped, ...shapeRings];
+    const seenIds = new Set();
+    const seenSigs = new Set();
+    const deduped = [];
+    for (const r of [...trendyMapped, ...shapeRings]) {
+      if (!r) continue;
+      const ids = [r.sourceRingId, r.id, r.handle].filter(Boolean).map((v) => String(v).trim());
+      if (ids.some((v) => seenIds.has(v))) continue;
+      const nm = String(r.name || r.fullTitle || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      const im = String(r.image || r.imageUrl || '').trim().toLowerCase();
+      const sig = nm && im ? `${nm}::${im}` : nm;
+      if (sig && seenSigs.has(sig)) continue;
+      ids.forEach((v) => seenIds.add(v));
+      if (sig) seenSigs.add(sig);
+      deduped.push(r);
+    }
+    return deduped;
   }, [shapeRings]);
 
   const handleOpenOrderModal = (item = null) => {

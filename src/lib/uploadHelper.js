@@ -1,29 +1,40 @@
 /**
  * Client-side upload & image compression helper for Kozma Jewels.
- * Automatically compresses high-resolution photos (DSLR, phone cameras)
- * in the browser before sending to /api/upload.
- *
- * This eliminates HTTP 413 (Payload Too Large) errors on Nginx / Vercel / Cloudflare
- * while keeping jewelry photos razor-sharp.
+ * Automatically compresses photos in the browser to <= 150 KB before sending
+ * to /api/upload, keeping jewelry photos sharp and fast-loading.
  */
 
-export async function compressImageIfNeeded(file, maxDimension = 2048, quality = 0.85) {
+const TARGET_MAX_BYTES = 150 * 1024; // 150 KB
+
+function encodeCanvasToBlob(canvas, mimeType, quality) {
+  return new Promise((resolve) => {
+    canvas.toBlob((blob) => resolve(blob), mimeType, quality);
+  });
+}
+
+export async function compressImageIfNeeded(
+  file,
+  maxDimension = 1600,
+  initialQuality = 0.84,
+  targetMaxBytes = TARGET_MAX_BYTES
+) {
   // If not a browser or not a file, return as-is
   if (!file || typeof window === 'undefined' || typeof document === 'undefined') {
     return file;
   }
 
   // Only compress raster images; skip videos, SVGs, or animated GIFs
-  const isRasterImage = file.type?.startsWith('image/') && 
-    file.type !== 'image/svg+xml' && 
+  const isRasterImage =
+    file.type?.startsWith('image/') &&
+    file.type !== 'image/svg+xml' &&
     file.type !== 'image/gif';
 
   if (!isRasterImage) {
     return file;
   }
 
-  // If already under 700 KB, no need to compress further
-  if (file.size && file.size < 700 * 1024) {
+  // If already within 150 KB target, no need to compress further
+  if (file.size && file.size <= targetMaxBytes) {
     return file;
   }
 
@@ -32,12 +43,13 @@ export async function compressImageIfNeeded(file, maxDimension = 2048, quality =
       const url = URL.createObjectURL(file);
       const img = new Image();
 
-      img.onload = () => {
+      img.onload = async () => {
         URL.revokeObjectURL(url);
         try {
-          let { width, height } = img;
+          let width = img.naturalWidth || img.width;
+          let height = img.naturalHeight || img.height;
 
-          // Scale down if larger than max dimension while maintaining aspect ratio
+          // Initial scale down if larger than maxDimension
           if (width > maxDimension || height > maxDimension) {
             if (width > height) {
               height = Math.round((height * maxDimension) / width);
@@ -49,57 +61,83 @@ export async function compressImageIfNeeded(file, maxDimension = 2048, quality =
           }
 
           const canvas = document.createElement('canvas');
-          canvas.width = width;
-          canvas.height = height;
           const ctx = canvas.getContext('2d');
-
           if (!ctx) {
             return resolve(file);
           }
 
-          // High-quality downsampling
-          ctx.imageSmoothingEnabled = true;
-          ctx.imageSmoothingQuality = 'high';
-          ctx.drawImage(img, 0, 0, width, height);
-
-          // Test if canvas supports webp
+          // Detect WebP support
+          canvas.width = 2;
+          canvas.height = 2;
           let targetType = 'image/webp';
           try {
-            const dataUrl = canvas.toDataURL('image/webp');
-            if (!dataUrl.startsWith('data:image/webp')) {
+            const testUrl = canvas.toDataURL('image/webp');
+            if (!testUrl.startsWith('data:image/webp')) {
               targetType = 'image/jpeg';
             }
           } catch (_) {
             targetType = 'image/jpeg';
           }
 
-          canvas.toBlob(
-            (blob) => {
-              if (!blob || blob.size >= file.size) {
-                // If compression did not reduce size, stick to original
-                return resolve(file);
+          let bestBlob = null;
+          let currentWidth = Math.max(1, width);
+          let currentHeight = Math.max(1, height);
+
+          // Iteratively tune quality & dimensions until <= 150 KB
+          for (let dimPass = 0; dimPass < 5; dimPass++) {
+            canvas.width = currentWidth;
+            canvas.height = currentHeight;
+            ctx.clearRect(0, 0, currentWidth, currentHeight);
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(img, 0, 0, currentWidth, currentHeight);
+
+            const qualitySteps = dimPass === 0
+              ? [initialQuality, 0.72, 0.6, 0.48, 0.38]
+              : [0.74, 0.6, 0.46, 0.36];
+
+            for (const q of qualitySteps) {
+              const blob = await encodeCanvasToBlob(canvas, targetType, q);
+              if (!blob) continue;
+
+              if (!bestBlob || blob.size < bestBlob.size) {
+                bestBlob = blob;
               }
 
-              const ext = targetType === 'image/webp' ? '.webp' : '.jpg';
-              const baseName = file.name.replace(/\.[^/.]+$/, '');
-              const newFileName = `${baseName}${ext}`;
-
-              try {
-                const compressedFile = new File([blob], newFileName, {
-                  type: blob.type || targetType,
-                  lastModified: Date.now()
-                });
-                resolve(compressedFile);
-              } catch (_) {
-                // Fallback for older browsers without File constructor
-                blob.name = newFileName;
-                blob.lastModified = Date.now();
-                resolve(blob);
+              if (blob.size <= targetMaxBytes) {
+                bestBlob = blob;
+                break;
               }
-            },
-            targetType,
-            quality
-          );
+            }
+
+            if (bestBlob && bestBlob.size <= targetMaxBytes) {
+              break;
+            }
+
+            // Reduce dimensions by ~22% and try again
+            currentWidth = Math.max(320, Math.round(currentWidth * 0.78));
+            currentHeight = Math.max(320, Math.round(currentHeight * 0.78));
+          }
+
+          if (!bestBlob || bestBlob.size >= file.size) {
+            return resolve(file);
+          }
+
+          const ext = targetType === 'image/webp' ? '.webp' : '.jpg';
+          const baseName = file.name.replace(/\.[^/.]+$/, '');
+          const newFileName = `${baseName}${ext}`;
+
+          try {
+            const compressedFile = new File([bestBlob], newFileName, {
+              type: bestBlob.type || targetType,
+              lastModified: Date.now()
+            });
+            resolve(compressedFile);
+          } catch (_) {
+            bestBlob.name = newFileName;
+            bestBlob.lastModified = Date.now();
+            resolve(bestBlob);
+          }
         } catch (innerErr) {
           console.warn('Canvas compression error, falling back to original:', innerErr);
           resolve(file);

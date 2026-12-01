@@ -899,8 +899,8 @@ export default function AdminPage() {
       const data = await uploadFileToServer(file);
       setUploadedPrimary({
         url: data.url,
-        name: file.name,
-        size: file.size
+        name: data.name || file.name,
+        size: data.size || file.size
       });
       setCustomImage('');
     } catch (err) {
@@ -920,7 +920,7 @@ export default function AdminPage() {
         const data = await uploadFileToServer(file);
         setUploadedGallery((prev) => [
           ...prev,
-          { url: data.url, name: file.name, size: file.size }
+          { url: data.url, name: data.name || file.name, size: data.size || file.size }
         ]);
       }
     } catch (err) {
@@ -1375,7 +1375,7 @@ export default function AdminPage() {
     try {
       const data = await uploadFileToServer(file);
       setLgAddImage(data.url);
-      setLgUploadedAddFile({ url: data.url, name: file.name, size: file.size });
+      setLgUploadedAddFile({ url: data.url, name: data.name || file.name, size: data.size || file.size });
     } catch (err) { alert('Upload failed: ' + err.message); }
     finally { setLgIsUploadingImage(false); }
   };
@@ -1520,7 +1520,7 @@ export default function AdminPage() {
     try {
       const data = await uploadFileToServer(file);
       setMoiAddImage(data.url);
-      setMoiUploadedAddFile({ url: data.url, name: file.name, size: file.size });
+      setMoiUploadedAddFile({ url: data.url, name: data.name || file.name, size: data.size || file.size });
     } catch (err) { alert('Upload failed: ' + err.message); }
     finally { setMoiIsUploadingImage(false); }
   };

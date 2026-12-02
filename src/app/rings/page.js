@@ -128,18 +128,41 @@ export default function RingsCatalogPage() {
           else inferredShape = 'round';
         }
 
+        const rawUsdNum = parseFloat(String(r.priceUsd || '').replace(/[^0-9.]/g, '')) || 0;
         const rawInrSource = r.price ?? r.priceInr ?? '';
-        const priceNum = typeof r.price === 'number'
+        const parsedInr = typeof r.price === 'number'
           ? r.price
-          : parseInt(String(rawInrSource).replace(/[^0-9]/g, ''), 10) || 195000;
+          : parseInt(String(rawInrSource).replace(/[^0-9]/g, ''), 10) || 0;
 
-        const origPriceNum = typeof r.originalPrice === 'number'
+        const priceNum = parsedInr > 0
+          ? parsedInr
+          : (rawUsdNum > 0 ? Math.round(rawUsdNum * 84) : 195000);
+
+        const rawOrigInr = typeof r.originalPrice === 'number'
           ? r.originalPrice
-          : parseInt(String(r.originalPrice || '').replace(/[^0-9]/g, ''), 10) || Math.round(priceNum * 1.25);
+          : parseInt(String(r.originalPrice || '').replace(/[^0-9]/g, ''), 10) || 0;
 
         const cleanUsd = r.priceUsd
-          ? String(r.priceUsd).replace(/≈\s*/g, '').replace(/([0-9])USD/gi, '$1 USD').trim()
-          : `$${Math.round(priceNum / 83).toLocaleString('en-US')} USD`;
+          ? (() => {
+              let s = String(r.priceUsd).replace(/≈\s*/g, '').replace(/([0-9])USD/gi, '$1 USD').trim();
+              if (s && !/usd/i.test(s)) s = `${s} USD`;
+              return s;
+            })()
+          : `$${Math.round(priceNum / 84).toLocaleString('en-US')} USD`;
+
+        const cleanCompareUsd = r.comparePriceUsd
+          ? String(r.comparePriceUsd).replace(/≈\s*/g, '').replace(/([0-9])USD/gi, '$1 USD').trim()
+          : '';
+
+        const formattedInr = parsedInr > 0
+          ? (String(r.priceInr || '').trim().startsWith('₹') ? String(r.priceInr).trim() : `₹${parsedInr.toLocaleString('en-IN')}`)
+          : `₹${priceNum.toLocaleString('en-IN')}`;
+
+        const mainPriceDisplay = r.priceUsd ? cleanUsd : formattedInr;
+        const origPriceDisplay = cleanCompareUsd || (rawOrigInr > priceNum ? `₹${rawOrigInr.toLocaleString('en-IN')}` : '');
+        const subPriceDisplay = r.priceUsd
+          ? `Est. ${formattedInr} · Duties & Insured Transit Incl.`
+          : `${cleanUsd} · Duties & Insured Transit Incl.`;
 
         normalized.push({
           ...r,
@@ -147,11 +170,11 @@ export default function RingsCatalogPage() {
           name: r.name || r.fullTitle || 'High Jewellery Solitaire Ring',
           shape: inferredShape,
           priceNum,
-          formattedPrice: `₹${priceNum.toLocaleString('en-IN')}`,
-          origPriceNum,
-          formattedOrigPrice: `₹${origPriceNum.toLocaleString('en-IN')}`,
-          discountText: r.discount || 'SAVE 20%',
-          usdPrice: cleanUsd,
+          formattedPrice: mainPriceDisplay,
+          origPriceNum: rawOrigInr,
+          formattedOrigPrice: origPriceDisplay,
+          discountText: r.discountCode || r.discount || '',
+          usdPrice: subPriceDisplay,
           metal: r.metal || '18K Yellow Gold',
           carat: r.carat || '2.00 Ct',
           image: r.image || r.imageUrl || '/images/hero.jpg',
@@ -517,7 +540,13 @@ export default function RingsCatalogPage() {
                         src={ring.image}
                         alt={ring.name}
                         fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        unoptimized={Boolean(
+                          ring.image?.startsWith('/api/') ||
+                          ring.image?.startsWith('/uploads/') ||
+                          ring.image?.startsWith('data:') ||
+                          ring.image?.startsWith('http')
+                        )}
+                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                         className={styles.productImg}
                         loading="lazy"
                       />
@@ -528,12 +557,14 @@ export default function RingsCatalogPage() {
                       {ring.carat} · {ring.shape ? ring.shape.toUpperCase() : 'SOLITAIRE'}
                     </span>
 
-                    {/* Video available indicator */}
-                    {ring.video && (
-                      <span className={styles.videoBadge}>
-                        ▶ 360° View
-                      </span>
-                    )}
+                    {/* Hover Quick View Bar */}
+                    <button
+                      type="button"
+                      className={styles.hoverQuickBar}
+                      onClick={() => setSelectedProduct(ring)}
+                    >
+                      QUICK VIEW
+                    </button>
 
                     {/* Top Right Floating Actions */}
                     <div className={styles.floatingActions}>
@@ -576,7 +607,7 @@ export default function RingsCatalogPage() {
                     </Link>
 
                     <p className={styles.specsLine}>
-                      {ring.metal} · {ring.specs || `${ring.carat} Master Cut Solitaire`}
+                      {ring.specs || `${ring.metal} · ${ring.carat} · Certified`}
                     </p>
 
                     <div className={styles.priceBox}>
@@ -585,9 +616,11 @@ export default function RingsCatalogPage() {
                         {ring.formattedOrigPrice && (
                           <span className={styles.originalPrice}>{ring.formattedOrigPrice}</span>
                         )}
-                        <span className={styles.discountBadge}>{ring.discountText}</span>
+                        {ring.discountText && (
+                          <span className={styles.discountBadge}>{ring.discountText}</span>
+                        )}
                       </div>
-                      <span className={styles.usdPrice}>{ring.usdPrice} · Duties &amp; Insured Transit Incl.</span>
+                      <span className={styles.usdPrice}>{ring.usdPrice}</span>
                     </div>
 
                     <div className={styles.cardActions}>

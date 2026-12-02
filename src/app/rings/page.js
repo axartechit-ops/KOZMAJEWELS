@@ -136,7 +136,7 @@ export default function RingsCatalogPage() {
 
         const priceNum = parsedInr > 0
           ? parsedInr
-          : (rawUsdNum > 0 ? Math.round(rawUsdNum * 84) : 195000);
+          : (rawUsdNum > 0 ? Math.round(rawUsdNum * 84) : 0);
 
         const rawOrigInr = typeof r.originalPrice === 'number'
           ? r.originalPrice
@@ -144,25 +144,26 @@ export default function RingsCatalogPage() {
 
         const cleanUsd = r.priceUsd
           ? (() => {
-              let s = String(r.priceUsd).replace(/≈\s*/g, '').replace(/([0-9])USD/gi, '$1 USD').trim();
+              let s = String(r.priceUsd).replace(/([0-9])USD/gi, '$1 USD').trim();
               if (s && !/usd/i.test(s)) s = `${s} USD`;
               return s;
             })()
-          : `$${Math.round(priceNum / 84).toLocaleString('en-US')} USD`;
-
-        const cleanCompareUsd = r.comparePriceUsd
-          ? String(r.comparePriceUsd).replace(/≈\s*/g, '').replace(/([0-9])USD/gi, '$1 USD').trim()
           : '';
 
-        const formattedInr = parsedInr > 0
-          ? (String(r.priceInr || '').trim().startsWith('₹') ? String(r.priceInr).trim() : `₹${parsedInr.toLocaleString('en-IN')}`)
-          : `₹${priceNum.toLocaleString('en-IN')}`;
+        const cleanCompareUsd = r.comparePriceUsd
+          ? String(r.comparePriceUsd).replace(/([0-9])USD/gi, '$1 USD').trim()
+          : '';
 
-        const mainPriceDisplay = r.priceUsd ? cleanUsd : formattedInr;
+        const rawInrStr = String(r.priceInr || '').trim();
+        const formattedInr = rawInrStr
+          ? (rawInrStr.startsWith('₹') ? rawInrStr : `₹${rawInrStr}`)
+          : (parsedInr > 0 ? `₹${parsedInr.toLocaleString('en-IN')}` : '');
+
+        const mainPriceDisplay = cleanUsd || formattedInr || 'Price on Request';
         const origPriceDisplay = cleanCompareUsd || (rawOrigInr > priceNum ? `₹${rawOrigInr.toLocaleString('en-IN')}` : '');
-        const subPriceDisplay = r.priceUsd
-          ? `Est. ${formattedInr} · Duties & Insured Transit Incl.`
-          : `${cleanUsd} · Duties & Insured Transit Incl.`;
+        const subPriceDisplay = (cleanUsd && formattedInr)
+          ? `Est. ${formattedInr}${r.payPriceUsd ? ` · Pay ${String(r.payPriceUsd).replace(/([0-9])USD/gi, '$1 USD').trim()}` : ''}`
+          : 'Duties & Insured Transit Incl.';
 
         normalized.push({
           ...r,

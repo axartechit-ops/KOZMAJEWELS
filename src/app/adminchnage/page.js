@@ -71,8 +71,8 @@ export default function AdminPage() {
   const [carat, setCarat] = useState('2.00 Ct');
   const [metal, setMetal] = useState('18K Yellow Gold');
   const [setting, setSetting] = useState('Classic Solitaire');
-  const [priceInr, setPriceInr] = useState('₹1,95,000');
-  const [priceUsd, setPriceUsd] = useState('≈ $2,340 USD');
+  const [priceInr, setPriceInr] = useState('');
+  const [priceUsd, setPriceUsd] = useState('');
   const [selectedImage, setSelectedImage] = useState(PRESET_IMAGES[0].path);
   const [customImage, setCustomImage] = useState('');
   const [description, setDescription] = useState('');
@@ -996,8 +996,8 @@ export default function AdminPage() {
       carat,
       metal,
       setting,
-      priceInr: priceInr.startsWith('₹') ? priceInr : `₹${priceInr}`,
-      priceUsd: priceUsd.includes('$') ? priceUsd : `≈ $${priceUsd} USD`,
+      priceInr: priceInr.trim() ? (priceInr.trim().startsWith('₹') ? priceInr.trim() : `₹${priceInr.trim()}`) : '',
+      priceUsd: priceUsd.trim() ? (priceUsd.includes('$') ? priceUsd.trim() : `≈ $${priceUsd.trim()} USD`) : '',
       image: finalImage,
       images: finalImagesList,
       video: null,
